@@ -326,12 +326,15 @@ function makeStars(){
 }
 makeStars();
 function enterWorld(){
- if($("password").value==="2026729"){
+ const pass = $("password").value.trim();
+ if(pass === "2026729" || pass === "٢٠٢٦٧٢٩"){
   $("gate").classList.remove("active");
   $("home").classList.add("active");
-  $("nav").style.display="flex";
+  $("nav").style.display = "flex";
   updateCounter();
- }else{$("passError").textContent="الرمز مش صحيح يا حلوة جربي مرة ثانية ♡";}
+ } else {
+  $("passError").textContent = "الرمز مش صحيح يا حلوة جربي مرة ثانية ♡";
+ }
 }
 $("password").addEventListener("keydown",e=>{if(e.key==="Enter")enterWorld()});
 function showScreen(id){
