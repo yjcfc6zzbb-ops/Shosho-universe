@@ -394,6 +394,60 @@ input::placeholder,textarea::placeholder{color:#aaa5c4!important}
 @media(max-width:680px){.ng-layout{padding:20px 18px 18px}.ng-main{grid-template-columns:1fr;gap:18px;padding:32px 0}.ng-intro{text-align:center}.ng-intro p{margin:0 auto;font-size:12px;max-width:330px}.ng-intro h1{font-size:clamp(39px,10vw,57px);margin:9px 0}.ng-card{width:min(390px,100%);margin:auto;padding:14px}.ng-art{height:125px}.ng-heart{width:78px;height:78px;font-size:48px}.ng-ring{width:115px;height:115px}.ng-planet{top:19%;left:-10%;width:115px}.ng-footer{padding-bottom:10px}}
 @media(max-height:760px) and (max-width:680px){.ng-main{padding:16px 0;gap:10px}.ng-intro h1{font-size:39px;margin:5px 0}.ng-intro p{font-size:11px;line-height:1.65}.ng-art{height:85px}.ng-heart{width:60px;height:60px;font-size:38px}.ng-ring{width:90px;height:90px}.ng-card-desc{margin:2px 0 8px}.ng-button{padding:11px}}
 
+
+/* FINAL IPHONE GATE POLISH — 29 NOV 2026 */
+@media (max-width:680px){
+ html,body{min-height:100%;overflow-x:hidden}
+ #gate.gate-reimagined{min-height:100svh;height:auto;padding:18px 16px 30px;overflow:hidden}
+ #gate .ng-sky{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+ #gate .ng-planet{width:clamp(82px,24vw,112px)!important;height:clamp(82px,24vw,112px)!important;left:-34px!important;top:24%!important;opacity:.48!important}
+ #gate .ng-orbit{width:170px!important;height:76px!important;left:-28px!important;top:24%!important;transform:rotate(-22deg)!important;opacity:.22!important}
+ #gate .ng-couple{display:none!important}
+ #gate .ng-horizon{height:54px!important;bottom:0!important;opacity:.5!important}
+ #gate .ng-layout{position:relative;z-index:2;width:100%;min-height:calc(100svh - 48px);display:flex;flex-direction:column}
+ #gate .ng-top{padding:4px 2px 0!important;align-items:center;gap:10px}
+ #gate .ng-top b{font-size:11px!important;letter-spacing:2px!important}
+ #gate .ng-top small{font-size:10px!important}
+ #gate .ng-top>span{font-size:10px!important;white-space:nowrap}
+ #gate .ng-main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,4vh,30px)!important;padding:clamp(22px,5vh,42px) 0 22px!important}
+ #gate .ng-intro{text-align:center;position:relative;z-index:2;padding:0 5px}
+ #gate .ng-intro>small{font-size:10px!important;letter-spacing:2px!important}
+ #gate .ng-intro h1{font-size:clamp(38px,10.5vw,52px)!important;line-height:1.35!important;margin:12px 0 10px!important;position:relative;z-index:2}
+ #gate .ng-intro p{font-size:clamp(13px,3.5vw,15px)!important;line-height:1.9!important;max-width:390px;margin:0 auto!important}
+ #gate .ng-card{position:relative;z-index:3;width:100%;max-width:520px;margin:0 auto!important;padding:20px 18px 17px!important;border-radius:25px!important;background:linear-gradient(145deg,rgba(39,25,65,.94),rgba(22,19,49,.96))!important;border:1px solid rgba(230,190,255,.32)!important;box-shadow:0 18px 55px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.12)!important;backdrop-filter:blur(18px)}
+ #gate .ng-card-meta{font-size:11px!important}
+ #gate .ng-art{height:86px!important;margin:4px auto 8px!important;position:relative}
+ #gate .ng-heart{width:68px!important;height:68px!important;font-size:42px!important}
+ #gate .ng-ring{width:105px!important;height:66px!important;transform:rotate(-25deg)!important}
+ #gate .ng-art>span{right:calc(50% - 90px)!important}
+ #gate .ng-card h2{font-size:clamp(22px,6vw,27px)!important;margin:8px 0 2px!important}
+ #gate .ng-card-desc{font-size:13px!important;line-height:1.8!important;margin:3px 0 13px!important}
+ #gate .ng-button{width:100%;min-height:62px;padding:13px 16px!important;border-radius:18px!important;font-size:19px!important;box-shadow:0 8px 26px rgba(202,95,220,.22)!important}
+ #gate .ng-hint{display:block;margin-top:12px!important;font-size:11px!important}
+ #gate .ng-letter{margin-top:12px}
+ #gate .ng-letter-paper{padding:16px!important}
+ #gate .ng-footer{position:relative;z-index:2;margin-top:auto!important;padding:10px 0 4px!important;display:flex;flex-wrap:wrap;justify-content:center;gap:12px!important}
+ #gate .ng-footer small{flex-basis:100%;text-align:center;font-size:10px!important;line-height:1.7!important;opacity:.72}
+}
+@media (max-width:390px){
+ #gate.gate-reimagined{padding-left:12px;padding-right:12px}
+ #gate .ng-main{gap:16px!important;padding-top:22px!important}
+ #gate .ng-intro h1{font-size:38px!important}
+ #gate .ng-card{padding:17px 14px 15px!important}
+ #gate .ng-button{min-height:58px;font-size:18px!important}
+}
+@media (max-height:760px) and (max-width:680px){
+ #gate .ng-main{padding-top:12px!important;padding-bottom:12px!important;gap:12px!important}
+ #gate .ng-intro h1{font-size:36px!important;margin:7px 0!important}
+ #gate .ng-intro p{font-size:12px!important}
+ #gate .ng-art{height:62px!important}
+ #gate .ng-heart{width:54px!important;height:54px!important;font-size:34px!important}
+ #gate .ng-card{padding:14px 16px!important}
+ #gate .ng-card-desc{margin-bottom:8px!important}
+ #gate .ng-button{min-height:52px!important}
+ #gate .ng-footer{padding-top:4px!important}
+}
+
 </style>
 </head>
 <body>
