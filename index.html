@@ -448,6 +448,10 @@ input::placeholder,textarea::placeholder{color:#aaa5c4!important}
  #gate .ng-footer{padding-top:4px!important}
 }
 
+
+/* TIME CAPSULE — letters across moments */
+.timecapsule-wrap{max-width:850px}.timecapsule-hero{text-align:center;padding:32px 12px 22px}.timecapsule-hero>span{font-size:11px;letter-spacing:3px;color:#ffc0df}.timecapsule-hero h1{font-size:clamp(30px,7vw,52px);margin:12px 0;background:linear-gradient(90deg,#fff0f8,#ffc0df,#cbbaff);-webkit-background-clip:text;color:transparent}.timecapsule-hero p{color:var(--muted);line-height:2}.timecapsule-orbit{width:88px;height:88px;margin:22px auto;border-radius:50%;display:grid;place-items:center;font-size:38px;background:radial-gradient(circle,#ffb4d955,#b89cff22 65%,transparent 70%);box-shadow:0 0 45px #f4a9df33;animation:tcFloat 3s ease-in-out infinite}@keyframes tcFloat{50%{transform:translateY(-8px) rotate(5deg)}}.timecapsule-note{text-align:center}.timecapsule-note p{color:var(--muted);line-height:1.9;margin-bottom:0}.timecapsule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:20px 0}.time-envelope{min-height:158px;border:1px solid #ffc2e533;border-radius:22px;padding:18px 12px;background:linear-gradient(145deg,#ffffff12,#b78bcb0b);color:var(--text);display:flex;align-items:center;flex-direction:column;justify-content:center;gap:5px;box-shadow:0 12px 30px #0002;transition:transform .2s,border-color .2s}.time-envelope:active{transform:scale(.97)}.time-envelope>span{font-size:30px;margin-bottom:3px}.time-envelope b{font-size:15px}.time-envelope small{color:var(--muted);font-size:11px}.time-envelope em{font-style:normal;color:#ffc0df;font-size:11px;margin-top:7px}.time-envelope-future{background:linear-gradient(145deg,#9c8ac522,#ffffff08);border-style:dashed}.time-letter-view{max-width:680px;margin:24px auto;padding:22px;animation:fade .35s ease}.time-letter-top{display:flex;justify-content:space-between;align-items:center;color:#ffc0df;font-size:11px;letter-spacing:2px}.time-letter-top button{border:0;background:#ffffff16;color:white;border-radius:50%;width:34px;height:34px;font-size:23px}.time-letter-icon{text-align:center;font-size:38px;margin:14px}.time-letter-view h2{text-align:center;margin:0 0 15px}.time-letter-view>p{white-space:pre-line;line-height:2.15;color:#fff0f8;font-size:15px}.time-letter-sign{text-align:left;color:#ffc0df;margin-top:20px;font-weight:700}.timecapsule-foot{text-align:center;color:var(--muted);font-size:12px;line-height:2;margin:22px 0}
+@media(max-width:480px){.timecapsule-grid{gap:9px}.time-envelope{min-height:148px;padding:14px 8px;border-radius:18px}.time-envelope b{font-size:13px}.time-envelope small{font-size:10px}.time-letter-view{padding:17px}.time-letter-view>p{font-size:14px}}
 </style>
 </head>
 <body>
@@ -686,6 +690,19 @@ input::placeholder,textarea::placeholder{color:#aaa5c4!important}
  <div class="atlas-tools"><input id="atlasSearch" type="search" placeholder="ابحثي عن مغامرة أو فكرة..." oninput="filterAtlas()"><div class="atlas-filters" id="atlasFilters"><button class="atlas-filter active" data-filter="الكل" onclick="setAtlasFilter('الكل',this)">الكل</button><button class="atlas-filter" data-filter="استكشاف" onclick="setAtlasFilter('استكشاف',this)">استكشاف</button><button class="atlas-filter" data-filter="ذكريات" onclick="setAtlasFilter('ذكريات',this)">ذكريات</button><button class="atlas-filter" data-filter="ألعاب" onclick="setAtlasFilter('ألعاب',this)">ألعاب</button><button class="atlas-filter" data-filter="لحظات" onclick="setAtlasFilter('لحظات',this)">لحظات</button></div></div>
  <div id="atlasGrid" class="atlas-grid"></div><p class="atlas-footnote">العناصر الجديدة مرتبة حسب نوع التجربة — وكل بوابة توصلك للمكان المرتبط فيها داخل عالمنا</p>
  </div></section>
+<section id="timeLetters" class="screen"><div class="wrap timecapsule-wrap">
+ <div class="timecapsule-hero"><span>✦ A LITTLE TIME CAPSULE ✦</span><h1>رسائل من محمد عبر الزمن</h1><p>يا شوشو… في كلام حبيت أخبّيه إلك، عشان تلاقيه بالوقت اللي تحتاجيه فيه ❤️</p><div class="timecapsule-orbit">💌</div></div>
+ <div class="timecapsule-note glass"><b>قبل ما تفتحي الظروف</b><p>كل ظرف إله لحظة مختلفة… اختاري اللي يشبه شعورك هلا، وخلي باقي الرسائل لوقتها</p></div>
+ <div class="timecapsule-grid">
+  <button class="time-envelope" onclick="openTimeLetter(0)"><span>💗</span><b>لما تشتاقيلي</b><small>رسالة تقرّب المسافة</small><em>افتحي الظرف ✦</em></button>
+  <button class="time-envelope" onclick="openTimeLetter(1)"><span>🧸</span><b>لما يكون يومك صعب</b><small>مكان صغير ترتاح فيه روحك</small><em>افتحي الظرف ✦</em></button>
+  <button class="time-envelope" onclick="openTimeLetter(2)"><span>🌟</span><b>لما تحققي حلم</b><small>فرحتي وفخري فيكي</small><em>افتحي الظرف ✦</em></button>
+  <button class="time-envelope" onclick="openTimeLetter(3)"><span>🌙</span><b>قبل ما تنامي</b><small>آخر كلمة حلوة في يومك</small><em>افتحي الظرف ✦</em></button>
+  <button class="time-envelope time-envelope-future" onclick="openTimeLetter(4)"><span>🕰️</span><b>من محمد بعد سنة</b><small>رسالة مؤجلة للمستقبل</small><em>تفتح في 29 · 11 · 2027</em></button>
+ </div>
+ <div id="timeLetterView" class="time-letter-view glass hidden" aria-live="polite"><div class="time-letter-top"><span>TO: SHOSHOO</span><button type="button" onclick="closeTimeLetter()" aria-label="إغلاق الرسالة">×</button></div><div id="timeLetterIcon" class="time-letter-icon">💌</div><h2 id="timeLetterTitle">رسالة إلك</h2><p id="timeLetterText"></p><div class="time-letter-sign">من محمد… بكل الحب ❤️</div></div>
+ <p class="timecapsule-foot">كل رسالة هون مكتوبة إلك انتي… لأنك دايماً ببالي حتى لو ما كنت جنبك 🫂</p>
+ </div></section>
 <section id="shoshoGuide" class="screen"><div class="wrap guide-wrap">
  <div class="guide-hero"><span>♡ رسالة قبل الرحلة</span><h1>دليل شوشو</h1><p>مكان تشرحي فيه لشوشو شو هو هالعالم وكيف تستخدمه، بكلماتك انتي… أو بكلماتك إنت يا صاحب المفاجأة ❤️</p></div>
  <div class="guide-paper"><div class="guide-paper-top"><span>TO: SHOSHOO</span><span>✦ 29 · 07 · 2026</span></div><label for="shoshoExplanation">اكتب شرح الموقع لشوشو</label><textarea id="shoshoExplanation" rows="9" placeholder="يا شوشو... عملتلك هالعالم عشان يكون مساحة إلنا فيها ذكرياتنا وأغانينا وأماكن نكتشفها سوا... اشرحيلها من وين تبدأ وكيف تتنقل بين الأقسام والألعاب والأسرار"></textarea><div class="guide-actions"><button class="atlas-primary" onclick="saveShoshoGuide()">حفظ الشرح</button><button class="atlas-secondary" onclick="copyShoshoGuide()">نسخ الكلام</button><button class="atlas-secondary" onclick="showScreen('featureAtlas')">استكشاف الإضافات</button></div><p id="guideStatus" class="guide-status">الشرح محفوظ على نفس الجهاز بعد الضغط على حفظ</p></div>
@@ -892,6 +909,8 @@ function renderFrontier(){const d=getFrontier(),n=d.visited.length;const set=(id
 
 /* SHOSHO ATLAS — 56 curated interactive additions */
 const atlasFeatures=[
+["💌","رسائل عبر الزمن","خمسة ظروف ورسائل مخبّاية من محمد","ذكريات","timeLetters"],
+
 ["🧭","خريطة الاكتشاف","بوابات واضحة لكل منطقة من مناطق العالم","استكشاف","map"],
 ["🏰","قلعة الحكاية","ارجعي إلى قلب العالم ومناطق القصة","استكشاف","world3d"],
 ["🌸","حديقة المواسم","تابعي نمو الزهور واعتني بحديقتنا","استكشاف","garden"],
@@ -958,5 +977,16 @@ function saveShoshoGuide(){const v=$("shoshoExplanation").value;try{localStorage
 function copyShoshoGuide(){const v=$("shoshoExplanation").value;if(!v.trim()){ $("guideStatus").textContent="اكتبي الشرح أولاً وبعدها انسخيه";return}if(navigator.clipboard?.writeText){navigator.clipboard.writeText(v).then(()=>$("guideStatus").textContent="تم نسخ الشرح").catch(()=>$("guideStatus").textContent="حددي النص وانسخيه يدوياً")}else{$("shoshoExplanation").select();$("guideStatus").textContent="حددي النص وانسخيه يدوياً"}}
 (function initAtlas(){renderAtlas();try{const v=localStorage.getItem("shoshoGuideText");if(v!==null)$("shoshoExplanation").value=v}catch(e){}})();
 
+
+/* SHOSHO TIME CAPSULE */
+const timeLetters=[
+{icon:"💗",title:"لما تشتاقيلي",text:"يا شوشتي إذا فتحتي هالرسالة لأنك مشتاقتلي فبدي أذكرك إن المسافة ما بتغير مكانتك بقلبي ولا بتقلل من وجودك بحياتي\nيمكن ما أقدر أكون جنبك هلا وأمسك إيدك بس صدقيني انتي معي بكل يوم وبكل تفصيلة وبكل فكرة حلوة بتيجي ببالي\nتخيلي إني هلا ببتسم وبحكيلك يا عمري أنا كمان مشتاقلك وبستنى اليوم اللي ما نحتاج فيه شاشة حتى نحكي ونضحك سوا ❤️"},
+{icon:"🧸",title:"لما يكون يومك صعب",text:"يا عمري إذا كان يومك ثقيل أو حسيتي إنك مش قادرة تكملي فخدي نفس واهدَي شوي مش لازم تكوني قوية طول الوقت ومش لازم تحملي كل شي لحالك\nأنا فخور فيكي حتى بالأيام اللي ما بتنجزي فيها شي وحتى لما تكوني تعبانة أو مش على مزاجك انتي غالية ومحبوبة مثل ما انتي\nاعتبري هالرسالة حضن صغير مني إلك لحد ما أقدر أعطيكي الحضن الحقيقي يا طفلتي ❤️"},
+{icon:"🌟",title:"لما تحققي حلم",text:"شوشتييي إذا وصلتي لحلم كنتي بتتعبي عشانه بدي إياكي توقفي لحظة وتفتخري بحالك منيح\nأنا من هلا فخور فيكي وبكل خطوة بتاخديها وبكل مرة بتحاولي فيها حتى لو الطريق كان صعب ولما تنجحي رح أكون أسعد واحد فيكي ورح أذكرك قديش انتي قدها\nلا تصغري أي إنجاز بتعمليه لأن تعبك إله قيمة وانتي بتستاهلي كل الفرح اللي جاي يا أحلى مجتهدة 🥹❤️"},
+{icon:"🌙",title:"قبل ما تنامي",text:"يا آخر وأحلى فكرة بتيجي ببالي قبل النوم بتمنى يكون يومك خلص على راحة وإن قلبك هادي وما في شي مضايقك\nإذا ما حكينا كفاية اليوم أو فرقتنا الظروف تذكري إنك ببالي وإن وجودك بحياتي من الأشياء اللي بحمد ربي عليها\nنامي وانتي مطمنة يا روحي وبكرا فرصة جديدة نضحك فيها ونحكي ونصنع ذكرى حلوة جديدة بحبك ❤️"},
+{icon:"🕰️",title:"من محمد بعد سنة",text:"يا شوشتي إذا وصلتي لهون بتاريخ 29 نوفمبر 2027 فمعناته مر عام كامل من يوم خبّيتلك هالرسالة\nبتمنى تكوني بخير وبتمنى تكون أحلامك قربت وصار عندك ألف سبب جديد تبتسمي عشانه وإذا لسه الطريق طويل فبتمنى نكون تعلمنا نصبر ونفرح بالتفاصيل الصغيرة\nما بعرف شو رح تحمل الأيام إلنا بس بعرف إني اليوم كتبتلك هالكلام وأنا بتمنى من قلبي نضل نختار بعض ونكون لبعض راحة وسند وفرحة\nمن محمد اللي كان قبل سنة يتخيل ابتسامتك وهو بكتبلك هالرسالة ❤️"}
+];
+function openTimeLetter(i){const item=timeLetters[i];if(!item)return;if(i===4&&new Date()<new Date("2027-11-29T00:00:00")){reveal("هاي الرسالة مخبّاية للمستقبل يا شوشو 💌\nموعدها 29 نوفمبر 2027\nخليها مفاجأة صغيرة من محمد إلك لوقتها ❤️");return}$("timeLetterIcon").textContent=item.icon;$("timeLetterTitle").textContent=item.title;$("timeLetterText").textContent=item.text;$("timeLetterView").classList.remove("hidden");$("timeLetterView").scrollIntoView({behavior:"smooth",block:"center"})}
+function closeTimeLetter(){$("timeLetterView").classList.add("hidden")}
 </script>
 </body></html>
