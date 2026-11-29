@@ -231,6 +231,37 @@ body.menu-open{overflow:hidden}
 @media(max-height:720px){.gate-content{padding-top:12px;padding-bottom:12px}.gate-moon{top:7%;width:105px}.gate-portal{top:34%;height:220px}.gate-copy{padding-bottom:0}.gate-copy h1{font-size:48px}.gate-subtitle{margin-bottom:10px}.gate-letter-card{padding:9px 13px}.gate-letter-card .letter{font-size:12px!important;line-height:1.6!important}.gate-actions{min-height:75px}}
 @media(max-width:430px){.gate-moon{right:8%;top:12%}.gate-planet{left:8%;top:24%;width:21px;height:21px}.gate-portal{top:38%;width:210px;height:260px}.island-near{height:120px}.gate-couple{bottom:13%;transform:translateX(-50%) scale(.83)}.gate-copy{padding-bottom:1vh}.gate-brand{font-size:9px;gap:7px}.gate-kicker{font-size:9px;letter-spacing:3px}.gate-footer{font-size:9px}}
 @media(prefers-reduced-motion:reduce){#gate .gate-cosmos,.gate-portal,.gate-enter-btn,.gate-moon,.between-star{animation:none!important}}
+
+/* OPEN WORLD EXPANSION */
+.frontier-wrap{max-width:1120px;margin:auto}
+.frontier-hero{padding:24px 16px;margin:16px 0 20px;text-align:center;border:1px solid #d9b7ff55;border-radius:26px;background:radial-gradient(ellipse at 50% 120%,#b64bba55,transparent 55%),linear-gradient(145deg,#17112e,#100c24 65%,#21112e);box-shadow:0 18px 55px #0007}
+.frontier-hero h2{font-size:clamp(26px,5vw,42px);margin:8px 0;color:#fff4ff;text-shadow:0 0 25px #e7a9ff66}
+.frontier-hero p{max-width:650px;margin:auto;color:#d8cbe9;font-size:13px;line-height:1.9}
+.frontier-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:570px;margin:18px auto 0}
+.frontier-stat{background:#ffffff0c;border:1px solid #ffffff1c;border-radius:14px;padding:9px 4px}
+.frontier-stat strong{display:block;font-size:21px;color:#ffe0fa}.frontier-stat span{font-size:10px;color:#cfc0df}
+.frontier-progress{height:7px;background:#ffffff15;border-radius:20px;overflow:hidden;margin:9px auto 0;max-width:570px}
+.frontier-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a98bff,#ff9bce,#ffe0a4);transition:width .4s}
+.frontier-map{position:relative;overflow:hidden;min-height:490px;border:1px solid #d8baff55;border-radius:25px;background:radial-gradient(ellipse at 50% 50%,#52316f 0,transparent 42%),radial-gradient(ellipse at 15% 80%,#254b6b 0,transparent 38%),linear-gradient(155deg,#080d25,#17102f 60%,#251338);box-shadow:inset 0 0 90px #0008}
+.frontier-map:before{content:"";position:absolute;inset:-30%;background:repeating-radial-gradient(ellipse at center,transparent 0 52px,#d6aaff0d 53px 54px);animation:frontierOrbit 55s linear infinite;pointer-events:none}
+.frontier-map:after{content:"";position:absolute;width:130px;height:130px;left:50%;top:49%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff5d9,#e4a4ee 16%,#8052b9 46%,#312052 70%);box-shadow:0 0 35px #e6b4ff99,0 0 110px #b46bff55;pointer-events:none}
+@keyframes frontierOrbit{to{transform:rotate(360deg)}}
+.frontier-map-label{position:absolute;z-index:2;top:12px;left:14px;right:14px;display:flex;justify-content:space-between;color:#e9d9ff;font-size:10px}
+.frontier-node{position:absolute;z-index:3;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:82px;padding:7px 5px;border:1px solid #f6d9ff66;border-radius:16px;background:linear-gradient(145deg,#36254eeF,#16142feF);color:#fff;box-shadow:0 7px 25px #0008,0 0 18px #e5a8ff22;transform:translate(-50%,-50%);transition:filter .2s}
+.frontier-node:active{filter:brightness(1.5)}.frontier-node .fn-icon{font-size:24px}.frontier-node b{font-size:9px;white-space:nowrap}.frontier-node small{font-size:8px;color:#d5c4e6}
+.frontier-node.done{border-color:#ffe3a5;background:linear-gradient(145deg,#57402fdd,#241b37)}.frontier-node.locked{opacity:.45;filter:grayscale(.8)}
+.frontier-node .fn-mark{position:absolute;top:-7px;left:-5px;font-size:12px}
+.frontier-node.n1{left:50%;top:17%}.frontier-node.n2{left:20%;top:29%}.frontier-node.n3{left:80%;top:29%}.frontier-node.n4{left:14%;top:62%}.frontier-node.n5{left:86%;top:62%}.frontier-node.n6{left:50%;top:83%}.frontier-node.n7{left:34%;top:47%}.frontier-node.n8{left:67%;top:47%}.frontier-node.n9{left:30%;top:82%}.frontier-node.n10{left:70%;top:82%}.frontier-node.n11{left:7%;top:45%}.frontier-node.n12{left:93%;top:45%}
+.frontier-orbit{position:absolute;left:50%;top:50%;width:74%;height:62%;border:1px dashed #e7c5ff38;border-radius:50%;transform:translate(-50%,-50%) rotate(-18deg);pointer-events:none}
+.frontier-legend{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;color:#cfc1e0;font-size:10px;margin:12px 0}
+.frontier-panels{display:grid;grid-template-columns:1.15fr .85fr;gap:12px;margin:14px 0}
+.frontier-panel{padding:15px;border:1px solid #ffffff20;border-radius:19px;background:linear-gradient(145deg,#ffffff12,#ffffff06)}
+.frontier-panel h3{margin:0 0 7px;font-size:15px}.frontier-panel p{font-size:11px;color:#cfc2dc;line-height:1.8}
+.frontier-quest{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #ffffff12;font-size:11px}.frontier-quest b{margin-right:auto;color:#f8d5ee}
+.frontier-collection{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.frontier-token{width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:#ffffff0b;border:1px solid #ffffff1c;font-size:18px;filter:grayscale(1);opacity:.35}.frontier-token.found{filter:none;opacity:1;border-color:#f4c8ff77;box-shadow:0 0 15px #df9eff33}
+.frontier-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0}.frontier-actions button{border:1px solid #e8caff55;border-radius:999px;padding:9px 14px;background:#ffffff12;color:#fff;font-size:11px}
+@media(max-width:600px){.frontier-map{min-height:510px}.frontier-node{min-width:72px;padding:6px 3px}.frontier-node .fn-icon{font-size:21px}.frontier-node b{font-size:8px}.frontier-node small{font-size:7px}.frontier-panels{grid-template-columns:1fr}.frontier-map:after{width:100px;height:100px}}
+
 </style>
 </head>
 <body>
@@ -298,7 +329,7 @@ body.menu-open{overflow:hidden}
  </div>
  <div class="world-avatar-row"><button class="world-avatar" onclick="reveal('هاي شوشو بطلة عالمنا 🌷 كل مغامرة هون معمولة عشان ابتسامتك')"><span class="avatar-model girl"><i class="avatar-hair"></i><i class="avatar-face"><b></b><b></b><em></em></i><i class="avatar-body"></i></span><small>شوشو</small></button><button class="world-avatar" onclick="reveal('وهذا أنا… صاحب العالم اللي بناه عشانك، وأحلى مغامرة عندي هي انتي ❤️')"><span class="avatar-model boy"><i class="avatar-hair"></i><i class="avatar-face"><b></b><b></b><em></em></i><i class="avatar-body"></i></span><small>أنا</small></button></div>
  <p class="world-note">مش لازم تخلصي العالم بيوم واحد… خدي راحتك واكتشفي كل جزيرة على مهلك. في أشياء بتظهر لما تستكشفي وفي أشياء مخبيتها إلك للمستقبل 🥹</p>
- <div class="world-actions"><button class="world-chip" onclick="showScreen('photos')">🖼️ ذكرياتنا</button><button class="world-chip" onclick="showScreen('music')">🎧 موسيقانا</button><button class="world-chip" onclick="showScreen('wishes')">🌠 أمنياتنا</button><button class="world-chip" onclick="showScreen('letter')">💌 رسالة مني</button></div>
+ <div class="world-actions"><button class="world-chip" onclick="showScreen('frontier')">🌌 العالم المفتوح</button><button class="world-chip" onclick="showScreen('photos')">🖼️ ذكرياتنا</button><button class="world-chip" onclick="showScreen('music')">🎧 موسيقانا</button><button class="world-chip" onclick="showScreen('wishes')">🌠 أمنياتنا</button><button class="world-chip" onclick="showScreen('letter')">💌 رسالة مني</button></div>
 
  <div class="section-head"><h2>بوابات صغيرة لعوالمنا</h2><p>أماكن إضافية كل واحدة إلها حكاية</p></div>
  <div class="world-gates">
@@ -323,6 +354,32 @@ body.menu-open{overflow:hidden}
   <button class="world-island island-home" style="left:50%;top:13%;transform:translate(-50%,-50%)" onclick="showScreen('timeline')"><span class="island-icon">📜</span><b>فصول حكايتنا</b><small>رحلتنا من البداية</small></button>
   <button class="world-island island-garden" style="left:83%;top:48%;transform:translate(-50%,-50%)" onclick="showScreen('mood')"><span class="island-icon">💗</span><b>جزيرة المشاعر</b><small>كلمة لقلبك</small></button>
   <button class="world-island island-moon" style="left:18%;top:76%;transform:translate(-50%,-50%)" onclick="showScreen('daily')"><span class="island-icon">💌</span><b>رسالة اليوم</b><small>كلمة إلك كل يوم</small></button></div></section>
+
+
+<section id="frontier" class="screen"><div class="wrap frontier-wrap">
+ <div class="section-head"><div class="eyebrow">THE OPEN UNIVERSE · EXPLORE WITHOUT LIMITS</div><h2>🌌 العالم المفتوح</h2><p>كل مكان إله سر وكل سر وراه حكاية… امشي بطريقتك واكتشفي عالمنا</p></div>
+ <div class="frontier-hero"><div class="frontier-kicker">WELCOME TO OUR LITTLE UNIVERSE</div><h2>ما في طريق واحد للحكاية</h2><p>هاي خريطتك يا شوشو… تقدري تروحي لأي جزيرة مفتوحة وتكتشفيها بوقتك. اجمعي شظايا النجوم وافتحي مناطق جديدة وكل زيارة بتترك أثر بعالمنا</p>
+ <div class="frontier-stats"><div class="frontier-stat"><strong id="frontierXP">0</strong><span>نقاط الاستكشاف</span></div><div class="frontier-stat"><strong id="frontierVisited">0/12</strong><span>أماكن اكتشفناها</span></div><div class="frontier-stat"><strong id="frontierLevel">1</strong><span>مستوى المغامرة</span></div></div><div class="frontier-progress"><i id="frontierProgress"></i></div></div>
+ <div class="frontier-map"><div class="frontier-map-label"><span>✦ خريطة النجوم</span><span>المسافة ما إلها مكان هون</span></div><div class="frontier-orbit"></div>
+ <button class="frontier-node n1" data-realm="castle" onclick="visitRealm('castle')"><span class="fn-icon">🏰</span><b>قلعة الأحلام</b><small>بيت المستقبل</small></button>
+ <button class="frontier-node n2" data-realm="garden" onclick="visitRealm('garden')"><span class="fn-icon">🌹</span><b>وادي الورد</b><small>حديقة لا تنام</small></button>
+ <button class="frontier-node n3" data-realm="observatory" onclick="visitRealm('observatory')"><span class="fn-icon">🔭</span><b>مرصد النجوم</b><small>أمنيات بعيدة</small></button>
+ <button class="frontier-node n4" data-realm="beach" onclick="visitRealm('beach')"><span class="fn-icon">🏖️</span><b>شاطئ القمر</b><small>ليلة هادئة</small></button>
+ <button class="frontier-node n5" data-realm="cafe" onclick="visitRealm('cafe')"><span class="fn-icon">☕</span><b>مقهى السحاب</b><small>قعدة إلنا</small></button>
+ <button class="frontier-node n6" data-realm="cinema" onclick="visitRealm('cinema')"><span class="fn-icon">🎬</span><b>سينما الذكريات</b><small>مشاهدنا الحلوة</small></button>
+ <button class="frontier-node n7" data-realm="waterfall" onclick="visitRealm('waterfall')"><span class="fn-icon">💧</span><b>شلال الأمنيات</b><small>أمنية بصوت المي</small></button>
+ <button class="frontier-node n8" data-realm="library" onclick="visitRealm('library')"><span class="fn-icon">📚</span><b>مكتبة الزمن</b><small>رسائل مخبأة</small></button>
+ <button class="frontier-node n9" data-realm="palestine" onclick="visitRealm('palestine')"><span class="fn-icon">🇵🇸</span><b>نجمة فلسطين</b><small>من جهتي إلك</small></button>
+ <button class="frontier-node n10" data-realm="morocco" onclick="visitRealm('morocco')"><span class="fn-icon">🇲🇦</span><b>نجمة المغرب</b><small>من عالمك إلي</small></button>
+ <button class="frontier-node n11" data-realm="bridge" onclick="visitRealm('bridge')"><span class="fn-icon">🌉</span><b>جسر المسافات</b><small>قريبين ولو بعيد</small></button>
+ <button class="frontier-node n12" data-realm="secret" onclick="visitRealm('secret')"><span class="fn-icon">🗝️</span><b>البوابة المخفية</b><small>سر ينتظر شجاعتك</small></button></div>
+ <div class="frontier-legend"><span>✦ أماكن مفتوحة</span><span>⭐ زيارة جديدة = نجمة</span><span>🔒 بعض الأسرار تظهر مع التقدم</span></div>
+ <div class="frontier-panels"><div class="frontier-panel"><h3>🧭 دفتر الرحلة</h3><p>مهام صغيرة بتخلي العالم يكبر مع كل خطوة</p>
+ <div class="frontier-quest">🌱 اكتشفي أول 3 أماكن <b id="questThree">0/3</b></div><div class="frontier-quest">✨ اجمعي 6 شظايا نجوم <b id="questStars">0/6</b></div><div class="frontier-quest">🗺️ افتحي نصف الخريطة <b id="questHalf">0/6</b></div><div class="frontier-quest">💌 اكتشفي البوابة المخفية <b id="questSecret">مقفلة</b></div></div>
+ <div class="frontier-panel"><h3>🌟 مجموعة شظايا النور</h3><p>كل مكان جديد بيعطيكي شظية… اجمعيهم عشان تفتحي أسرار عالمنا</p><div class="frontier-collection" id="frontierTokens"></div><div class="frontier-reward" id="frontierReward">السر الأول ينتظرك عند 3 زيارات</div></div></div>
+ <div class="frontier-actions"><button onclick="showScreen('world3d')">↩ الرجوع للعالم الرئيسي</button><button onclick="showScreen('games')">🎮 ألعابنا</button><button onclick="showScreen('photos')">🖼️ معرض الذكريات</button></div>
+ <div class="glass" style="text-align:center"><h3>💫 تذكري</h3><p class="letter">مش مطلوب منك تخلصي كل شيء اليوم يا شوشو<br>كل مرة ترجعي فيها رح تلاقي عالمنا مستنيكي من نفس المكان</p></div>
+</div></section>
 
 <section id="map" class="screen"><div class="wrap"><div class="section-head"><h2>خريطة عالمنا 🪐</h2><p>اختاري مكان وخلي الحكاية تاخدك لمفاجأة</p></div><div class="grid">
 <button class="tile" onclick="showScreen('garden')"><span class="emoji">🌹</span><b>حديقة شوشو</b><small>ورود ورسائل مخبأة</small></button>
@@ -442,7 +499,7 @@ body.menu-open{overflow:hidden}
 <button class="nav-close" type="button" onclick="closeWorldMenu()" aria-label="إغلاق">×</button>
 <div class="nav-heading"><span class="sigil">✧</span><h2>بوابات عالم شوشو</h2><p>اختاري نجمتك… وكل طريق بوديكي لمكان من حكايتنا</p></div>
 <div class="nav-group"><h3 class="nav-group-title">✦ قلب العالم</h3><div class="nav-grid">
-<button class="nav-place" data-screen="home"><span class="nav-emoji">🏡</span>الرئيسية</button><button class="nav-place" data-screen="world3d"><span class="nav-emoji">🌌</span>عالمنا</button><button class="nav-place" data-screen="map"><span class="nav-emoji">🪐</span>الخريطة</button>
+<button class="nav-place" data-screen="home"><span class="nav-emoji">🏡</span>الرئيسية</button><button class="nav-place" data-screen="world3d"><span class="nav-emoji">🌌</span>عالمنا</button><button class="nav-place" data-screen="map"><span class="nav-emoji">🪐</span>الخريطة</button><button class="nav-place" data-screen="frontier"><span class="nav-emoji">🌌</span>العالم المفتوح</button>
 </div></div>
 <div class="nav-group"><h3 class="nav-group-title">✦ أماكننا السحرية</h3><div class="nav-grid">
 <button class="nav-place" data-screen="garden"><span class="nav-emoji">🌸</span>الحديقة</button><button class="nav-place" data-screen="moon"><span class="nav-emoji">🌙</span>مرصد القمر</button><button class="nav-place" data-screen="future"><span class="nav-emoji">🏰</span>المستقبل</button><button class="nav-place" data-screen="library"><span class="nav-emoji">📚</span>المكتبة</button><button class="nav-place" data-screen="bottles"><span class="nav-emoji">🌊</span>بحر الرسائل</button><button class="nav-place" data-screen="wishes"><span class="nav-emoji">🌠</span>سماء الأمنيات</button>
@@ -496,7 +553,7 @@ const songs = [
 ];
 let songIndex=0,watered=0;
 function openGateLetter(){$("gateEnvelope").classList.add("hidden");$("gateLetter").classList.remove("hidden");sparkleBurst(window.innerWidth/2,window.innerHeight/2,18)}
-function enterWorld(){document.body.classList.add("world-open");sparkleBurst(window.innerWidth/2,window.innerHeight/2,42);setTimeout(()=>{$("gate").classList.add("hidden");document.body.classList.remove("world-open");$("world").classList.remove("hidden");$("nav").classList.add("hidden");$("nav-orb").classList.remove("hidden");showScreen("world3d");loadWorldStars();buildGallery();buildPlaylist();updateDays();loadExtraProgress();},650)}
+function enterWorld(){document.body.classList.add("world-open");sparkleBurst(window.innerWidth/2,window.innerHeight/2,42);setTimeout(()=>{$("gate").classList.add("hidden");document.body.classList.remove("world-open");$("world").classList.remove("hidden");$("nav").classList.add("hidden");$("nav-orb").classList.remove("hidden");showScreen("world3d");loadWorldStars();buildGallery();buildPlaylist();updateDays();loadExtraProgress();renderFrontier();},650)}
 function sparkleBurst(x,y,count=12){const glyphs=["✨","💗","♡","🌸","⭐"];for(let i=0;i<count;i++){const el=document.createElement("span");el.className="sparkle";el.textContent=glyphs[Math.floor(Math.random()*glyphs.length)];el.style.left=x+"px";el.style.top=y+"px";el.style.setProperty("--dx",(Math.random()*180-90)+"px");el.style.setProperty("--dy",(Math.random()*-180-20)+"px");document.body.appendChild(el);setTimeout(()=>el.remove(),1200)}}
 document.addEventListener("click",e=>{if(e.target.closest("button,.photo,.rose,.tile"))sparkleBurst(e.clientX,e.clientY,5)},{passive:true});
 (function animateSky(){const canvas=$("skyCanvas");if(!canvas)return;const ctx=canvas.getContext("2d");let w=0,h=0,stars=[];function resize(){w=canvas.width=window.innerWidth* Math.min(window.devicePixelRatio||1,1.5);h=canvas.height=window.innerHeight*Math.min(window.devicePixelRatio||1,1.5);canvas.style.width=window.innerWidth+"px";canvas.style.height=window.innerHeight+"px";stars=Array.from({length:Math.min(85,Math.floor(window.innerWidth/5))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.35,a:Math.random()*.65+.2,s:Math.random()*.012+.003,p:Math.random()*6.28}))}function frame(){ctx.clearRect(0,0,w,h);for(const st of stars){st.p+=st.s;const glow=st.a*(.65+.35*Math.sin(st.p));ctx.beginPath();ctx.arc(st.x,st.y,st.r,0,Math.PI*2);ctx.fillStyle="rgba(255,225,246,"+glow+")";ctx.shadowBlur=st.r*7;ctx.shadowColor="#ffb5df";ctx.fill()}ctx.shadowBlur=0;requestAnimationFrame(frame)}resize();window.addEventListener("resize",resize);frame()})();
@@ -611,6 +668,27 @@ function loadDreams(){try{const saved=JSON.parse(localStorage.getItem('shoshoDre
 loadDailyMessage();loadDreams();
 resetMemoryGame();
 loadWishes();
+
+
+/* Open universe exploration state */
+const realmInfo={
+castle:{msg:"هاي القلعة إلنا يا شوشو… كل غرفة فيها حلم من أحلامنا وأول قهوة وأول مشوار وأول صورة سوا. خليها مفتوحة بقلبك لليوم اللي نصير فيه أقرب ❤️"},
+garden:{msg:"كل وردة هون إلها لون من ألوان ضحكتك… خدي وردة من هالوادي وخليها تذكرك إنك محبوبة بكل حالاتك 🌹"},
+observatory:{msg:"من هون بنشوف نفس السما حتى لو كل واحد بمكان… اختاري نجمة وتذكري إن في قلب بتمنى لك كل الخير ✨"},
+beach:{msg:"تخيلي صوت الموج والليل هادي وإحنا بنحكي بدون ما نستعجل الوقت… هاي زاويتك للراحة يا روحي 🌙"},
+cafe:{msg:"طاولة لشخصين وقهوتين وحكي كثير… لسه القعدة الحقيقية مستنيتنا ☕❤️"},
+cinema:{msg:"كل صورة وكل تفصيلة إلها مشهد خاص… خلي الذكريات تحكي عن الأيام اللي جمعتنا 🎬"},
+waterfall:{msg:"ارمي أمنية بقلبك وخلي المي تحملها للسما… يمكن أحلى الأيام لسه قدامنا 💧"},
+library:{msg:"في كلمات ما بتنقال بسرعة… خليها محفوظة هون لوقت تحتاجي تسمعيها 📚"},
+palestine:{msg:"من جهتي من هالعالم إلك نجمة صغيرة… فيها كل الحنية وكل الدعوات الحلوة اللي بتطلع من قلبي 🇵🇸"},
+morocco:{msg:"ومن عالمك يا شوشو وصل نورك لعندي… المسافات بين البلدان ما قدرت تمنع حكايتنا إنها تبدأ 🇲🇦"},
+bridge:{msg:"الجسر هذا ما بينقاس بالكيلومترات… كل رسالة واهتمام ووقت بنعطيه لبعض هو خطوة أقرب 🫂"},
+secret:{msg:"وصلتي للسر يا شوشو… لو قدرت أختار مكان واحد أكون فيه هسا فهو المكان اللي انتي فيه. هاي البوابة بتفتحلك كل الحكاية من جديد ❤️"}
+};
+function getFrontier(){try{return JSON.parse(localStorage.getItem("shoshoFrontier")||'{"visited":[],"xp":0,"fragments":0}')}catch(e){return {visited:[],xp:0,fragments:0}}}
+function saveFrontier(d){localStorage.setItem("shoshoFrontier",JSON.stringify(d));renderFrontier()}
+function visitRealm(key){const d=getFrontier(),info=realmInfo[key];if(!info)return;const fresh=!d.visited.includes(key);if(key==="secret"&&d.visited.length<6){reveal("البوابة لسه مقفلة… اكتشفي 6 أماكن أول وبترجع تفتحلك ✨");return}if(fresh){d.visited.push(key);d.xp+=100;d.fragments=Math.min(6,d.fragments+1);saveFrontier(d);sparkleBurst(window.innerWidth/2,window.innerHeight/2,18)}else{d.xp+=10;saveFrontier(d)}reveal((fresh?"اكتشاف جديد! +100 نقطة وشظية نور ✨\n\n":"رجعتي لمكان بتحبيه 💗\n\n")+info.msg)}
+function renderFrontier(){const d=getFrontier(),n=d.visited.length;const set=(id,v)=>{const el=$(id);if(el)el.textContent=v};set("frontierXP",d.xp);set("frontierVisited",n+"/12");set("frontierLevel",Math.floor(d.xp/300)+1);const bar=$("frontierProgress");if(bar)bar.style.width=(n/12*100)+"%";set("questThree",Math.min(n,3)+"/3");set("questStars",Math.min(d.fragments,6)+"/6");set("questHalf",Math.min(n,6)+"/6");set("questSecret",n>=6?"مفتوحة ✨":"مقفلة");document.querySelectorAll(".frontier-node").forEach(el=>{const k=el.dataset.realm;el.classList.toggle("done",d.visited.includes(k));el.classList.toggle("locked",k==="secret"&&n<6);let m=el.querySelector(".fn-mark");if(d.visited.includes(k)&&!m){m=document.createElement("span");m.className="fn-mark";m.textContent="✓";el.appendChild(m)}else if(!d.visited.includes(k)&&m)m.remove()});const t=$("frontierTokens");if(t)t.innerHTML=Array.from({length:6},(_,i)=>'<span class="frontier-token '+(i<d.fragments?'found':'')+'">'+(i<d.fragments?'✦':'✧')+'</span>').join("");set("frontierReward",n>=6?"اكتمل النور… البوابة المخفية صارت إلك 💜":n>=3?"انفتح السر الأول… كملي استكشافك":"السر الأول ينتظرك عند 3 زيارات")}
 
 </script>
 </body></html>
