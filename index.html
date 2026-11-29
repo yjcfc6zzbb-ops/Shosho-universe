@@ -46,6 +46,31 @@ footer{text-align:center;color:#a99db9;font-size:12px;padding:25px 0}.heart{colo
 .reason-box{min-height:125px;display:grid;place-items:center;text-align:center;font-size:18px;line-height:2;color:#fff0f8}
 .teddy{font-size:85px;text-align:center;filter:drop-shadow(0 0 18px #d7a7ff)}
 
+/* DREAMY LAVENDER + ROSE THEME */
+:root{--bg:#171329;--panel:rgba(206,177,255,.095);--line:rgba(230,202,255,.2);--pink:#f2a9d0;--lav:#c7a6f5;--text:#fff7ff;--muted:#d3c3e5}
+body{background:radial-gradient(ellipse at 12% 8%,#57376e 0,transparent 38%),radial-gradient(ellipse at 88% 22%,#442b68 0,transparent 36%),radial-gradient(ellipse at 55% 100%,#432343 0,transparent 42%),linear-gradient(145deg,#100d20,#211532 52%,#29182f)}
+body:before{opacity:.58;background-image:radial-gradient(1.5px 1.5px at 12% 20%,#fff 99%,transparent),radial-gradient(1px 1px at 70% 12%,#ffe4f4 99%,transparent),radial-gradient(2px 2px at 42% 72%,#e7caff 99%,transparent),radial-gradient(1px 1px at 88% 80%,#fff 99%,transparent),radial-gradient(1px 1px at 25% 88%,#ffd8ec 99%,transparent)}
+.glass{background:linear-gradient(145deg,rgba(225,198,255,.13),rgba(255,191,220,.055));border-color:rgba(232,207,255,.22);box-shadow:0 18px 50px #08031355,inset 0 1px 0 #ffffff12}
+.btn{background:linear-gradient(110deg,#c46caa,#8067bd 58%,#b18acb);box-shadow:0 8px 28px #b77bc944}
+.btn.secondary,.tile,.feature-card{background:linear-gradient(145deg,#ffffff13,#d7b2ff08)}
+nav{background:rgba(27,19,43,.94);border-color:#e4c7ff38;box-shadow:0 12px 35px #08031388}
+nav button.active,nav button:hover{background:linear-gradient(120deg,#b96f9e55,#9c83d755)}
+.hero h1{background:linear-gradient(90deg,#fff9ff,#f6b9d8,#d4baff,#f3d6a8);-webkit-background-clip:text}
+.eyebrow{color:#f3b3d5}
+.section-head h2,.feature-card h3{color:#ffe0f0}
+.tile{border-color:#e5c7ff30;box-shadow:inset 0 1px 0 #ffffff12}
+.tile:hover,.rose:hover,.star-cell:hover{border-color:#f2b6dc;box-shadow:0 0 22px #d59be833}
+.field,textarea{background:#171126cc;border-color:#d9b8ee55}
+.progress span{background:linear-gradient(90deg,#ee9fc9,#b99ae9,#f0d1a0)}
+.letter-paper{box-shadow:0 0 35px #e7a9d855}
+.gate-card{background:linear-gradient(145deg,rgba(220,191,255,.16),rgba(255,190,220,.08))}
+.game-card{background:linear-gradient(145deg,#ffffff13,#d7b2ff08);border:1px solid #e7c9ff30;border-radius:22px;padding:18px;margin:14px 0}
+.game-card h3{margin:0 0 8px;color:#ffe0f0}
+.game-status{min-height:28px;color:#e9cce8;font-size:14px;line-height:1.8}
+.memory-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+.memory-card{min-height:74px;border-radius:16px;border:1px solid #e7c9ff35;background:#ffffff0c;color:white;font-size:28px}
+.memory-card.open,.memory-card.matched{background:linear-gradient(145deg,#d995c944,#a98ce955);border-color:#f3b9dd}
+.game-heart{font-size:25px;border-radius:15px;min-width:58px;min-height:58px;border:1px solid #f1b9dc55;background:#f4b2d51c;color:white}
 </style>
 </head>
 <body>
@@ -91,6 +116,7 @@ footer{text-align:center;color:#a99db9;font-size:12px;padding:25px 0}.heart{colo
 <button class="tile" onclick="showScreen('photos')"><span class="emoji">🖼️</span><b>معرض لحظاتنا</b><small>صورنا وذكرياتنا</small></button>
 <button class="tile" onclick="showScreen('music')"><span class="emoji">🎧</span><b>أغانينا</b><small>موسيقى بتشبهنا</small></button>
 <button class="tile" onclick="showScreen('quiz')"><span class="emoji">💗</span><b>قديش بتعرفيني؟</b><small>اختبار صغير</small></button>
+<button class="tile" onclick="showScreen('games')"><span class="emoji">🎮</span><b>مملكة الألعاب</b><small>تحديات وضحك ومفاجآت</small></button>
 <button class="tile" onclick="showScreen('letter')"><span class="emoji">💌</span><b>آخر محطة</b><small>رسالة من قلبي</small></button>
 
 <button class="tile" onclick="showScreen('reasons')"><span class="emoji">💗</span><b>100 سبب بحبك</b><small>كل مرة سبب جديد</small></button>
@@ -155,6 +181,12 @@ footer{text-align:center;color:#a99db9;font-size:12px;padding:25px 0}.heart{colo
 <div class="wish">أن يكون حبنا راحة وأمان مش ضغط أو خوف</div>
 </div></div></section>
 
+<section id="games" class="screen"><div class="wrap">
+<div class="section-head"><div class="eyebrow">PLAY WITH LOVE</div><h2>مملكة ألعاب شوشو 🎮</h2><p>ثلاث ألعاب صغيرة معمولة عشان تضحكي وتنبسطي يا شوشتي</p></div>
+<div class="game-card"><h3>💗 تحدي جمع القلوب</h3><p class="muted">اضغطي على القلب واجمعي أكبر عدد خلال 15 ثانية</p><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>الوقت <b id="heartTime">15</b> ثانية</span><span>القلوب <b id="heartScore">0</b></span></div><div style="text-align:center;padding:16px"><button id="heartTap" class="game-heart" onclick="tapHeart()" disabled>♡</button></div><div id="heartStatus" class="game-status">اضغطي ابدئي لما تكوني جاهزة</div><button class="btn small" id="heartStart" onclick="startHeartGame()">ابدئي التحدي</button></div>
+<div class="game-card"><h3>🌸 لعبة الذاكرة</h3><p class="muted">اقلبي البطاقات واكتشفي الأزواج المتشابهة</p><div id="memoryBoard" class="memory-board"></div><div id="memoryStatus" class="game-status">حاولي تلاقي كل الأزواج الستة</div><button class="btn secondary small" onclick="resetMemoryGame()">خلينا نعيدها</button></div>
+<div class="game-card"><h3>✨ عجلة الحظ الحلو</h3><p class="muted">اختاري زر وخلي الحظ يختارلك رسالة من قلبي</p><div style="text-align:center;font-size:54px;margin:12px">🎡</div><div id="fortuneText" class="game-status">مستعدة لمفاجأة صغيرة؟</div><div style="text-align:center"><button class="btn" onclick="spinFortune()">لفّي العجلة ♡</button></div></div>
+</div></section>
 <section id="letter" class="screen"><div class="wrap"><div class="section-head"><h2>آخر محطة… إلك انتي 💌</h2><p>افتحي الرسالة وخدي وقتك بقراءتها</p></div><div class="glass"><div class="letter">شوشتي وحبيبتي
 
 أربع شهور مرقوا من يوم ما دخلتي حياتي ويمكن بالنسبة للعالم هي مدة قصيرة بس بالنسبة إلي فيهم تفاصيل ومشاعر وأيام صارت غالية على قلبي
@@ -175,7 +207,7 @@ footer{text-align:center;color:#a99db9;font-size:12px;padding:25px 0}.heart{colo
 — من قلبي إلك</div><div style="text-align:center;margin-top:25px"><button class="btn" onclick="reveal('هاي مش النهاية يا شوشو… هاي بس بداية عالم كامل إلنا سوا 🥹❤️')">اضغطي على قلبي ♡</button></div></div><footer>صُنع بكل الحب لشوشو <span class="heart">♥</span> 29.11.2026</footer></div></section>
 </main>
 <nav id="nav" class="hidden">
-<button data-screen="home" class="active">الرئيسية</button><button data-screen="map">الخريطة</button><button data-screen="garden">الحديقة</button><button data-screen="memories">حكايتنا</button><button data-screen="library">الأسرار</button><button data-screen="bottles">الرسائل</button><button data-screen="wishes">الأمنيات</button><button data-screen="photos">الصور</button><button data-screen="music">الأغاني</button><button data-screen="quiz">اختبار</button><button data-screen="letter">الرسالة</button><button data-screen="reasons">100 سبب</button><button data-screen="comfort">الدفا</button><button data-screen="future">المستقبل</button><button data-screen="stars">النجوم</button><button data-screen="moon">القمر</button><button data-screen="promises">وعودنا</button>
+<button data-screen="home" class="active">الرئيسية</button><button data-screen="map">الخريطة</button><button data-screen="garden">الحديقة</button><button data-screen="memories">حكايتنا</button><button data-screen="library">الأسرار</button><button data-screen="bottles">الرسائل</button><button data-screen="wishes">الأمنيات</button><button data-screen="photos">الصور</button><button data-screen="music">الأغاني</button><button data-screen="quiz">اختبار</button><button data-screen="games">الألعاب</button><button data-screen="letter">الرسالة</button><button data-screen="reasons">100 سبب</button><button data-screen="comfort">الدفا</button><button data-screen="future">المستقبل</button><button data-screen="stars">النجوم</button><button data-screen="moon">القمر</button><button data-screen="promises">وعودنا</button>
 </nav>
 <div id="messageModal" class="modal" onclick="if(event.target===this)closeModal()"><button class="close" onclick="closeModal()">×</button><div class="glass modal-box"><div style="font-size:42px">💗</div><p id="modalText" class="letter"></p><button class="btn small" onclick="closeModal()">رجوع لعالمنا</button></div></div>
 <div id="imageModal" class="modal" onclick="if(event.target===this)closeImage()"><button class="close" onclick="closeImage()">×</button><div class="modal-box"><img id="largeImage" alt="ذكرى من صورنا"><p id="largeCaption"></p></div></div>
@@ -290,6 +322,18 @@ function buildStars(){const b=$("starBoard");b.innerHTML="";for(let i=0;i<10;i++
 function resetStars(){foundStars.clear();localStorage.removeItem("shoshoStars");buildStars()}
 function loadExtraProgress(){reasonIndex=Number(localStorage.getItem("shoshoReasonIndex")||0);$("reasonText").textContent=loveReasons[reasonIndex];$("reasonCount").textContent="السبب "+(reasonIndex+1)+" من 100";$("reasonProgress").style.width=(reasonIndex+1)+"%";buildBucket();buildStars()}
 
+/* SHOSHO MINI GAMES */
+let heartGameTimer=null,heartGameActive=false,heartGameScore=0,heartGameLeft=15;
+function startHeartGame(){clearInterval(heartGameTimer);heartGameScore=0;heartGameLeft=15;heartGameActive=true;$("heartScore").textContent="0";$("heartTime").textContent="15";$("heartTap").disabled=false;$("heartStatus").textContent="يلا يا شوشو ورجينا سرعتك! 💗";$("heartStart").textContent="ابدئي من جديد";heartGameTimer=setInterval(()=>{heartGameLeft--;$("heartTime").textContent=heartGameLeft;if(heartGameLeft<=0){clearInterval(heartGameTimer);heartGameActive=false;$("heartTap").disabled=true;$("heartStatus").textContent=heartGameScore>=20?"ياااا سلام! ملكة القلوب بلا منازع 👑❤️":"جمعتي "+heartGameScore+" قلب! جولة ثانية وبتحطمي رقمك 🌷"}},1000)}
+function tapHeart(){if(!heartGameActive)return;heartGameScore++;$("heartScore").textContent=heartGameScore;const b=$("heartTap");b.textContent=["♡","💗","💖","💕","💘"][Math.floor(Math.random()*5)];b.style.transform="scale(1.12)";setTimeout(()=>b.style.transform="",100)}
+const memorySymbols=["🌙","🌷","💗","⭐","🦋","🎀"];
+let memoryDeck=[],memoryOpen=[],memoryMatched=0,memoryLock=false;
+function resetMemoryGame(){memoryDeck=[...memorySymbols,...memorySymbols].sort(()=>Math.random()-.5);memoryOpen=[];memoryMatched=0;memoryLock=false;const board=$("memoryBoard");board.innerHTML="";memoryDeck.forEach((sym,i)=>{const b=document.createElement("button");b.className="memory-card";b.textContent="♡";b.setAttribute("aria-label","بطاقة مخفية");b.onclick=()=>flipMemoryCard(i,b);board.appendChild(b)});$("memoryStatus").textContent="ستة أزواج مخبأة… ورجينا ذاكرتك يا شوشو!"}
+function flipMemoryCard(i,b){if(memoryLock||memoryOpen.some(x=>x.i===i)||b.classList.contains("matched"))return;b.textContent=memoryDeck[i];b.classList.add("open");memoryOpen.push({i,b});if(memoryOpen.length===2){if(memoryDeck[memoryOpen[0].i]===memoryDeck[memoryOpen[1].i]){memoryOpen.forEach(x=>{x.b.classList.remove("open");x.b.classList.add("matched")});memoryMatched++;memoryOpen=[];$("memoryStatus").textContent=memoryMatched===6?"يا ذكية! لقيتي كل الأزواج 🥹🌸":"أحسنتي! ضل "+(6-memoryMatched)+" أزواج"}else{memoryLock=true;setTimeout(()=>{memoryOpen.forEach(x=>{x.b.textContent="♡";x.b.classList.remove("open")});memoryOpen=[];memoryLock=false},750)}}}
+const fortunes=["اليوم إلك حضن كبير حتى لو بينا مسافات 🫂","في ضحكة حلوة ناطرتك فلا تبخلي فيها على حالك 🌷","تذكري إنك أجمل نجمة بهالعالم ✨","رسالة سرية: في حدا بحبك قد الدنيا ❤️","أمنية صغيرة: يومك يكون خفيف وقلبك مرتاح 🌙","جائزة العجلة: قبلة على جبينك وورد كثير 💋"];
+function spinFortune(){const t=$("fortuneText");t.textContent="العجلة بتلف… ✨";setTimeout(()=>{t.textContent=fortunes[Math.floor(Math.random()*fortunes.length)]},650)}
+
+resetMemoryGame();
 loadWishes();
 
 </script>
