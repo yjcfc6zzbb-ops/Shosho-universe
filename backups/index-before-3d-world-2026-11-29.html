@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090719">
+<title>SHOSHO UNIVERSE ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+:root{--bg:#090719;--panel:rgba(255,255,255,.075);--line:rgba(255,255,255,.14);--pink:#ff9bc8;--lav:#c9b7ff;--text:#fff8ff;--muted:#c9bfd8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 20% 10%,#39204e 0,transparent 36%),radial-gradient(ellipse at 85% 30%,#1d2850 0,transparent 34%),linear-gradient(150deg,#080615,#100b25 55%,#160c25);color:var(--text);font-family:'Cairo',sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(1px 1px at 12% 20%,white 99%,transparent),radial-gradient(1px 1px at 70% 12%,white 99%,transparent),radial-gradient(2px 2px at 42% 72%,#ffd6ee 99%,transparent),radial-gradient(1px 1px at 88% 80%,white 99%,transparent),radial-gradient(1px 1px at 25% 88%,white 99%,transparent);background-size:190px 170px,230px 220px,270px 250px,180px 210px,240px 190px;z-index:-1}
+button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}.screen{display:none;min-height:100vh;padding:28px 16px 110px;animation:fade .5s ease}.screen.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.wrap{width:min(900px,100%);margin:auto}.hero{text-align:center;padding:40px 12px 25px}.eyebrow{color:var(--pink);letter-spacing:3px;font-size:12px;font-weight:700}.hero h1{font-size:clamp(35px,8vw,68px);line-height:1.2;margin:12px 0;background:linear-gradient(90deg,#fff,#ffc1df,#c8b8ff);-webkit-background-clip:text;color:transparent}.hero p{color:var(--muted);line-height:2}.glass{background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(16px);border-radius:24px;padding:20px;margin:14px 0;box-shadow:0 15px 45px #0003}.section-head{text-align:center;margin:10px auto 24px}.section-head h2{font-size:clamp(25px,6vw,36px);margin:0 0 6px}.section-head p,.muted{color:var(--muted);line-height:1.9}.btn{border:1px solid #ffffff2c;color:white;background:linear-gradient(110deg,#a94d88,#6652a5);padding:12px 22px;border-radius:999px;box-shadow:0 8px 25px #9b4e9b30;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}.btn.secondary{background:#ffffff10}.btn.small{padding:8px 15px;font-size:13px}.field{width:100%;background:#080615aa;border:1px solid var(--line);color:white;padding:14px;border-radius:14px;outline:none;text-align:center}.field:focus{border-color:var(--pink)}.gate{min-height:100vh;display:grid;place-items:center;padding:20px}.gate-card{width:min(430px,100%);text-align:center}.gate-card .moon{font-size:60px;filter:drop-shadow(0 0 20px #ffacd8)}.gate-card h1{font-size:32px;margin:8px}.gate-card p{color:var(--muted);line-height:1.9}.error{color:#ff9dba;min-height:24px;font-size:13px}
+#skyCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#gate{position:relative;z-index:2}.gate-card{position:relative;overflow:hidden}
+.gate-envelope{padding-top:8px}.envelope-icon{font-size:86px;filter:drop-shadow(0 0 22px #ff9bc8);animation:floatEnvelope 2.8s ease-in-out infinite}
+@keyframes floatEnvelope{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+.gate-letter{animation:letterReveal .8s cubic-bezier(.2,.8,.2,1)}@keyframes letterReveal{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.letter-paper{background:linear-gradient(145deg,#fff1f7,#f8e7f5);color:#4b2946;border-radius:18px;padding:18px 17px;margin:18px 0;box-shadow:0 0 35px #ff9bc855;text-align:right}
+.letter-paper .letter{color:#603b58;font-size:14px}.gate-heart-btn{animation:gateGlow 1.8s ease-in-out infinite}
+.gate-heart-btn span{display:inline-block;font-size:20px;animation:heartBeat 1.2s infinite}
+@keyframes gateGlow{0%,100%{box-shadow:0 0 14px #ff8fbe44}50%{box-shadow:0 0 30px #ff8fbeaa,0 0 55px #b99cff55}}
+.sparkle{position:fixed;z-index:80;pointer-events:none;font-size:18px;animation:sparkleFly 1.1s ease-out forwards}
+@keyframes sparkleFly{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.3)}}
+body.world-open .gate-card{animation:portalOut .9s ease forwards}@keyframes portalOut{to{opacity:0;transform:scale(1.12);filter:blur(8px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+nav{position:fixed;z-index:20;bottom:12px;left:50%;transform:translateX(-50%);width:min(720px,calc(100% - 20px));display:flex;gap:5px;overflow-x:auto;padding:9px;background:#110d24eF;border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(18px);scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav button{flex:0 0 auto;border:0;background:transparent;color:#cfc5dc;padding:9px 12px;border-radius:14px;font-size:12px}nav button.active,nav button:hover{background:#ffffff18;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}.stat strong{display:block;color:var(--pink);font-size:23px}.stat span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{border:1px solid var(--line);background:#ffffff0a;border-radius:18px;padding:16px;text-align:center;min-height:112px;display:grid;place-items:center;color:white}.tile .emoji{font-size:28px}.tile small{color:var(--muted)}.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{aspect-ratio:4/5;overflow:hidden;border-radius:17px;border:1px solid var(--line);background:linear-gradient(145deg,#3c2850,#15152e);position:relative;cursor:pointer}.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}.photo:hover img{transform:scale(1.05)}.photo span{position:absolute;bottom:0;right:0;left:0;padding:22px 9px 9px;background:linear-gradient(transparent,#090719d9);font-size:12px;text-align:center}
+.rose-garden{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.rose{font-size:38px;border:1px solid var(--line);border-radius:18px;padding:16px 5px;background:#ffffff09;cursor:pointer}.rose:active{transform:scale(.96)}.flower{font-size:65px;text-align:center;filter:drop-shadow(0 0 18px #ff9bc8);transition:.4s}.progress{height:9px;background:#ffffff18;border-radius:20px;overflow:hidden}.progress span{height:100%;display:block;background:linear-gradient(90deg,#ff8fca,#c3a8ff);width:0;transition:.3s}
+.timeline{border-right:2px solid #d99acb66;margin-right:12px;padding-right:22px}.moment{position:relative;margin:0 0 22px}.moment:before{content:"";position:absolute;right:-29px;top:9px;width:11px;height:11px;background:var(--pink);border-radius:50%;box-shadow:0 0 12px var(--pink)}.moment h3{margin:0;color:#ffd0e7}.moment p{margin:5px 0;color:var(--muted);line-height:1.8}
+.player{text-align:center}.disc{width:160px;height:160px;margin:10px auto 20px;border-radius:50%;background:radial-gradient(circle,#fff 0 4%,#1b142b 5% 20%,#a74e8e 21% 24%,#211531 25% 100%);border:7px solid #ffffff18;box-shadow:0 0 35px #e78fc655;animation:spin 8s linear infinite;animation-play-state:paused}.disc.playing{animation-play-state:running}@keyframes spin{to{transform:rotate(360deg)}}.track{font-weight:700;font-size:18px}.player-controls{display:flex;justify-content:center;align-items:center;gap:12px;margin:16px}.control{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#ffffff12;color:white;font-size:18px}.control.main{background:linear-gradient(130deg,#c65e9e,#6e5ab0);width:58px;height:58px}.playlist{display:grid;gap:7px;margin-top:15px}.song{width:100%;text-align:right;border:1px solid transparent;background:#ffffff08;color:#eee;padding:10px 13px;border-radius:12px;font-size:13px}.song.current{border-color:#ff9bc8aa;background:#ff9bc81a}.song span{color:var(--muted);font-size:11px}
+textarea{width:100%;min-height:90px;resize:vertical;background:#080615aa;border:1px solid var(--line);border-radius:14px;padding:12px;color:white;font:inherit}.wish{padding:12px;border-radius:14px;background:#ffffff0b;margin:8px 0;border:1px solid #ffffff12;line-height:1.8}
+.quiz-option{display:block;width:100%;text-align:right;margin:8px 0;padding:12px 15px;border-radius:13px;background:#ffffff0c;border:1px solid var(--line);color:white}.quiz-option:hover{border-color:var(--pink)}
+.modal{position:fixed;inset:0;z-index:50;background:#05030deF;display:none;place-items:center;padding:20px}.modal.show{display:grid}.modal-box{max-width:650px;width:100%;text-align:center}.modal-box img{max-width:100%;max-height:75vh;object-fit:contain;border-radius:18px}.close{position:absolute;top:18px;left:18px;background:#ffffff18;border:1px solid var(--line);color:white;border-radius:50%;width:42px;height:42px;font-size:22px}
+footer{text-align:center;color:#a99db9;font-size:12px;padding:25px 0}.heart{color:#ff8fbe}.letter{font-size:16px;line-height:2.2;white-space:pre-line}.notice{font-size:12px;color:#c7bad7;line-height:1.8}
+@media(min-width:650px){.photo-grid{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(3,1fr)}.screen{padding-top:45px}.rose-garden{grid-template-columns:repeat(6,1fr)}}
+
+/* SHOSHO UNIVERSE expansion */
+.feature-card{background:linear-gradient(145deg,#ffffff12,#ffffff06);border:1px solid var(--line);border-radius:20px;padding:17px;margin:10px 0}
+.feature-card h3{margin:0 0 8px;color:#ffd0e7}.feature-card p{color:var(--muted);line-height:1.9}
+.reason-number{font-size:12px;color:var(--pink);margin-bottom:8px}.big-heart{font-size:74px;filter:drop-shadow(0 0 20px #ff86bd);animation:heartBeat 1.6s infinite}
+@keyframes heartBeat{0%,100%{transform:scale(1)}12%{transform:scale(1.12)}24%{transform:scale(1)}}
+.star-board{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.star-cell{min-height:62px;border:1px solid var(--line);border-radius:15px;background:#ffffff0b;color:white;font-size:25px}.star-cell.found{background:#ffb4d51f;border-color:#ff9bc8}
+.reason-box{min-height:125px;display:grid;place-items:center;text-align:center;font-size:18px;line-height:2;color:#fff0f8}
+.teddy{font-size:85px;text-align:center;filter:drop-shadow(0 0 18px #d7a7ff)}
+
+/* DREAMY LAVENDER + ROSE THEME */
+:root{--bg:#171329;--panel:rgba(206,177,255,.095);--line:rgba(230,202,255,.2);--pink:#f2a9d0;--lav:#c7a6f5;--text:#fff7ff;--muted:#d3c3e5}
+body{background:radial-gradient(ellipse at 12% 8%,#57376e 0,transparent 38%),radial-gradient(ellipse at 88% 22%,#442b68 0,transparent 36%),radial-gradient(ellipse at 55% 100%,#432343 0,transparent 42%),linear-gradient(145deg,#100d20,#211532 52%,#29182f)}
+body:before{opacity:.58;background-image:radial-gradient(1.5px 1.5px at 12% 20%,#fff 99%,transparent),radial-gradient(1px 1px at 70% 12%,#ffe4f4 99%,transparent),radial-gradient(2px 2px at 42% 72%,#e7caff 99%,transparent),radial-gradient(1px 1px at 88% 80%,#fff 99%,transparent),radial-gradient(1px 1px at 25% 88%,#ffd8ec 99%,transparent)}
+.glass{background:linear-gradient(145deg,rgba(225,198,255,.13),rgba(255,191,220,.055));border-color:rgba(232,207,255,.22);box-shadow:0 18px 50px #08031355,inset 0 1px 0 #ffffff12}
+.btn{background:linear-gradient(110deg,#c46caa,#8067bd 58%,#b18acb);box-shadow:0 8px 28px #b77bc944}
+.btn.secondary,.tile,.feature-card{background:linear-gradient(145deg,#ffffff13,#d7b2ff08)}
+nav{background:rgba(27,19,43,.94);border-color:#e4c7ff38;box-shadow:0 12px 35px #08031388}
+nav button.active,nav button:hover{background:linear-gradient(120deg,#b96f9e55,#9c83d755)}
+.hero h1{background:linear-gradient(90deg,#fff9ff,#f6b9d8,#d4baff,#f3d6a8);-webkit-background-clip:text}
+.eyebrow{color:#f3b3d5}
+.section-head h2,.feature-card h3{color:#ffe0f0}
+.tile{border-color:#e5c7ff30;box-shadow:inset 0 1px 0 #ffffff12}
+.tile:hover,.rose:hover,.star-cell:hover{border-color:#f2b6dc;box-shadow:0 0 22px #d59be833}
+.field,textarea{background:#171126cc;border-color:#d9b8ee55}
+.progress span{background:linear-gradient(90deg,#ee9fc9,#b99ae9,#f0d1a0)}
+.letter-paper{box-shadow:0 0 35px #e7a9d855}
+.gate-card{background:linear-gradient(145deg,rgba(220,191,255,.16),rgba(255,190,220,.08))}
+.game-card{background:linear-gradient(145deg,#ffffff13,#d7b2ff08);border:1px solid #e7c9ff30;border-radius:22px;padding:18px;margin:14px 0}
+.game-card h3{margin:0 0 8px;color:#ffe0f0}
+.game-status{min-height:28px;color:#e9cce8;font-size:14px;line-height:1.8}
+.memory-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+.memory-card{min-height:74px;border-radius:16px;border:1px solid #e7c9ff35;background:#ffffff0c;color:white;font-size:28px}
+.memory-card.open,.memory-card.matched{background:linear-gradient(145deg,#d995c944,#a98ce955);border-color:#f3b9dd}
+.game-heart{font-size:25px;border-radius:15px;min-width:58px;min-height:58px;border:1px solid #f1b9dc55;background:#f4b2d51c;color:white}
+
+/* MAGICAL PORTAL ENTRANCE */
+.gate-card{max-width:480px;padding:30px 22px;border-radius:32px;border:1px solid #f0c9ee55;box-shadow:0 25px 90px #08031399,0 0 55px #bd8ad933;backdrop-filter:blur(22px)}
+.portal-orb{position:relative;width:154px;height:154px;margin:18px auto 20px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,#fff4fb 0 3%,#e8b8ed 4% 8%,#a87bce 13%,#4b376f 43%,#211a3b 68%,#151125 72%);border:2px solid #f3d3f3aa;box-shadow:0 0 18px #f5b7df,0 0 45px #b58ae8,0 0 85px #8f6bc866,inset 0 0 24px #f5d9ff66;animation:portalPulse 3s ease-in-out infinite}
+.portal-orb:before,.portal-orb:after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px solid #e8b8ed88;animation:portalSpin 12s linear infinite}.portal-orb:after{inset:-21px;border-color:#f3c9df55;animation-direction:reverse;animation-duration:18s}.portal-orb span{font-size:58px;color:#fff2fa;text-shadow:0 0 18px #ffb7e5,0 0 38px #e9b5ff}.portal-orb i{position:absolute;top:10px;right:20px;color:#fff0c9;font-style:normal;font-size:23px;text-shadow:0 0 14px #fff}
+@keyframes portalPulse{0%,100%{transform:scale(.97);filter:brightness(.95)}50%{transform:scale(1.04);filter:brightness(1.2)}}@keyframes portalSpin{to{transform:rotate(360deg)}}
+.gate-card .moon{font-size:40px}.gate-card h1{background:linear-gradient(90deg,#fff,#f3c4e2,#d7c1ff);-webkit-background-clip:text;color:transparent;font-size:clamp(32px,8vw,43px)}
+.gate-letter .letter-paper{border:1px solid #e8c6e8;box-shadow:0 12px 40px #b779b855}
+
+</style>
+</head>
+<body>
+<canvas id="skyCanvas" aria-hidden="true"></canvas>
+<section id="gate" class="gate">
+ <div class="glass gate-card">
+  <div class="moon">🌙</div><div class="eyebrow">WELCOME TO YOUR LITTLE UNIVERSE</div>
+  <h1>عالم شوشو</h1><p>قبل ما تدخلي عالمنا يا شوشو<br>في شيء صغير بدي أحكيلك إياه</p>
+  <div id="gateEnvelope" class="gate-envelope">
+   <div class="portal-orb"><span>♡</span><i>✦</i></div>
+   <p class="notice">وراء هالبوابة في عالم معمول إلك بحب</p>
+   <button class="btn" onclick="openGateLetter()">اقتربي وافتحي رسالتك ♡</button>
+  </div>
+  <div id="gateLetter" class="gate-letter hidden">
+   <div class="letter-paper">
+    <div style="font-size:35px">🌷</div>
+    <p class="letter">يا شوشو
+
+قبل ما تدخلي هالعالم بدي أحكيلك إن كل تفصيلة فيه معمولة عشان تبتسمي
+
+يمكن المسافة بينا كبيرة بس مكانك بقلبي أقرب من أي شيء
+
+خدي نفس وافتحي قلبك للمفاجأة الصغيرة اللي حضرتها إلك
+
+بحبك ❤️</p>
+   </div>
+   <button class="btn gate-heart-btn" onclick="enterWorld()">افتحي بوابتنا <span>♡</span></button>
+  </div>
+ </div>
+</section>
+<main id="world" class="hidden">
+<section id="home" class="screen active"><div class="wrap">
+ <div class="hero"><div class="eyebrow">29 JULY 2026 — FOREVER</div><h1>SHOSHO UNIVERSE</h1><p>مش مجرد موقع… هاي مساحة صغيرة جمعت فيها<br>أشياء بتذكرني فيكي وبكل لحظة حلوة بينا</p><div style="font-size:45px">🌙 ✨ 🌷</div></div>
+ <div class="glass"><div class="section-head"><h2>أربع شهور من حكايتنا</h2><p>وكل يوم فيهم كان إله مكان خاص بقلبي</p></div><div class="stats"><div class="stat"><strong id="days">123</strong><span>يوم سوا</span></div><div class="stat"><strong>∞</strong><span>قديش بحبك</span></div><div class="stat"><strong>♡</strong><span>مكانك بقلبي</span></div></div></div>
+ <div class="glass" style="text-align:center"><h2>يا شوشتي</h2><p class="letter">لو كان بإيدي أخليكي تشوفي حالك بعيوني للحظة، كان عرفتي قديش انتي جميلة وقديش وجودك صار جزء حلو من أيامي. هالعالم كله إلك، وكل زاوية فيه مخبية كلمة من قلبي.</p><button class="btn" onclick="showScreen('map')">ابدئي الرحلة ✨</button></div>
+</div></section>
+<section id="map" class="screen"><div class="wrap"><div class="section-head"><h2>خريطة عالمنا 🪐</h2><p>اختاري مكان وخلي الحكاية تاخدك لمفاجأة</p></div><div class="grid">
+<button class="tile" onclick="showScreen('garden')"><span class="emoji">🌹</span><b>حديقة شوشو</b><small>ورود ورسائل مخبأة</small></button>
+<button class="tile" onclick="showScreen('memories')"><span class="emoji">📖</span><b>حكايتنا</b><small>من أول يوم لليوم</small></button>
+<button class="tile" onclick="showScreen('library')"><span class="emoji">🔐</span><b>مكتبة الأسرار</b><small>أشياء بدي أحكيلك ياها</small></button>
+<button class="tile" onclick="showScreen('bottles')"><span class="emoji">🍾</span><b>رسائل البحر</b><small>افتحي رسالة</small></button>
+<button class="tile" onclick="showScreen('wishes')"><span class="emoji">🌠</span><b>سماء الأمنيات</b><small>اكتبي أمنية إلنا</small></button>
+<button class="tile" onclick="showScreen('photos')"><span class="emoji">🖼️</span><b>معرض لحظاتنا</b><small>صورنا وذكرياتنا</small></button>
+<button class="tile" onclick="showScreen('music')"><span class="emoji">🎧</span><b>أغانينا</b><small>موسيقى بتشبهنا</small></button>
+<button class="tile" onclick="showScreen('quiz')"><span class="emoji">💗</span><b>قديش بتعرفيني؟</b><small>اختبار صغير</small></button>
+<button class="tile" onclick="showScreen('games')"><span class="emoji">🎮</span><b>مملكة الألعاب</b><small>تحديات وضحك ومفاجآت</small></button>
+<button class="tile" onclick="showScreen('letter')"><span class="emoji">💌</span><b>آخر محطة</b><small>رسالة من قلبي</small></button>
+
+<button class="tile" onclick="showScreen('reasons')"><span class="emoji">💗</span><b>100 سبب بحبك</b><small>كل مرة سبب جديد</small></button>
+<button class="tile" onclick="showScreen('comfort')"><span class="emoji">🧸</span><b>ركن الدفا</b><small>لما تحتاجي حضن وكلمة</small></button>
+<button class="tile" onclick="showScreen('future')"><span class="emoji">🏡</span><b>باب المستقبل</b><small>أحلامنا اللي جاية</small></button>
+<button class="tile" onclick="showScreen('stars')"><span class="emoji">⭐</span><b>اجمعي نجومنا</b><small>لعبة صغيرة إلك</small></button>
+<button class="tile" onclick="showScreen('moon')"><span class="emoji">🌙</span><b>نافذة القمر</b><small>كلمة لآخر اليوم</small></button>
+<button class="tile" onclick="showScreen('promises')"><span class="emoji">🤍</span><b>وعودنا</b><small>أشياء نتعاهد عليها</small></button>
+</div></div></section>
+<section id="garden" class="screen"><div class="wrap"><div class="section-head"><h2>حديقة شوشو 🌷</h2><p>كل ما تسقي الزهرة بتكبر الحديقة… زي ما حبك بكبر بقلبي</p></div><div class="glass" style="text-align:center"><div id="flower" class="flower">🌱</div><p id="flowerText">اسقي الزهرة وخليها تزهر</p><div class="progress"><span id="waterProgress"></span></div><p><button class="btn" onclick="waterFlower()">اسقيها 💧</button></p></div><div class="rose-garden">
+<button class="rose" onclick="reveal('كل وردة هون بتشبه تفصيلة حلوة فيكي 🌹')">🌹<br><small>وردة 1</small></button>
+<button class="rose" onclick="reveal('ضحكتك من الأشياء اللي بتقدر تغير يومي كله')">🌷<br><small>وردة 2</small></button>
+<button class="rose" onclick="reveal('بحب اهتمامك وخوفك علي حتى بأصغر التفاصيل')">🌸<br><small>وردة 3</small></button>
+<button class="rose" onclick="reveal('انتي مش بس حبيبتي انتي راحتي وأماني')">🌺<br><small>وردة 4</small></button>
+<button class="rose" onclick="reveal('يا رب أكون دايما سبب ابتسامتك وراحتك')">🪻<br><small>وردة 5</small></button>
+<button class="rose" onclick="reveal('كل يوم معك بداية جديدة لحب أكبر')">💐<br><small>وردة 6</small></button>
+</div></div></section>
+<section id="memories" class="screen"><div class="wrap"><div class="section-head"><h2>فصول حكايتنا 📖</h2><p>من أول رسالة لحد هاللحظة</p></div><div class="glass timeline">
+<div class="moment"><h3>29 يوليو 2026 — البداية</h3><p>اليوم اللي بلشت فيه حكاية ما كنت بعرف إنها رح تصير بهالقرب من قلبي</p></div>
+<div class="moment"><h3>أول ضحكة وأول اهتمام</h3><p>صارت الرسائل العادية تفاصيل بستناها وبفرح فيها</p></div>
+<div class="moment"><h3>أول مرة حكينا بحبك</h3><p>كلمة صغيرة بحروفها وكبيرة بكل المعنى اللي وراها</p></div>
+<div class="moment"><h3>29 سبتمبر 2026 — شهرين</h3><p>ذكرى حلوة صارت جزء من تقويم قلبي</p></div>
+<div class="moment"><h3>29 نوفمبر 2026 — أربعة شهور</h3><p>واليوم عم نضيف فصل جديد لحكايتنا… ولسا الأجمل جاي</p></div>
+</div></div></section>
+<section id="library" class="screen"><div class="wrap"><div class="section-head"><h2>مكتبة الأسرار 🔐</h2><p>كل كتاب فيه اعتراف صغير</p></div><div class="grid">
+<button class="tile" onclick="reveal('السر الأول: أول ما أصحى بحب أطمن عليكي وأعرف كيف يومك')">📕<b>سر الصباح</b></button>
+<button class="tile" onclick="reveal('السر الثاني: حتى وأنا مشغول بتمرّي ببالي من غير موعد')">📘<b>سر الاشتياق</b></button>
+<button class="tile" onclick="reveal('السر الثالث: بحب تفاصيلك الصغيرة قبل الكبيرة')">📙<b>سر التفاصيل</b></button>
+<button class="tile" onclick="reveal('السر الرابع: نفسي أكون جنبك وأشاركك أيامك الحلوة والصعبة')">📗<b>سر المستقبل</b></button>
+</div></div></section>
+<section id="bottles" class="screen"><div class="wrap"><div class="section-head"><h2>رسائل من البحر 🍾</h2><p>اختاري زجاجة وشوفي شو مخبيلك قلبي</p></div><div class="grid">
+<button class="tile" onclick="reveal('لو كان الشوق مسافة كنت قطعت كل المسافات عشان أشوف ابتسامتك')">🍾<b>رسالة شوق</b></button>
+<button class="tile" onclick="reveal('لما تتعبي تذكري إن في قلب بعيد عنك بس قريب منك بالدعاء والحب')">🫧<b>رسالة أمان</b></button>
+<button class="tile" onclick="reveal('فخور فيكي وبكل خطوة بتعمليها حتى لو انتي ما انتبهتي قديش انجزتي')">💌<b>رسالة فخر</b></button>
+<button class="tile" onclick="reveal('وعد مني أضل أختارك وأتعلم كيف أحبك بالطريقة اللي بتستاهليها')">💗<b>رسالة وعد</b></button>
+</div></div></section>
+<section id="wishes" class="screen"><div class="wrap"><div class="section-head"><h2>سماء أمنياتنا 🌠</h2><p>اكتبي أمنية وخليها نجمة بهالعالم</p></div><div class="glass"><textarea id="wishInput" placeholder="أمنيتي إلنا هي..."></textarea><p style="text-align:center"><button class="btn" onclick="addWish()">علقي أمنيتك ✨</button></p><div id="wishList"><div class="wish">أمنيتي نضل سند وراحة وأمان لبعض ❤️</div></div><p class="notice">كل أمنية بتتركيها هون بتصير جزء من حكايتنا ❤️</p></div></div></section>
+<section id="photos" class="screen"><div class="wrap"><div class="section-head"><h2>معرض لحظاتنا 🖼️</h2><p>كل صورة إلها حكاية وكل حكاية إلها مكان بقلبي</p></div><div class="glass"><p class="notice">جمعتلك هون لقطات من حكايتنا وتفاصيلك الحلوة وكل صورة إلها مكانها بقلبي ❤️</p><div class="photo-grid" id="gallery"></div></div></div></section>
+<section id="music" class="screen"><div class="wrap"><div class="section-head"><h2>موسيقى عالمنا 🎧</h2><p>أغاني اخترتها لأنها بتذكرني فيكي</p></div><div class="glass player"><div id="disc" class="disc"></div><div class="track" id="songName">اختاري أغنية من قائمتنا</div><div class="muted" id="musicStatus">اختاري أغنية وخليها ترافق لحظتك يا شوشو ♡</div><div class="player-controls"><button class="control" onclick="prevSong()" aria-label="السابق">⏮</button><button class="control main" id="playBtn" onclick="toggleMusic()">▶</button><button class="control" onclick="nextSong()" aria-label="التالي">⏭</button></div><audio id="audio" preload="metadata"></audio><div class="playlist" id="playlist"></div></div><p class="notice">اختاري الأغنية اللي بتحبيها واضغطي تشغيل وخلي الموسيقى تحكيلك اللي بقلبي 🎧❤️</p></div></section>
+<section id="quiz" class="screen"><div class="wrap"><div class="section-head"><h2>اختبار صغير 💗</h2><p>خلينا نشوف قديش بتعرفي شو بقلبي</p></div><div class="glass"><h3>شو أكتر إشي بحبه فيكي؟</h3><button class="quiz-option" onclick="quizAnswer(false)">بس شكلك الحلو</button><button class="quiz-option" onclick="quizAnswer(true)">كل تفاصيلك وروحك ووجودك</button><button class="quiz-option" onclick="quizAnswer(false)">رسائلك بس</button><div id="quizResult" class="muted"></div></div><div class="glass"><h3>لو بدي أختار مكان أكون فيه هسا؟</h3><button class="quiz-option" onclick="reveal('أكيد جنبك… حتى لو المسافات بينا طويلة ❤️')">جنبك</button><button class="quiz-option" onclick="reveal('حتى أحلى مكان ما بكمل من غيرك')">بأي مكان حلو</button></div></div></section>
+
+<section id="reasons" class="screen"><div class="wrap"><div class="section-head"><h2>100 سبب بحبك عشانهم 💗</h2><p>كل ضغطة بتفتح سبب جديد من الأسباب اللي بتخليني أختارك كل يوم</p></div><div class="glass"><div class="reason-number" id="reasonCount">السبب 1 من 100</div><div class="reason-box" id="reasonText">بحبك لأنك انتي</div><div class="progress"><span id="reasonProgress"></span></div><p style="text-align:center"><button class="btn" onclick="nextReason()">افتحي سبب جديد ♡</button></p><p class="notice" style="text-align:center">الأسباب اللي فتحتيها بتضل محفوظة على جهازك</p></div></div></section>
+<section id="comfort" class="screen"><div class="wrap"><div class="section-head"><h2>ركن الدفا 🧸</h2><p>لليوم اللي يكون طويل أو متعب أو حتى لما تشتاقي</p></div><div class="glass"><div class="teddy">🧸</div><h2 style="text-align:center">الدبدوب حارس ابتسامتك</h2><p class="muted" style="text-align:center">اختاري كيف حاسة اليوم وهو بيحكيلك كلمة من قلبي</p><div class="grid"><button class="tile" onclick="comfortMessage('tired')">😴<b>تعبانة</b></button><button class="tile" onclick="comfortMessage('sad')">🥺<b>زعلانة</b></button><button class="tile" onclick="comfortMessage('miss')">💌<b>مشتاقة</b></button><button class="tile" onclick="comfortMessage('proud')">🌟<b>محتاجة تشجيع</b></button></div><div id="comfortResult" class="feature-card" style="text-align:center">أنا هون يا شوشو حتى لو بينا مسافات ❤️</div><p style="text-align:center"><button class="btn" onclick="reveal('حضن طويل إلك يا طفلتي 🫂❤️ خدي نفس وارتاحي شوي')">خدي حضن مني 🫂</button></p></div></div></section>
+<section id="future" class="screen"><div class="wrap"><div class="section-head"><h2>باب المستقبل 🏡</h2><p>أحلام صغيرة بنكبرها سوا يوم ورا يوم</p></div><div class="grid">
+<div class="feature-card"><div class="emoji">☕</div><h3>أول قهوة سوا</h3><p>نقعد بمكان هادي ونحكي بالساعات من غير ما ننتبه للوقت</p></div>
+<div class="feature-card"><div class="emoji">🌊</div><h3>أول مشوار</h3><p>نمشي ونضحك ونلتقط صور كثير ونخلي اليوم ذكرى ما تنسى</p></div>
+<div class="feature-card"><div class="emoji">🏡</div><h3>مساحتنا الخاصة</h3><p>بيت دافي مليان تفاصيل بسيطة وراحة وطمأنينة</p></div>
+<div class="feature-card"><div class="emoji">🌷</div><h3>حديقتنا</h3><p>نزرع وردة ونعتني فيها ونشوفها تكبر مثل أحلامنا</p></div>
+<div class="feature-card"><div class="emoji">📸</div><h3>ألبومنا الحقيقي</h3><p>صور من أيامنا اللي عشناها جنب بعض مش بس من خلف الشاشة</p></div>
+<div class="feature-card"><div class="emoji">🌍</div><h3>أماكن جديدة</h3><p>نكتشف مدن وأماكن ونصنع حكايات ما إلها نهاية</p></div>
+</div><div class="glass"><h3>قائمة أمنياتنا</h3><div id="bucketList"></div><p class="notice">علّمي على الأمنية لما تصير حقيقة ❤️</p></div></div></section>
+<section id="stars" class="screen"><div class="wrap"><div class="section-head"><h2>اجمعي نجومنا ⭐</h2><p>اضغطي على النجوم وخلي سما عالمنا تلمع</p></div><div class="glass"><div class="stats"><div class="stat"><strong id="starScore">0</strong><span>نجمة جمعتي</span></div><div class="stat"><strong>10</strong><span>كل النجوم</span></div><div class="stat"><strong id="starPercent">0%</strong><span>من السماء</span></div></div><div class="star-board" id="starBoard" style="margin-top:20px"></div><p id="starMessage" class="muted" style="text-align:center">اجمعي كل النجوم لتفتحي مفاجأة صغيرة</p><div style="text-align:center"><button class="btn secondary small" onclick="resetStars()">ابدئي من جديد</button></div></div></div></section>
+<section id="moon" class="screen"><div class="wrap"><div class="section-head"><h2>نافذة القمر 🌙</h2><p>رسالة هادئة في أي وقت تحتاجي فيها كلمة حلوة</p></div><div class="glass" style="text-align:center"><div style="font-size:90px;filter:drop-shadow(0 0 25px #e7c4ff)">🌙</div><div class="reason-box" id="moonMessage">يا شوشو انتي ضو صغير بيخلّي عتمة الأيام أحن</div><button class="btn" onclick="newMoonMessage()">رسالة قمر جديدة ✨</button></div></div></section>
+<section id="promises" class="screen"><div class="wrap"><div class="section-head"><h2>وعود من القلب 🤍</h2><p>مش وعود مثالية… وعود نحاول نعيشها كل يوم</p></div><div class="glass">
+<div class="wish">أن نسمع لبعض حتى لما نختلف ونحاول نفهم قبل ما نحكم</div>
+<div class="wish">أن نحكي عن زعلنا وما نخلي الصمت يكبر المسافة</div>
+<div class="wish">أن نفرح لنجاح بعض ونكون أول المشجعين لبعض</div>
+<div class="wish">أن نحترم وقت بعض وظروف بعض ونترك مساحة للراحة</div>
+<div class="wish">أن نظل صادقين وواضحين ونحافظ على الثقة بيننا</div>
+<div class="wish">أن ما ننسى اللطف والاهتمام حتى بأيام الانشغال</div>
+<div class="wish">أن نحتفل بالتفاصيل الصغيرة قبل المناسبات الكبيرة</div>
+<div class="wish">أن يكون حبنا راحة وأمان مش ضغط أو خوف</div>
+</div></div></section>
+
+<section id="games" class="screen"><div class="wrap">
+<div class="section-head"><div class="eyebrow">PLAY WITH LOVE</div><h2>مملكة ألعاب شوشو 🎮</h2><p>ثلاث ألعاب صغيرة معمولة عشان تضحكي وتنبسطي يا شوشتي</p></div>
+<div class="game-card"><h3>💗 تحدي جمع القلوب</h3><p class="muted">اضغطي على القلب واجمعي أكبر عدد خلال 15 ثانية</p><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>الوقت <b id="heartTime">15</b> ثانية</span><span>القلوب <b id="heartScore">0</b></span></div><div style="text-align:center;padding:16px"><button id="heartTap" class="game-heart" onclick="tapHeart()" disabled>♡</button></div><div id="heartStatus" class="game-status">اضغطي ابدئي لما تكوني جاهزة</div><button class="btn small" id="heartStart" onclick="startHeartGame()">ابدئي التحدي</button></div>
+<div class="game-card"><h3>🌸 لعبة الذاكرة</h3><p class="muted">اقلبي البطاقات واكتشفي الأزواج المتشابهة</p><div id="memoryBoard" class="memory-board"></div><div id="memoryStatus" class="game-status">حاولي تلاقي كل الأزواج الستة</div><button class="btn secondary small" onclick="resetMemoryGame()">خلينا نعيدها</button></div>
+<div class="game-card"><h3>✨ عجلة الحظ الحلو</h3><p class="muted">اختاري زر وخلي الحظ يختارلك رسالة من قلبي</p><div style="text-align:center;font-size:54px;margin:12px">🎡</div><div id="fortuneText" class="game-status">مستعدة لمفاجأة صغيرة؟</div><div style="text-align:center"><button class="btn" onclick="spinFortune()">لفّي العجلة ♡</button></div></div>
+</div></section>
+<section id="letter" class="screen"><div class="wrap"><div class="section-head"><h2>آخر محطة… إلك انتي 💌</h2><p>افتحي الرسالة وخدي وقتك بقراءتها</p></div><div class="glass"><div class="letter">شوشتي وحبيبتي
+
+أربع شهور مرقوا من يوم ما دخلتي حياتي ويمكن بالنسبة للعالم هي مدة قصيرة بس بالنسبة إلي فيهم تفاصيل ومشاعر وأيام صارت غالية على قلبي
+
+بحب وجودك بحياتي وبحب كيف صرنا نحكي عن يومنا وتعبنا وفرحنا وكيف صارت أبسط رسالة منك قادرة تخليني أبتسم
+
+بعرف إن بينا مسافة وإنه لسا في أشياء كثير نفسنا نعيشها سوا بس أنا مؤمن إن الحلو اللي بينا بستاهل الصبر وإن الأيام الجاية ممكن تحمل إلنا لحظات أجمل من كل اللي تخيلناه
+
+بدي أكون إلك سند وراحة وأمان مثل ما بتكوني إلي ودايما أتمنى أشوفك مبسوطة ومرتاحة وفخورة بحالك
+
+شكرا لأنك انتي وشكرا على قلبك وحنانك وعلى كل مرة حسستيني فيها إني مش لحالي
+
+كل عام وحكايتنا بخير يا شوشو
+وكل شهر وكل يوم وانتي أقرب لقلبي
+
+بحبك كثير ❤️
+
+— من قلبي إلك</div><div style="text-align:center;margin-top:25px"><button class="btn" onclick="reveal('هاي مش النهاية يا شوشو… هاي بس بداية عالم كامل إلنا سوا 🥹❤️')">اضغطي على قلبي ♡</button></div></div><footer>صُنع بكل الحب لشوشو <span class="heart">♥</span> 29.11.2026</footer></div></section>
+</main>
+<nav id="nav" class="hidden">
+<button data-screen="home" class="active">الرئيسية</button><button data-screen="map">الخريطة</button><button data-screen="garden">الحديقة</button><button data-screen="memories">حكايتنا</button><button data-screen="library">الأسرار</button><button data-screen="bottles">الرسائل</button><button data-screen="wishes">الأمنيات</button><button data-screen="photos">الصور</button><button data-screen="music">الأغاني</button><button data-screen="quiz">اختبار</button><button data-screen="games">الألعاب</button><button data-screen="letter">الرسالة</button><button data-screen="reasons">100 سبب</button><button data-screen="comfort">الدفا</button><button data-screen="future">المستقبل</button><button data-screen="stars">النجوم</button><button data-screen="moon">القمر</button><button data-screen="promises">وعودنا</button>
+</nav>
+<div id="messageModal" class="modal" onclick="if(event.target===this)closeModal()"><button class="close" onclick="closeModal()">×</button><div class="glass modal-box"><div style="font-size:42px">💗</div><p id="modalText" class="letter"></p><button class="btn small" onclick="closeModal()">رجوع لعالمنا</button></div></div>
+<div id="imageModal" class="modal" onclick="if(event.target===this)closeImage()"><button class="close" onclick="closeImage()">×</button><div class="modal-box"><img id="largeImage" alt="ذكرى من صورنا"><p id="largeCaption"></p></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const imageFiles=[
+"1F26E422-ECA6-40CC-AE5A-99EF0C0311E9.gif",
+"IMG_0271.jpeg",
+"5CD7220A-0057-4E18-8702-A4930B486DA5.jpeg",
+"D4E85907-45B1-47A1-9190-7B846139A11E.jpeg",
+"67474458-43EB-444C-8047-83C35D9F3F11.jpeg",
+"C711FE55-F37D-4975-8914-06E3EE41AC2C.jpeg",
+"684FF3CE-CC78-4129-B220-141E5A0934AF.jpeg",
+"83BDFD14-8F8D-4175-AF2D-06703F211ECE.jpeg",
+"IMG_7708.jpeg",
+"24146FB6-3F3C-4FF5-B896-EDB0C0432AD5.png",
+"25C763BD-9629-46B5-80A5-4D0A6D0C471B.png",
+"26234cdb2546715357931d7fcb2640ff.png",
+"2B25455C-6BEF-4351-BCFF-346812376D0D.png",
+"333B46DE-A0D3-4267-9A32-FE4377263CBF.png",
+"743DDAAA-4537-4956-8F16-F72E5A6139DD.png",
+"75B516E4-80A4-484C-82D6-9190FF627416.png",
+"9364EE1B-4D0B-4BF8-8F13-8D79AB0B8BDA.png",
+"9A9AEB43-72CD-4075-BCF4-76F674C1DB17.png",
+"DD863C64-8F00-4159-AEA7-E282D487C26F.png",
+"IMG_0602.jpeg",
+"IMG_0603.jpeg",
+"copy_3083EC59-0628-45FE-80D3-FE978B5BFDEB.jpeg"
+];
+const songs = [
+  {name:"Until I Found You",src:"assets/music/until-i-found-you.mp3.aac"},
+  {name:"I Get to Love You",src:"assets/music/i-get-to-love-you.mp3.mp3"},
+  {name:"golden hour",src:"assets/music/golden-hour.mp3.mp3"},
+  {name:"Be More",src:"assets/music/be-more.mp3.mp3"},
+  {name:"تملي معاك",src:"assets/music/tamally-maak.mp3.mp3"},
+  {name:"قمرين",src:"assets/music/amr-diab-qamarein.mp3.mp3"},
+  {name:"قصاد عيني",src:"assets/music/osad-einy.mp3.mp3"},
+  {name:"وياه",src:"assets/music/weyah.mp3.mp3"},
+  {name:"أنت الحظ",src:"assets/music/enta-el-haz.mp3.mp3"},
+  {name:"أماكن السهر",src:"assets/music/amaken-el-sahar.mp3.mp3"}
+];
+let songIndex=0,watered=0;
+function openGateLetter(){$("gateEnvelope").classList.add("hidden");$("gateLetter").classList.remove("hidden");sparkleBurst(window.innerWidth/2,window.innerHeight/2,18)}
+function enterWorld(){document.body.classList.add("world-open");sparkleBurst(window.innerWidth/2,window.innerHeight/2,42);setTimeout(()=>{$("gate").classList.add("hidden");document.body.classList.remove("world-open");$("world").classList.remove("hidden");$("nav").classList.remove("hidden");buildGallery();buildPlaylist();updateDays();loadExtraProgress();},650)}
+function sparkleBurst(x,y,count=12){const glyphs=["✨","💗","♡","🌸","⭐"];for(let i=0;i<count;i++){const el=document.createElement("span");el.className="sparkle";el.textContent=glyphs[Math.floor(Math.random()*glyphs.length)];el.style.left=x+"px";el.style.top=y+"px";el.style.setProperty("--dx",(Math.random()*180-90)+"px");el.style.setProperty("--dy",(Math.random()*-180-20)+"px");document.body.appendChild(el);setTimeout(()=>el.remove(),1200)}}
+document.addEventListener("click",e=>{if(e.target.closest("button,.photo,.rose,.tile"))sparkleBurst(e.clientX,e.clientY,5)},{passive:true});
+(function animateSky(){const canvas=$("skyCanvas");if(!canvas)return;const ctx=canvas.getContext("2d");let w=0,h=0,stars=[];function resize(){w=canvas.width=window.innerWidth* Math.min(window.devicePixelRatio||1,1.5);h=canvas.height=window.innerHeight*Math.min(window.devicePixelRatio||1,1.5);canvas.style.width=window.innerWidth+"px";canvas.style.height=window.innerHeight+"px";stars=Array.from({length:Math.min(85,Math.floor(window.innerWidth/5))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.35,a:Math.random()*.65+.2,s:Math.random()*.012+.003,p:Math.random()*6.28}))}function frame(){ctx.clearRect(0,0,w,h);for(const st of stars){st.p+=st.s;const glow=st.a*(.65+.35*Math.sin(st.p));ctx.beginPath();ctx.arc(st.x,st.y,st.r,0,Math.PI*2);ctx.fillStyle="rgba(255,225,246,"+glow+")";ctx.shadowBlur=st.r*7;ctx.shadowColor="#ffb5df";ctx.fill()}ctx.shadowBlur=0;requestAnimationFrame(frame)}resize();window.addEventListener("resize",resize);frame()})();
+
+function showScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.screen===id));window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showScreen(b.dataset.screen)));
+function reveal(msg){$("modalText").textContent=msg;$("messageModal").classList.add("show")}
+function closeModal(){$("messageModal").classList.remove("show")}
+function waterFlower(){watered=Math.min(5,watered+1);$("waterProgress").style.width=(watered*20)+"%";$("flower").textContent=["🌱","🌿","🌷","🌸","🌺","💐"][watered];$("flowerText").textContent=watered===5?"شوفي كيف أزهرت… زي قلبي بوجودك ❤️":"كبرت الزهرة شوي… اسقيها كمان 💧"}
+const photoCaptions={
+"1F26E422-ECA6-40CC-AE5A-99EF0C0311E9.gif":"أحلى لقطة إلنا سوا ❤️",
+"IMG_0271.jpeg":"صورة بتخليني أبتسم كل ما أشوفها",
+"5CD7220A-0057-4E18-8702-A4930B486DA5.jpeg":"شوشو بطلتها الحلوة وأناقتها 🌷",
+"D4E85907-45B1-47A1-9190-7B846139A11E.jpeg":"طلّة حلوة بيوم جميل",
+"67474458-43EB-444C-8047-83C35D9F3F11.jpeg":"حتى بالنظارة إلك سحر خاص 🤍",
+"C711FE55-F37D-4975-8914-06E3EE41AC2C.jpeg":"نظارتك وابتسامتك وتفاصيلك",
+"684FF3CE-CC78-4129-B220-141E5A0934AF.jpeg":"من أجمل لقطاتك العفوية",
+"83BDFD14-8F8D-4175-AF2D-06703F211ECE.jpeg":"قريبة من القلب بكل تفاصيلها",
+"IMG_7708.jpeg":"ورديّة وحلوة زي روحك 🌸",
+"IMG_0602.jpeg":"كلام من أيام حكايتنا 💌",
+"IMG_0603.jpeg":"كلمات وذكريات إلها مكانة ❤️",
+"copy_3083EC59-0628-45FE-80D3-FE978B5BFDEB.jpeg":"ذكرى حلوة من عالمنا الصغير"
+};
+function buildGallery(){const g=$("gallery");g.innerHTML="";imageFiles.forEach((file,i)=>{const card=document.createElement("div");card.className="photo";const img=document.createElement("img");img.src="assets/images/"+file;img.alt=photoCaptions[file]||"ذكرى حلوة من حكايتنا";img.loading="lazy";img.onerror=()=>{card.innerHTML='<div style="height:100%;display:grid;place-items:center;padding:12px;text-align:center;color:#d9c6e8">ذكرى مخبّاية إلنا ❤️</div>'};card.appendChild(img);const cap=document.createElement("span");cap.textContent=photoCaptions[file]||"تفصيلة حلوة من حكايتنا ♡";card.appendChild(cap);card.addEventListener("click",()=>{if(img.complete&&img.naturalWidth){$("largeImage").src=img.src;$("largeCaption").textContent=cap.textContent;$("imageModal").classList.add("show")}});g.appendChild(card)})}
+function closeImage(){$("imageModal").classList.remove("show");$("largeImage").src=""}
+function buildPlaylist(){const p=$("playlist");p.innerHTML="";songs.forEach((s,i)=>{const b=document.createElement("button");b.className="song";b.innerHTML=(i+1)+". "+s.name+" <span>— تشغيل</span>";b.onclick=()=>playSong(i);p.appendChild(b)})}
+
+function loadSong(){
+  const s = songs[songIndex];
+  $("audio").src = s.src;
+  $("songName").textContent = s.name;
+  document.querySelectorAll(".song").forEach((b,i)=>{
+    b.classList.toggle("current",i===songIndex);
+  });
+  $("musicStatus").textContent = "الملف المطلوب: " + s.src;
+}
+
+async function playSong(i){songIndex=(i+songs.length)%songs.length;loadSong();try{await $("audio").play();$("playBtn").textContent="Ⅱ";$("disc").classList.add("playing");$("musicStatus").textContent="تشتغل الأغنية الآن ♡"}catch(e){$("musicStatus").textContent="هالأغنية مش متاحة هالمرة خلينا نختار غيرها ❤️"}}
+function toggleMusic(){if(!$("audio").src||!$("audio").getAttribute("src")){playSong(songIndex);return}if($("audio").paused){$("audio").play().then(()=>{$("playBtn").textContent="Ⅱ";$("disc").classList.add("playing")}).catch(()=>{$("musicStatus").textContent="خلينا نجرب أغنية ثانية يا شوشو ♡"})}else{$("audio").pause();$("playBtn").textContent="▶";$("disc").classList.remove("playing")}}
+function nextSong(){playSong(songIndex+1)}function prevSong(){playSong(songIndex-1)}
+$("audio").addEventListener("ended",nextSong);$("audio").addEventListener("pause",()=>{$("playBtn").textContent="▶";$("disc").classList.remove("playing")});$("audio").addEventListener("error",()=>{$("musicStatus").textContent="صار في مشكلة صغيرة بتشغيل هالأغنية جربي اللي بعدها ❤️"});
+function addWish(){const v=$("wishInput").value.trim();if(!v)return;const list=$("wishList");const el=document.createElement("div");el.className="wish";el.textContent="⭐ "+v;list.appendChild(el);const saved=JSON.parse(localStorage.getItem("shoshoWishes")||"[]");saved.push(v);localStorage.setItem("shoshoWishes",JSON.stringify(saved));$("wishInput").value=""}
+function loadWishes(){try{JSON.parse(localStorage.getItem("shoshoWishes")||"[]").forEach(v=>{const el=document.createElement("div");el.className="wish";el.textContent="⭐ "+v;$("wishList").appendChild(el)})}catch(e){}}
+function quizAnswer(ok){$("quizResult").textContent=ok?"صح يا شوشو 🥹 بحب كل تفصيلة فيكي":"قريبة… بس الجواب أكبر من هيك بكثير ❤️"}
+function updateDays(){const d=Math.floor((new Date()-new Date(2026,6,29))/(1000*60*60*24));$("days").textContent=Math.max(0,d)}
+
+const loveReasons=[
+"بحبك لأنك انتي وبكل عفويتك","بحب ضحكتك اللي بتغيّر مزاج يومي","بحب قلبك الحنون","بحب اهتمامك بأصغر التفاصيل","بحب طريقتك لما تناديني يا عمري","بحب إنك بتفرحي لفرحتي","بحب إنك بتسألي عن يومي","بحب صراحتك معي","بحب طيبتك حتى لما تكوني متعبة","بحب إصرارك على دراستك وأحلامك",
+"بحب فخرك بنفسك لما تنجحي","بحب إنك بتخليني أكون على طبيعتي","بحب سوالفك حتى لو طالت","بحب رسائلك اللي بستنّاها","بحب صوت ضحكتك اللي بتخيله وأنا بقرأ كلامك","بحب حنيتك","بحب قوتك وقت الصعب","بحب طموحك","بحب تفاصيل يومك العادية","بحب إنك صرتي جزء من روتيني",
+"بحب خوفك علي","بحب لما تطمنيني إنك بخير","بحب إنك بتشاركينني أفكارك","بحب ذوقك","بحب خفة دمك","بحب عفويتك","بحب إنك بتعرفي تفرحيني بكلمة","بحب إنك بتخلّي المسافة أهون","بحب صبرك","بحب إنك بتعطيني دافع أكون أحسن",
+"بحب طريقتك بالتعبير","بحب اهتمامك بنفسك","بحب لما تحكيلي عن نجاحك","بحب إنك بتوثقي فيني","بحب لحظاتنا الهادية","بحب مزحك","بحب حماسك للأشياء اللي بتحبيها","بحب طريقتك لما تشتاقي","بحب إنك بتخلّي للأيام معنى","بحب إنك مختلفة بطريقتك",
+"بحب إنك بتسمعيلي","بحب إنك بتشاركينني تعبك وفرحك","بحب قلبك اللي بستاهل كل خير","بحب أحلامك","بحب إنك بتخليني أبتسم من رسالة","بحب إنك بتتذكري التفاصيل","بحب حنانك لما أكون تعبان","بحب إنك بتشجعيني","بحب إنك بتخلّي بكرا أحلى","بحب كل تفصيلة صغيرة فيكي",
+"بحب نظرتك للحياة","بحب فضولك","بحب طريقتك بالضحك","بحب إنك بتقدري الأشياء البسيطة","بحب اهتمامك بدراستك","بحب إنك بتحاولي حتى لو صعب","بحب إنك بتسامحي وبتتفهمي","بحب إنك بتخلّي الكلام معك مريح","بحب إحساسي بالأمان معك","بحب إنك قريبة من قلبي",
+"بحب أحكيلك عن يومي","بحب أسمع أخبارك","بحب لما تشاركيني أغنية","بحب ذوقك بالصور","بحب رسائلك الطويلة","بحب كلماتك الحلوة","بحب إنك بتخلّي الوقت يمر بسرعة","بحب إنك بتفهمي قصدي","بحب لما نخطط لأشياء جاية","بحب إنك بتخلّي عندي أمل",
+"بحب إنك بتخليني أفتخر فيكي","بحب لطفك مع الناس","بحب اهتمامك بالتفاصيل","بحب ضحكتك حتى من بعيد","بحب لما تحكيلي إنك مبسوطة","بحب إنك بتعطيني مساحة أكون نفسي","بحب إنك بتشاركينني أحلامك","بحب إنك بتسألي إذا أكلت","بحب إنك بتذكريني أرتاح","بحب إنك بتخافي علي",
+"بحب إنك بتخلّي قلبي يهدى","بحب إنك بتعطيني سبب أبتسم","بحب إنك بتخلّي للحب معنى بسيط وصادق","بحب أيامنا الحلوة","بحب حتى اختلافاتنا لما نتعلم منها","بحب إنك بتخلّيني أشتاق","بحب إنك بتفرحي بالتفاصيل","بحب إنك بتستاهلي كل الأشياء الحلوة","بحب إنك بتكبري بأحلامك","بحب إنك انتي شوشو",
+"بحب إن حكايتنا إلها بداية ولسا إلها فصول","بحب إني بتعلم كيف أكون سند إلك","بحب إننا بنحاول نفهم بعض","بحب الأمل بلقائنا القادم","بحب كل لحظة قربتنا","بحب إنك بتخلّي قلبي مليان امتنان","بحب إنك أجمل صدفة","بحب وجودك بحياتي","بحبك اليوم وبدي أضل أختارك كل يوم","وببساطة بحبك لأنك انتي ❤️"
+];
+let reasonIndex=0;
+function nextReason(){reasonIndex=(reasonIndex+1)%loveReasons.length;localStorage.setItem("shoshoReasonIndex",reasonIndex);$("reasonText").textContent=loveReasons[reasonIndex];$("reasonCount").textContent="السبب "+(reasonIndex+1)+" من 100";$("reasonProgress").style.width=((reasonIndex+1))+"%"}
+function comfortMessage(type){const m={tired:"يا عمري ارتاحي شوي وخدي نفس واشربي مي وكلي منيح انتي أهم من أي شيء وبستاهلي الدلال كله ❤️",sad:"يا قلبي مش لازم تكوني قوية طول الوقت إذا زعلتي احكيلي وخلي قلبك يرتاح أنا بسمعك وبحاول أكون جنبك 🫂",miss:"وأنا مشتاقلك أكثر مما بتتخيلي يا شوشتي وإن شاء الله يجي يوم ما نحتاج فيه نحسب المسافات بينا ❤️",proud:"أنا فخور فيكي وبمحاولاتك قبل نتائجك وبكل خطوة بتعمليها حتى لو كانت صغيرة كملي يا بطلة 🌷"};$("comfortResult").textContent=m[type]}
+const moonMessages=["يا شوشو انتي ضو صغير بيخلّي عتمة الأيام أحن","نامي وقلبك مرتاح يا أجمل تفاصيل أيامي","لو كان يومك طويل تذكري إنك عملتي اللي عليكي وبتستاهلي الراحة","بتمنى توصلك طمأنينة قد الحب اللي بقلبي إلك","خلي الليلة خفيفة على قلبك وبكرا فرصة جديدة","انتي مش مطالبة تكوني بخير طول الوقت أنا بحبك بكل حالاتك","الله يكتبلك أيام تشبه قلبك الحلو"];
+function newMoonMessage(){ $("moonMessage").textContent=moonMessages[Math.floor(Math.random()*moonMessages.length)]}
+const bucketItems=["أول لقاء يجمعنا","أول صورة إلنا جنب بعض","أول قهوة سوا","نتمشى ونحكي من غير استعجال","نحتفل بنجاح كبير إلنا","نزرع وردة بإيدينا","نعمل ألبوم لذكرياتنا"];
+function buildBucket(){const box=$("bucketList");bucketItems.forEach((v,i)=>{const row=document.createElement("div");row.className="wish";const cb=document.createElement("input");cb.type="checkbox";cb.checked=JSON.parse(localStorage.getItem("shoshoBucket")||"[]").includes(i);cb.style.marginLeft="10px";cb.onchange=()=>{let a=JSON.parse(localStorage.getItem("shoshoBucket")||"[]");a=cb.checked?[...a,i]:a.filter(x=>x!==i);localStorage.setItem("shoshoBucket",JSON.stringify(a))};row.append(cb,document.createTextNode(v));box.appendChild(row)})}
+let foundStars=new Set(JSON.parse(localStorage.getItem("shoshoStars")||"[]"));
+function buildStars(){const b=$("starBoard");b.innerHTML="";for(let i=0;i<10;i++){const x=document.createElement("button");x.className="star-cell"+(foundStars.has(i)?" found":"");x.textContent=foundStars.has(i)?"✨":"☆";x.onclick=()=>{foundStars.add(i);localStorage.setItem("shoshoStars",JSON.stringify([...foundStars]));buildStars()};b.appendChild(x)}$("starScore").textContent=foundStars.size;$("starPercent").textContent=(foundStars.size*10)+"%";$("starMessage").textContent=foundStars.size===10?"جمعتي كل النجوم! انتي نجمة هالعالم كلها ❤️":"باقي "+(10-foundStars.size)+" نجوم وتكملي سماء عالمنا"}
+function resetStars(){foundStars.clear();localStorage.removeItem("shoshoStars");buildStars()}
+function loadExtraProgress(){reasonIndex=Number(localStorage.getItem("shoshoReasonIndex")||0);$("reasonText").textContent=loveReasons[reasonIndex];$("reasonCount").textContent="السبب "+(reasonIndex+1)+" من 100";$("reasonProgress").style.width=(reasonIndex+1)+"%";buildBucket();buildStars()}
+
+/* SHOSHO MINI GAMES */
+let heartGameTimer=null,heartGameActive=false,heartGameScore=0,heartGameLeft=15;
+function startHeartGame(){clearInterval(heartGameTimer);heartGameScore=0;heartGameLeft=15;heartGameActive=true;$("heartScore").textContent="0";$("heartTime").textContent="15";$("heartTap").disabled=false;$("heartStatus").textContent="يلا يا شوشو ورجينا سرعتك! 💗";$("heartStart").textContent="ابدئي من جديد";heartGameTimer=setInterval(()=>{heartGameLeft--;$("heartTime").textContent=heartGameLeft;if(heartGameLeft<=0){clearInterval(heartGameTimer);heartGameActive=false;$("heartTap").disabled=true;$("heartStatus").textContent=heartGameScore>=20?"ياااا سلام! ملكة القلوب بلا منازع 👑❤️":"جمعتي "+heartGameScore+" قلب! جولة ثانية وبتحطمي رقمك 🌷"}},1000)}
+function tapHeart(){if(!heartGameActive)return;heartGameScore++;$("heartScore").textContent=heartGameScore;const b=$("heartTap");b.textContent=["♡","💗","💖","💕","💘"][Math.floor(Math.random()*5)];b.style.transform="scale(1.12)";setTimeout(()=>b.style.transform="",100)}
+const memorySymbols=["🌙","🌷","💗","⭐","🦋","🎀"];
+let memoryDeck=[],memoryOpen=[],memoryMatched=0,memoryLock=false;
+function resetMemoryGame(){memoryDeck=[...memorySymbols,...memorySymbols].sort(()=>Math.random()-.5);memoryOpen=[];memoryMatched=0;memoryLock=false;const board=$("memoryBoard");board.innerHTML="";memoryDeck.forEach((sym,i)=>{const b=document.createElement("button");b.className="memory-card";b.textContent="♡";b.setAttribute("aria-label","بطاقة مخفية");b.onclick=()=>flipMemoryCard(i,b);board.appendChild(b)});$("memoryStatus").textContent="ستة أزواج مخبأة… ورجينا ذاكرتك يا شوشو!"}
+function flipMemoryCard(i,b){if(memoryLock||memoryOpen.some(x=>x.i===i)||b.classList.contains("matched"))return;b.textContent=memoryDeck[i];b.classList.add("open");memoryOpen.push({i,b});if(memoryOpen.length===2){if(memoryDeck[memoryOpen[0].i]===memoryDeck[memoryOpen[1].i]){memoryOpen.forEach(x=>{x.b.classList.remove("open");x.b.classList.add("matched")});memoryMatched++;memoryOpen=[];$("memoryStatus").textContent=memoryMatched===6?"يا ذكية! لقيتي كل الأزواج 🥹🌸":"أحسنتي! ضل "+(6-memoryMatched)+" أزواج"}else{memoryLock=true;setTimeout(()=>{memoryOpen.forEach(x=>{x.b.textContent="♡";x.b.classList.remove("open")});memoryOpen=[];memoryLock=false},750)}}}
+const fortunes=["اليوم إلك حضن كبير حتى لو بينا مسافات 🫂","في ضحكة حلوة ناطرتك فلا تبخلي فيها على حالك 🌷","تذكري إنك أجمل نجمة بهالعالم ✨","رسالة سرية: في حدا بحبك قد الدنيا ❤️","أمنية صغيرة: يومك يكون خفيف وقلبك مرتاح 🌙","جائزة العجلة: قبلة على جبينك وورد كثير 💋"];
+function spinFortune(){const t=$("fortuneText");t.textContent="العجلة بتلف… ✨";setTimeout(()=>{t.textContent=fortunes[Math.floor(Math.random()*fortunes.length)]},650)}
+
+resetMemoryGame();
+loadWishes();
+
+</script>
+</body></html>
