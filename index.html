@@ -119,6 +119,13 @@ body{background:radial-gradient(ellipse at 50% -10%,#614080 0,transparent 42%),r
 @keyframes secretTwinkle{to{transform:scale(1.5) rotate(25deg);opacity:.55}}
 @media(max-width:520px){.world-stage{min-height:570px;border-radius:24px}.world-island{width:118px;min-height:105px}.world-island .island-icon{font-size:29px}.island-home{width:142px;height:132px;left:calc(50% - 71px);top:35%}.island-garden{left:3%;top:13%}.island-moon{right:3%;top:13%}.island-memory{left:2%;bottom:12%}.island-games{right:2%;bottom:12%}.island-sea{left:calc(50% - 59px);bottom:3%}.bridge-a,.bridge-b{width:110px}.bridge-c,.bridge-d{width:130px}.world-moon{width:58px;height:58px}.world-avatar{width:90px;height:98px}.world-chapters{grid-template-columns:1fr}}
 
+
+.world-gates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.world-gate{min-height:112px;border:1px solid #efcaff44;border-radius:20px;padding:14px;color:white;text-align:center;background:radial-gradient(circle at 50% 0,#d8a8ff2a,transparent 70%),linear-gradient(145deg,#ffffff16,#ffffff06);box-shadow:inset 0 1px #ffffff18,0 10px 25px #0004;transition:.3s}
+.world-gate:hover{transform:translateY(-5px);box-shadow:0 0 26px #cda0ff55}.world-gate span{display:block;font-size:30px;filter:drop-shadow(0 0 10px #e7baff)}.world-gate b{display:block;margin:5px}.world-gate small{color:#d8c7e8}
+.treasure-stars{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}.treasure-stars button{height:52px;border-radius:14px;border:1px solid #e8caff44;background:#ffffff0d;color:#fff;font-size:24px}.treasure-stars button.found{background:#f2d49b26;border-color:#f4d59b;box-shadow:0 0 18px #f4d59b55}
+@media(max-width:420px){.treasure-stars{grid-template-columns:repeat(3,1fr)}}
+
 </style>
 </head>
 <body>
@@ -173,6 +180,18 @@ body{background:radial-gradient(ellipse at 50% -10%,#614080 0,transparent 42%),r
  <div class="world-avatar-row"><button class="world-avatar" onclick="reveal('هاي شوشو بطلة عالمنا 🌷 كل مغامرة هون معمولة عشان ابتسامتك')"><span class="avatar-art">👸🏻</span><small>شوشو</small></button><button class="world-avatar" onclick="reveal('وهذا أنا… صاحب العالم اللي بناه عشانك، وأحلى مغامرة عندي هي انتي ❤️')"><span class="avatar-art">🤴🏻</span><small>أنا</small></button></div>
  <p class="world-note">مش لازم تخلصي العالم بيوم واحد… خدي راحتك واكتشفي كل جزيرة على مهلك. في أشياء بتظهر لما تستكشفي وفي أشياء مخبيتها إلك للمستقبل 🥹</p>
  <div class="world-actions"><button class="world-chip" onclick="showScreen('photos')">🖼️ ذكرياتنا</button><button class="world-chip" onclick="showScreen('music')">🎧 موسيقانا</button><button class="world-chip" onclick="showScreen('wishes')">🌠 أمنياتنا</button><button class="world-chip" onclick="showScreen('letter')">💌 رسالة مني</button></div>
+
+ <div class="section-head"><h2>بوابات صغيرة لعوالمنا</h2><p>أماكن إضافية كل واحدة إلها حكاية</p></div>
+ <div class="world-gates">
+  <button class="world-gate" onclick="reveal('أهلاً في مقهى آخر الليل… تخيلينا قاعدين جنب الشباك، نحكي ونضحك وكأن المسافة اختفت ☕❤️')"><span>☕</span><b>مقهى آخر الليل</b><small>قهوة وسوالف ما بتخلص</small></button>
+  <button class="world-gate" onclick="showScreen('photos')"><span>🎬</span><b>سينما الذكريات</b><small>صور ومشاهد من حكايتنا</small></button>
+  <button class="world-gate" onclick="showScreen('garden')"><span>🌷</span><b>متجر الزهور</b><small>اختاري وردة ورسالتها</small></button>
+  <button class="world-gate" onclick="showScreen('library')"><span>📚</span><b>المكتبة السرية</b><small>كلمات مخبّاية إلك</small></button>
+  <button class="world-gate" onclick="reveal('باب المستقبل لسه ما انفتح… لأنه أجمل تفاصيله رح نعيشها سوا لما يجي وقتها 🏡')"><span>🏡</span><b>باب المستقبل</b><small>أحلام لسه ناطرينها</small></button>
+  <button class="world-gate" onclick="showScreen('promises')"><span>💞</span><b>ساحة الوعود</b><small>أشياء بنحافظ عليها</small></button>
+ </div>
+ <div class="game-card"><h3>🔎 مهمة جمع النجوم السرية</h3><p class="muted">في ست نجوم مخبّاية بهالمكان… اجمعيهم وافتحي رسالة خاصة</p><div class="treasure-stars" id="treasureStars"><button onclick="collectWorldStar(0)">✧</button><button onclick="collectWorldStar(1)">✧</button><button onclick="collectWorldStar(2)">✧</button><button onclick="collectWorldStar(3)">✧</button><button onclick="collectWorldStar(4)">✧</button><button onclick="collectWorldStar(5)">✧</button></div><div class="game-status" id="treasureStatus">0 من 6 نجوم تم جمعها</div></div>
+
  <div class="section-head"><h2>فصول حكايتنا</h2><p>كل فصل إله مكانه في هالعالم</p></div>
  <div class="world-chapters">
   <button class="world-chapter" onclick="reveal('29 يوليو 2026… اليوم اللي بدأت فيه حكاية ما كنت بعرف قديش رح تصير غالية على قلبي ❤️')"> <b>01 · أول الحكاية</b><small>29/07/2026 — أول مرة صارت الأيام أحلى</small></button>
@@ -262,6 +281,9 @@ body{background:radial-gradient(ellipse at 50% -10%,#614080 0,transparent 42%),r
 <div class="game-card"><h3>💗 تحدي جمع القلوب</h3><p class="muted">اضغطي على القلب واجمعي أكبر عدد خلال 15 ثانية</p><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>الوقت <b id="heartTime">15</b> ثانية</span><span>القلوب <b id="heartScore">0</b></span></div><div style="text-align:center;padding:16px"><button id="heartTap" class="game-heart" onclick="tapHeart()" disabled>♡</button></div><div id="heartStatus" class="game-status">اضغطي ابدئي لما تكوني جاهزة</div><button class="btn small" id="heartStart" onclick="startHeartGame()">ابدئي التحدي</button></div>
 <div class="game-card"><h3>🌸 لعبة الذاكرة</h3><p class="muted">اقلبي البطاقات واكتشفي الأزواج المتشابهة</p><div id="memoryBoard" class="memory-board"></div><div id="memoryStatus" class="game-status">حاولي تلاقي كل الأزواج الستة</div><button class="btn secondary small" onclick="resetMemoryGame()">خلينا نعيدها</button></div>
 <div class="game-card"><h3>✨ عجلة الحظ الحلو</h3><p class="muted">اختاري زر وخلي الحظ يختارلك رسالة من قلبي</p><div style="text-align:center;font-size:54px;margin:12px">🎡</div><div id="fortuneText" class="game-status">مستعدة لمفاجأة صغيرة؟</div><div style="text-align:center"><button class="btn" onclick="spinFortune()">لفّي العجلة ♡</button></div></div>
+
+<div class="game-card"><h3>🗝️ اختبار تفاصيل حكايتنا</h3><p class="muted">ثلاث أسئلة صغيرة عن بدايتنا… نشوف قديش ذاكرتك قوية</p><div id="worldQuizQuestion" class="game-status">جاهزة يا شوشو؟ ابدئي الاختبار</div><div id="worldQuizOptions" style="display:grid;gap:8px;margin:12px 0"><button class="quiz-option" onclick="startWorldQuiz()">ابدئي الاختبار ♡</button></div><div id="worldQuizFeedback" class="game-status"></div></div>
+
 </div></section>
 <section id="letter" class="screen"><div class="wrap"><div class="section-head"><h2>آخر محطة… إلك انتي 💌</h2><p>افتحي الرسالة وخدي وقتك بقراءتها</p></div><div class="glass"><div class="letter">شوشتي وحبيبتي
 
@@ -327,7 +349,7 @@ const songs = [
 ];
 let songIndex=0,watered=0;
 function openGateLetter(){$("gateEnvelope").classList.add("hidden");$("gateLetter").classList.remove("hidden");sparkleBurst(window.innerWidth/2,window.innerHeight/2,18)}
-function enterWorld(){document.body.classList.add("world-open");sparkleBurst(window.innerWidth/2,window.innerHeight/2,42);setTimeout(()=>{$("gate").classList.add("hidden");document.body.classList.remove("world-open");$("world").classList.remove("hidden");$("nav").classList.remove("hidden");showScreen("world3d");buildGallery();buildPlaylist();updateDays();loadExtraProgress();},650)}
+function enterWorld(){document.body.classList.add("world-open");sparkleBurst(window.innerWidth/2,window.innerHeight/2,42);setTimeout(()=>{$("gate").classList.add("hidden");document.body.classList.remove("world-open");$("world").classList.remove("hidden");$("nav").classList.remove("hidden");showScreen("world3d");loadWorldStars();buildGallery();buildPlaylist();updateDays();loadExtraProgress();},650)}
 function sparkleBurst(x,y,count=12){const glyphs=["✨","💗","♡","🌸","⭐"];for(let i=0;i<count;i++){const el=document.createElement("span");el.className="sparkle";el.textContent=glyphs[Math.floor(Math.random()*glyphs.length)];el.style.left=x+"px";el.style.top=y+"px";el.style.setProperty("--dx",(Math.random()*180-90)+"px");el.style.setProperty("--dy",(Math.random()*-180-20)+"px");document.body.appendChild(el);setTimeout(()=>el.remove(),1200)}}
 document.addEventListener("click",e=>{if(e.target.closest("button,.photo,.rose,.tile"))sparkleBurst(e.clientX,e.clientY,5)},{passive:true});
 (function animateSky(){const canvas=$("skyCanvas");if(!canvas)return;const ctx=canvas.getContext("2d");let w=0,h=0,stars=[];function resize(){w=canvas.width=window.innerWidth* Math.min(window.devicePixelRatio||1,1.5);h=canvas.height=window.innerHeight*Math.min(window.devicePixelRatio||1,1.5);canvas.style.width=window.innerWidth+"px";canvas.style.height=window.innerHeight+"px";stars=Array.from({length:Math.min(85,Math.floor(window.innerWidth/5))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.35,a:Math.random()*.65+.2,s:Math.random()*.012+.003,p:Math.random()*6.28}))}function frame(){ctx.clearRect(0,0,w,h);for(const st of stars){st.p+=st.s;const glow=st.a*(.65+.35*Math.sin(st.p));ctx.beginPath();ctx.arc(st.x,st.y,st.r,0,Math.PI*2);ctx.fillStyle="rgba(255,225,246,"+glow+")";ctx.shadowBlur=st.r*7;ctx.shadowColor="#ffb5df";ctx.fill()}ctx.shadowBlur=0;requestAnimationFrame(frame)}resize();window.addEventListener("resize",resize);frame()})();
@@ -408,6 +430,20 @@ function resetMemoryGame(){memoryDeck=[...memorySymbols,...memorySymbols].sort((
 function flipMemoryCard(i,b){if(memoryLock||memoryOpen.some(x=>x.i===i)||b.classList.contains("matched"))return;b.textContent=memoryDeck[i];b.classList.add("open");memoryOpen.push({i,b});if(memoryOpen.length===2){if(memoryDeck[memoryOpen[0].i]===memoryDeck[memoryOpen[1].i]){memoryOpen.forEach(x=>{x.b.classList.remove("open");x.b.classList.add("matched")});memoryMatched++;memoryOpen=[];$("memoryStatus").textContent=memoryMatched===6?"يا ذكية! لقيتي كل الأزواج 🥹🌸":"أحسنتي! ضل "+(6-memoryMatched)+" أزواج"}else{memoryLock=true;setTimeout(()=>{memoryOpen.forEach(x=>{x.b.textContent="♡";x.b.classList.remove("open")});memoryOpen=[];memoryLock=false},750)}}}
 const fortunes=["اليوم إلك حضن كبير حتى لو بينا مسافات 🫂","في ضحكة حلوة ناطرتك فلا تبخلي فيها على حالك 🌷","تذكري إنك أجمل نجمة بهالعالم ✨","رسالة سرية: في حدا بحبك قد الدنيا ❤️","أمنية صغيرة: يومك يكون خفيف وقلبك مرتاح 🌙","جائزة العجلة: قبلة على جبينك وورد كثير 💋"];
 function spinFortune(){const t=$("fortuneText");t.textContent="العجلة بتلف… ✨";setTimeout(()=>{t.textContent=fortunes[Math.floor(Math.random()*fortunes.length)]},650)}
+
+
+let worldStarsFound=new Set(JSON.parse(localStorage.getItem("shoshoWorldStars")||"[]"));
+function collectWorldStar(i){if(worldStarsFound.has(i))return;worldStarsFound.add(i);localStorage.setItem("shoshoWorldStars",JSON.stringify([...worldStarsFound]));const buttons=document.querySelectorAll("#treasureStars button");if(buttons[i]){buttons[i].classList.add("found");buttons[i].textContent="⭐"}const n=worldStarsFound.size;$("treasureStatus").textContent=n+" من 6 نجوم تم جمعها";if(n===6)reveal("جمعتي كل النجوم يا شوشو! والرسالة السرية إلك: مهما كان الكون واسع، انتي أجمل عالم عرفته ❤️");}
+function loadWorldStars(){const buttons=document.querySelectorAll("#treasureStars button");buttons.forEach((b,i)=>{if(worldStarsFound.has(i)){b.classList.add("found");b.textContent="⭐"}});$("treasureStatus").textContent=worldStarsFound.size+" من 6 نجوم تم جمعها"}
+const worldQuizData=[
+ {q:"بأي يوم بدأت حكايتنا؟",a:["29 يوليو 2026","15 أغسطس 2026","1 سبتمبر 2026"],correct:0},
+ {q:"بأي تاريخ صار إلنا أربع شهور؟",a:["29 أكتوبر 2026","29 نوفمبر 2026","29 ديسمبر 2026"],correct:1},
+ {q:"شو أكتر إشي بنحلم فيه سوا؟",a:["أول لقاء وأول قهوة","نضل نحكي عن السفر بس","ننسى كل الصور"],correct:0}
+];
+let worldQuizIndex=0,worldQuizScore=0;
+function startWorldQuiz(){worldQuizIndex=0;worldQuizScore=0;showWorldQuizQuestion()}
+function showWorldQuizQuestion(){const q=worldQuizData[worldQuizIndex];$("worldQuizFeedback").textContent="";$("worldQuizQuestion").textContent="السؤال "+(worldQuizIndex+1)+" من "+worldQuizData.length+" — "+q.q;$("worldQuizOptions").innerHTML="";q.a.forEach((v,i)=>{const b=document.createElement("button");b.className="quiz-option";b.textContent=v;b.onclick=()=>answerWorldQuiz(i);$("worldQuizOptions").appendChild(b)})}
+function answerWorldQuiz(i){const q=worldQuizData[worldQuizIndex];const ok=i===q.correct;if(ok)worldQuizScore++;$("worldQuizFeedback").textContent=ok?"إجابة صحيحة يا شوشو! 🥹":"قريبة… الجواب الصح: "+q.a[q.correct];$("worldQuizOptions").innerHTML="";const b=document.createElement("button");b.className="btn small";b.textContent=worldQuizIndex===worldQuizData.length-1?"شوفي نتيجتك":"السؤال التالي";b.onclick=()=>{worldQuizIndex++;if(worldQuizIndex<worldQuizData.length)showWorldQuizQuestion();else{$("worldQuizQuestion").textContent="خلص الاختبار! نتيجتك "+worldQuizScore+" من "+worldQuizData.length;$("worldQuizFeedback").textContent=worldQuizScore===3?"ذاكرتك ذهبية… كل تفاصيلنا ببالك ❤️":"أحلى إشي إننا لسه بنصنع ذكريات جديدة سوا 🫂";$("worldQuizOptions").innerHTML='<button class="btn small" onclick="startWorldQuiz()">نعيد الاختبار</button>'}};$("worldQuizOptions").appendChild(b)}
 
 resetMemoryGame();
 loadWishes();
