@@ -71,18 +71,27 @@ nav button.active,nav button:hover{background:linear-gradient(120deg,#b96f9e55,#
 .memory-card{min-height:74px;border-radius:16px;border:1px solid #e7c9ff35;background:#ffffff0c;color:white;font-size:28px}
 .memory-card.open,.memory-card.matched{background:linear-gradient(145deg,#d995c944,#a98ce955);border-color:#f3b9dd}
 .game-heart{font-size:25px;border-radius:15px;min-width:58px;min-height:58px;border:1px solid #f1b9dc55;background:#f4b2d51c;color:white}
+
+/* MAGICAL PORTAL ENTRANCE */
+.gate-card{max-width:480px;padding:30px 22px;border-radius:32px;border:1px solid #f0c9ee55;box-shadow:0 25px 90px #08031399,0 0 55px #bd8ad933;backdrop-filter:blur(22px)}
+.portal-orb{position:relative;width:154px;height:154px;margin:18px auto 20px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,#fff4fb 0 3%,#e8b8ed 4% 8%,#a87bce 13%,#4b376f 43%,#211a3b 68%,#151125 72%);border:2px solid #f3d3f3aa;box-shadow:0 0 18px #f5b7df,0 0 45px #b58ae8,0 0 85px #8f6bc866,inset 0 0 24px #f5d9ff66;animation:portalPulse 3s ease-in-out infinite}
+.portal-orb:before,.portal-orb:after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px solid #e8b8ed88;animation:portalSpin 12s linear infinite}.portal-orb:after{inset:-21px;border-color:#f3c9df55;animation-direction:reverse;animation-duration:18s}.portal-orb span{font-size:58px;color:#fff2fa;text-shadow:0 0 18px #ffb7e5,0 0 38px #e9b5ff}.portal-orb i{position:absolute;top:10px;right:20px;color:#fff0c9;font-style:normal;font-size:23px;text-shadow:0 0 14px #fff}
+@keyframes portalPulse{0%,100%{transform:scale(.97);filter:brightness(.95)}50%{transform:scale(1.04);filter:brightness(1.2)}}@keyframes portalSpin{to{transform:rotate(360deg)}}
+.gate-card .moon{font-size:40px}.gate-card h1{background:linear-gradient(90deg,#fff,#f3c4e2,#d7c1ff);-webkit-background-clip:text;color:transparent;font-size:clamp(32px,8vw,43px)}
+.gate-letter .letter-paper{border:1px solid #e8c6e8;box-shadow:0 12px 40px #b779b855}
+
 </style>
 </head>
 <body>
 <canvas id="skyCanvas" aria-hidden="true"></canvas>
 <section id="gate" class="gate">
  <div class="glass gate-card">
-  <div class="moon">🌙</div><div class="eyebrow">A LITTLE UNIVERSE FOR YOU</div>
-  <h1>أهلا بشوشو</h1><p>في عالم صغير معمول بحب<br>إلك انتي وبس يا أجمل صدفة بحياتي</p>
+  <div class="moon">🌙</div><div class="eyebrow">WELCOME TO YOUR LITTLE UNIVERSE</div>
+  <h1>عالم شوشو</h1><p>قبل ما تدخلي عالمنا يا شوشو<br>في شيء صغير بدي أحكيلك إياه</p>
   <div id="gateEnvelope" class="gate-envelope">
-   <div class="envelope-icon">💌</div>
-   <p class="notice">في رسالة صغيرة إلك يا شوشو</p>
-   <button class="btn" onclick="openGateLetter()">افتحي رسالتك ♡</button>
+   <div class="portal-orb"><span>♡</span><i>✦</i></div>
+   <p class="notice">وراء هالبوابة في عالم معمول إلك بحب</p>
+   <button class="btn" onclick="openGateLetter()">اقتربي وافتحي رسالتك ♡</button>
   </div>
   <div id="gateLetter" class="gate-letter hidden">
    <div class="letter-paper">
