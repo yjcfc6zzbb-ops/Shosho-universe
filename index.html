@@ -129,17 +129,17 @@ const imageFiles=[
 "DD863C64-8F00-4159-AEA7-E282D487C26F.png",
 "IMG_0271.jpeg","IMG_0602.jpeg","IMG_0603.jpeg","IMG_7708.jpeg"
 ];
-const songs=[
-{name:"Until I Found You — Stephen Sanchez",file:"until-i-found-you.mp3"},
-{name:"I Get to Love You — Ruelle",file:"i-get-to-love-you.mp3"},
-{name:"golden hour — JVKE",file:"golden-hour.mp3"},
-{name:"Be More — Stephen Sanchez",file:"be-more.mp3"},
-{name:"تملي معاك — عمرو دياب",file:"tamally-maak.mp3"},
-{name:"قمرين — عمرو دياب",file:"amr-diab-qamarein.mp3"},
-{name:"قصاد عيني — عمرو دياب",file:"osad-einy.mp3"},
-{name:"وياه — عمرو دياب",file:"weyah.mp3"},
-{name:"أنت الحظ — عمرو دياب",file:"enta-el-haz.mp3"},
-{name:"أماكن السهر — عمرو دياب",file:"amaken-el-sahar.mp3"}
+const songs = [
+  {name:"Until I Found You",src:"assets/music/until-i-found-you.mp3.aac"},
+  {name:"I Get to Love You",src:"assets/music/i-get-to-love-you.mp3.mp3"},
+  {name:"golden hour",src:"assets/music/golden-hour.mp3.mp3"},
+  {name:"Be More",src:"assets/music/be-more.mp3.mp3"},
+  {name:"تملي معاك",src:"assets/music/tamally-maak.mp3.mp3"},
+  {name:"قمرين",src:"assets/music/amr-diab-qamarein.mp3.mp3"},
+  {name:"قصاد عيني",src:"assets/music/osad-einy.mp3.mp3"},
+  {name:"وياه",src:"assets/music/weyah.mp3.mp3"},
+  {name:"أنت الحظ",src:"assets/music/enta-el-haz.mp3.mp3"},
+  {name:"أماكن السهر",src:"assets/music/amaken-el-sahar.mp3.mp3"}
 ];
 let songIndex=0,watered=0;
 function enterWorld(){const v=$("password").value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));if(v==="2026729"){$("gate").classList.add("hidden");$("world").classList.remove("hidden");$("nav").classList.remove("hidden");buildGallery();buildPlaylist();updateDays();}else $("gateError").textContent="قريبة يا شوشو… جربي تاريخ بداية حكايتنا";}
