@@ -172,23 +172,93 @@ body{background:radial-gradient(ellipse at 50% -10%,#614080 0,transparent 42%),r
 @keyframes compassPulse{0%,100%{filter:drop-shadow(0 0 10px #e9a6ff)}50%{filter:drop-shadow(0 0 25px #e9a6ff)}}
 body.menu-open{overflow:hidden}
 @media(max-width:430px){#nav{padding:14px 13px 28px}#nav .nav-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#nav button.nav-place{min-height:84px;font-size:11px}#nav .nav-heading h2{font-size:23px}}
+
+/* Cinematic opening: between two stars */
+#gate.cinematic-gate{position:relative;z-index:2;display:block;min-height:100svh;height:100svh;max-height:100svh;overflow:hidden;padding:0;background:radial-gradient(ellipse at 50% 35%,#39265f 0%,#17142f 42%,#090719 100%);isolation:isolate}
+#gate.cinematic-gate:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#09071915 0%,#100b27aa 65%,#090719 100%),radial-gradient(ellipse at 50% 100%,#b14f9b44,transparent 52%)}
+#gate .gate-card{all:unset}
+.gate-cosmos{position:absolute;inset:0;overflow:hidden;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 18%,#fff 99%,transparent),radial-gradient(2px 2px at 75% 15%,#f7caff 99%,transparent),radial-gradient(1px 1px at 88% 42%,#fff 99%,transparent),radial-gradient(1px 1px at 26% 55%,#fff 99%,transparent),radial-gradient(2px 2px at 62% 62%,#ffe4f8 99%,transparent);background-size:190px 170px,260px 230px,220px 190px,280px 240px,330px 280px;animation:cosmosDrift 35s linear infinite}
+.gate-nebula{position:absolute;border-radius:50%;filter:blur(35px);opacity:.35}
+.nebula-a{width:65vw;height:35vw;min-height:210px;left:-12%;top:28%;background:#a44caa;transform:rotate(-25deg)}
+.nebula-b{width:70vw;height:38vw;min-height:230px;right:-18%;top:40%;background:#4357a6;transform:rotate(28deg)}
+.gate-moon{position:absolute;width:clamp(110px,23vw,230px);aspect-ratio:1;right:12%;top:9%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9ff,#e9d5ff 28%,#ad8ed4 65%,#5c477d 100%);box-shadow:0 0 35px #d9baff99,0 0 100px #b48bff55,0 0 180px #b48bff25}
+.gate-moon:after{content:"";position:absolute;inset:9%;border-radius:50%;border:1px solid #fff8;box-shadow:inset -15px -12px 25px #4c376e55}
+.gate-moon span{position:absolute;inset:-17%;border:1px solid #f3d7ff66;border-radius:50%;transform:rotate(-22deg) scaleY(.27)}
+.gate-planet{position:absolute;left:9%;top:21%;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#f5a9d9 45%,#8e4caa);box-shadow:0 0 25px #e9a4ff}
+.gate-portal{position:absolute;left:50%;top:38%;width:clamp(170px,38vw,350px);height:clamp(230px,48vw,420px);transform:translateX(-50%);border:2px solid #f5caffaa;border-bottom:0;border-radius:50% 50% 8px 8px/44% 44% 8px 8px;box-shadow:0 0 18px #e6a5ff88,inset 0 0 35px #c78aff55,0 0 95px #b16cff55;background:linear-gradient(180deg,#f2c6ff10,#9c68d522 65%,transparent);animation:portalBreathe 4s ease-in-out infinite}
+.gate-portal:before,.gate-portal:after{content:"";position:absolute;inset:-13px -12px 0;border:1px solid #e8b9ff77;border-bottom:0;border-radius:inherit;transform:scaleX(1.06);filter:drop-shadow(0 0 8px #d8a0ff)}
+.gate-portal:after{inset:-26px -23px 0;opacity:.45;transform:scaleX(1.13)}
+.gate-portal i{position:absolute;inset:13% 12% 0;border-radius:50% 50% 0 0;background:radial-gradient(ellipse at 50% 30%,#ffd5f455,transparent 65%);filter:blur(8px)}
+.gate-portal b{position:absolute;left:50%;bottom:0;width:2px;height:60%;background:linear-gradient(transparent,#f6d6ff,transparent);box-shadow:0 0 20px 5px #edb4ff;opacity:.8}
+.gate-portal span{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-size:clamp(32px,7vw,62px);color:#fff;filter:drop-shadow(0 0 20px #ffc2f4);animation:heartBeat 1.8s infinite}
+.gate-island{position:absolute;left:50%;transform:translateX(-50%);border-radius:50%;background:linear-gradient(180deg,#8b6caa,#38274f 42%,#17142c 72%);box-shadow:0 18px 40px #0009,0 0 35px #c28aff33}
+.island-far{width:70vw;height:55px;max-width:760px;bottom:22%;opacity:.45;filter:blur(3px)}
+.island-near{width:115vw;height:clamp(90px,16vw,170px);bottom:-5%;max-width:1250px;background:linear-gradient(180deg,#a98ac2 0 8%,#4c3768 22%,#1b1832 68%,#090719);border-top:2px solid #e6c3ff99}
+.island-grass{position:absolute;left:8%;right:8%;top:-8px;height:16px;border-radius:50%;background:linear-gradient(90deg,#5d7c7c,#b4a0d5,#648f86);filter:blur(3px)}
+.island-waterfall{position:absolute;right:22%;top:30%;width:7px;height:110px;background:linear-gradient(#e6bfff99,transparent);filter:blur(4px);box-shadow:0 0 14px #d6aaff}
+.gate-bridge{position:absolute;left:50%;bottom:12%;width:clamp(140px,28vw,280px);height:90px;transform:translateX(-50%);border-top:2px solid #f1d5ff99;border-radius:50%;filter:drop-shadow(0 0 12px #dba5ff)}
+.gate-couple{position:absolute;left:50%;bottom:14%;width:115px;height:105px;transform:translateX(-50%);display:flex;align-items:flex-end;justify-content:center;gap:13px;filter:drop-shadow(0 0 12px #f0b7ff88)}
+.gate-person{position:relative;width:35px;height:76px}
+.gate-person i{position:absolute;top:0;left:8px;width:20px;height:20px;border-radius:50%;background:linear-gradient(140deg,#ffe4f8,#b88bbd);box-shadow:0 0 12px #f8cfff}
+.gate-person b{position:absolute;bottom:0;left:2px;width:32px;height:53px;border-radius:45% 45% 8px 8px;background:linear-gradient(90deg,#342448,#9b75a9 50%,#2c2043);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%)}
+.person-her{transform:scale(1.06)}
+.person-her b{background:linear-gradient(90deg,#3a244d,#d18bbd 50%,#372244);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+.between-star{position:absolute;top:28px;left:50%;transform:translateX(-50%);font-size:18px;color:#fff3c9;text-shadow:0 0 14px #ffe4a8;animation:starFloat 2.4s ease-in-out infinite}
+.gate-content{position:relative;z-index:3;width:min(760px,100%);height:100%;margin:auto;padding:clamp(20px,4vh,42px) 22px 22px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+.gate-brand{display:flex;align-items:center;justify-content:center;gap:10px;color:#e8d6f5;font-size:10px;letter-spacing:2px;text-shadow:0 0 12px #d9a8ff}
+.brand-star{font-size:22px;color:#f7c9f0}.brand-line{width:28px;height:1px;background:#e9c3f588}
+.gate-copy{width:min(520px,100%);margin:auto;padding:0 4px 2vh;text-shadow:0 2px 18px #090719}
+.gate-kicker{font-size:10px;letter-spacing:4px;color:#f3b9e6;font-weight:700}
+.gate-copy h1{font-size:clamp(48px,12vw,82px);line-height:1.1;margin:10px 0 12px;font-weight:800;color:#fff;background:linear-gradient(100deg,#fff,#f6c5ec 45%,#c8b9ff);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 20px #d28ce866)}
+.gate-copy h1 em{font-style:normal}
+.gate-subtitle{font-size:clamp(13px,3.5vw,16px);line-height:2;color:#eee0f7;margin:0 0 20px}
+.gate-actions{min-height:92px;display:grid;place-items:center}
+#gate .gate-envelope{padding:0}
+.gate-enter-btn{min-width:210px;border:1px solid #f6d5ffbb;border-radius:999px;padding:13px 22px;color:#fff;background:linear-gradient(110deg,#9b5bb4dd,#6657a9ee);box-shadow:0 0 18px #c68aff88,0 0 45px #a66be855,inset 0 1px #ffffff66;display:inline-flex;align-items:center;justify-content:center;gap:15px;font-size:15px;transition:transform .25s,box-shadow .25s;animation:gateGlow 2.5s ease-in-out infinite}
+.gate-enter-btn:hover{transform:translateY(-3px);box-shadow:0 0 28px #e2aaff,0 0 65px #a66be899}
+.gate-enter-btn b{font-size:22px;color:#ffe4f6}
+.gate-hint{font-size:11px;color:#dfcde9;margin-top:10px;letter-spacing:1px}
+#gate .gate-letter{width:min(410px,92vw);animation:letterReveal .65s ease both}
+.gate-letter-card{padding:15px 18px 12px;border:1px solid #f5d6ff55;border-radius:20px;background:linear-gradient(145deg,#251936eF,#16142feF);box-shadow:0 12px 45px #0008,0 0 25px #d18aff33;backdrop-filter:blur(16px);text-align:right}
+.letter-spark{text-align:center;color:#f5c8ff;font-size:24px}.letter-label{text-align:center;color:#f2c0e9;font-size:11px;margin-bottom:5px}
+#gate .gate-letter-card .letter{white-space:pre-line;color:#fff0fa;font-size:13px;line-height:1.85;margin:8px 0 2px}
+.final-entry{margin-top:12px}
+.gate-footer{display:flex;align-items:center;gap:12px;color:#cbb9da;font-size:10px;letter-spacing:1px}
+.gate-footer span:nth-child(2){color:#f6c9ef;text-shadow:0 0 12px #f6c9ef}
+@keyframes cosmosDrift{to{background-position:190px 170px,-260px 230px,220px -190px,-280px 240px,330px -280px}}
+@keyframes portalBreathe{0%,100%{filter:brightness(.9);transform:translateX(-50%) scale(.985)}50%{filter:brightness(1.25);transform:translateX(-50%) scale(1.015)}}
+@keyframes starFloat{0%,100%{translate:0 0;opacity:.7}50%{translate:0 -8px;opacity:1}}
+@media(max-height:720px){.gate-content{padding-top:12px;padding-bottom:12px}.gate-moon{top:7%;width:105px}.gate-portal{top:34%;height:220px}.gate-copy{padding-bottom:0}.gate-copy h1{font-size:48px}.gate-subtitle{margin-bottom:10px}.gate-letter-card{padding:9px 13px}.gate-letter-card .letter{font-size:12px!important;line-height:1.6!important}.gate-actions{min-height:75px}}
+@media(max-width:430px){.gate-moon{right:8%;top:12%}.gate-planet{left:8%;top:24%;width:21px;height:21px}.gate-portal{top:38%;width:210px;height:260px}.island-near{height:120px}.gate-couple{bottom:13%;transform:translateX(-50%) scale(.83)}.gate-copy{padding-bottom:1vh}.gate-brand{font-size:9px;gap:7px}.gate-kicker{font-size:9px;letter-spacing:3px}.gate-footer{font-size:9px}}
+@media(prefers-reduced-motion:reduce){#gate .gate-cosmos,.gate-portal,.gate-enter-btn,.gate-moon,.between-star{animation:none!important}}
 </style>
 </head>
 <body>
 <canvas id="skyCanvas" aria-hidden="true"></canvas>
-<section id="gate" class="gate">
- <div class="glass gate-card">
-  <div class="moon">🌙</div><div class="eyebrow">WELCOME TO YOUR LITTLE UNIVERSE</div>
-  <h1>عالم شوشو</h1><p>قبل ما تدخلي عالمنا يا شوشو<br>في شيء صغير بدي أحكيلك إياه</p>
-  <div id="gateEnvelope" class="gate-envelope">
-   <div class="portal-orb"><span>♡</span><i>✦</i></div>
-   <p class="notice">وراء هالبوابة في عالم معمول إلك بحب</p>
-   <button class="btn" onclick="openGateLetter()">اقتربي وافتحي رسالتك ♡</button>
-  </div>
-  <div id="gateLetter" class="gate-letter hidden">
-   <div class="letter-paper">
-    <div style="font-size:35px">🌷</div>
-    <p class="letter">يا شوشو
+<section id="gate" class="gate cinematic-gate">
+ <div class="gate-cosmos" aria-hidden="true">
+  <div class="gate-nebula nebula-a"></div><div class="gate-nebula nebula-b"></div>
+  <div class="gate-moon"><span></span></div><div class="gate-planet"></div>
+  <div class="gate-portal"><i></i><b></b><span>♡</span></div>
+  <div class="gate-island island-far"></div><div class="gate-island island-near"><div class="island-grass"></div><div class="island-waterfall"></div></div>
+  <div class="gate-bridge"></div>
+  <div class="gate-couple"><div class="gate-person person-him"><i></i><b></b></div><div class="gate-person person-her"><i></i><b></b></div><span class="between-star">✦</span></div>
+  <div class="gate-fireflies"></div>
+ </div>
+ <div class="gate-content">
+  <div class="gate-brand"><span class="brand-star">✧</span><span>29 · 07 · 2026</span><span class="brand-line"></span><span>إلى ما لا نهاية</span></div>
+  <div class="gate-copy">
+   <div class="gate-kicker">A UNIVERSE MADE FOR YOU</div>
+   <h1>بين <em>نجمتين</em></h1>
+   <p class="gate-subtitle">في مكان بعيد عن كل شيء…<br>في عالم صغير، كل تفصيلة فيه بتشبه حكايتنا</p>
+   <div class="gate-actions">
+    <div id="gateEnvelope" class="gate-envelope">
+     <button class="gate-enter-btn" onclick="openGateLetter()"><span>ادخلي حكايتنا</span><b>✦</b></button>
+     <div class="gate-hint">رحلتك إلنا بتبدأ من هون</div>
+    </div>
+    <div id="gateLetter" class="gate-letter hidden">
+     <div class="gate-letter-card"><div class="letter-spark">✧</div><div class="letter-label">رسالة صغيرة قبل الرحلة</div>
+      <p class="letter">يا شوشو
 
 قبل ما تدخلي هالعالم بدي أحكيلك إن كل تفصيلة فيه معمولة عشان تبتسمي
 
@@ -197,9 +267,12 @@ body.menu-open{overflow:hidden}
 خدي نفس وافتحي قلبك للمفاجأة الصغيرة اللي حضرتها إلك
 
 بحبك ❤️</p>
+     </div>
+     <button class="gate-enter-btn final-entry" onclick="enterWorld()"><span>افتحي عالمنا</span><b>♡</b></button>
+    </div>
    </div>
-   <button class="btn gate-heart-btn" onclick="enterWorld()">افتحي بوابتنا <span>♡</span></button>
   </div>
+  <div class="gate-footer"><span>صُنع بكل الحب</span><span>✦</span><span>إلك انتي يا شوشو</span></div>
  </div>
 </section>
 <main id="world" class="hidden">
