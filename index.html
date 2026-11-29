@@ -152,7 +152,17 @@ function waterFlower(){watered=Math.min(5,watered+1);$("waterProgress").style.wi
 function buildGallery(){const g=$("gallery");g.innerHTML="";imageFiles.forEach((file,i)=>{const card=document.createElement("div");card.className="photo";const img=document.createElement("img");img.src="assets/images/"+file;img.alt="ذكرى "+(i+1);img.loading="lazy";img.onerror=()=>{card.innerHTML='<div style="height:100%;display:grid;place-items:center;padding:12px;text-align:center;color:#d9c6e8">الصورة '+(i+1)+'<br><small>تأكدي إنها داخل assets/images</small></div>'};card.appendChild(img);const cap=document.createElement("span");cap.textContent=["صورتنا الأولى ♡","ضحكتك الحلوة ♡","لحظة ما بنساها ♡","شوشو الجميلة ♡","حكايتنا ♡","إلى الأبد ♡"][i%6];card.appendChild(cap);card.addEventListener("click",()=>{if(img.complete&&img.naturalWidth){$("largeImage").src=img.src;$("largeCaption").textContent=cap.textContent;$("imageModal").classList.add("show")}});g.appendChild(card)})}
 function closeImage(){$("imageModal").classList.remove("show");$("largeImage").src=""}
 function buildPlaylist(){const p=$("playlist");p.innerHTML="";songs.forEach((s,i)=>{const b=document.createElement("button");b.className="song";b.innerHTML=(i+1)+". "+s.name+" <span>— تشغيل</span>";b.onclick=()=>playSong(i);p.appendChild(b)})}
-function loadSong(){const s=songs[songIndex];$("audio").src="assets/music/"+s.file;$("songName").textContent=s.name;document.querySelectorAll(".song").forEach((b,i)=>b.classList.toggle("current",i===songIndex));$("musicStatus").textContent="الملف المطلوب: assets/music/"+s.file}
+
+function loadSong(){
+  const s = songs[songIndex];
+  $("audio").src = s.src;
+  $("songName").textContent = s.name;
+  document.querySelectorAll(".song").forEach((b,i)=>{
+    b.classList.toggle("current",i===songIndex);
+  });
+  $("musicStatus").textContent = "الملف المطلوب: " + s.src;
+}
+
 async function playSong(i){songIndex=(i+songs.length)%songs.length;loadSong();try{await $("audio").play();$("playBtn").textContent="Ⅱ";$("disc").classList.add("playing");$("musicStatus").textContent="تشتغل الأغنية الآن ♡"}catch(e){$("musicStatus").textContent="الملف مش موجود أو ما قدر المتصفح يشغله — ارفعي ملف MP3 بالاسم المكتوب"}}
 function toggleMusic(){if(!$("audio").src||!$("audio").getAttribute("src")){playSong(songIndex);return}if($("audio").paused){$("audio").play().then(()=>{$("playBtn").textContent="Ⅱ";$("disc").classList.add("playing")}).catch(()=>{$("musicStatus").textContent="تأكدي من رفع ملف الأغنية داخل assets/music"})}else{$("audio").pause();$("playBtn").textContent="▶";$("disc").classList.remove("playing")}}
 function nextSong(){playSong(songIndex+1)}function prevSong(){playSong(songIndex-1)}
