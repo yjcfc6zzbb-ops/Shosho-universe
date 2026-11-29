@@ -263,125 +263,117 @@ body.menu-open{overflow:hidden}
 @media(max-width:600px){.frontier-map{min-height:510px}.frontier-node{min-width:72px;padding:6px 3px}.frontier-node .fn-icon{font-size:21px}.frontier-node b{font-size:8px}.frontier-node small{font-size:7px}.frontier-panels{grid-template-columns:1fr}.frontier-map:after{width:100px;height:100px}}
 
 
-/* SHOSHO UNIVERSE — VIVID REBUILD / preserve original content + interactions */
-:root{
- --bg:#0b1024;--panel:#171d3a;--line:#38436b;--pink:#ff6f9f;--lav:#a58bff;
- --text:#fff4f8;--muted:#c2bdd7;--gold:#ffd27a;--ink:#11152d;
- --teal:#61e4d2;--rose:#ff7caa;--violet:#9274ff;
-}
-html{background:#0b1024!important;scroll-behavior:smooth}
-body{background:radial-gradient(ellipse at 12% 4%,#38245e 0,transparent 34%),radial-gradient(ellipse at 88% 18%,#163c59 0,transparent 32%),linear-gradient(145deg,#0b1024,#15132f 52%,#101d37)!important;color:var(--text)!important;font-family:'Cairo',sans-serif!important}
-body:before{opacity:.55!important;background-image:radial-gradient(circle at 15% 18%,#ff7caa22 0 2px,transparent 3px),radial-gradient(circle at 78% 26%,#8b7bff30 0 2px,transparent 3px),radial-gradient(circle at 46% 75%,#61e4d222 0 2px,transparent 3px),radial-gradient(ellipse at 50% 0%,#5b3e8c55,transparent 58%)!important}
-#skyCanvas{opacity:.78!important;filter:saturate(1.45)!important}
-.screen{background:transparent!important;color:var(--text)!important}
-.wrap{width:min(1160px,calc(100% - 30px))!important;max-width:1160px!important;padding-bottom:88px!important}
-h1,h2,h3,h4{color:#fff1f7}
+/* SHOSHO UNIVERSE — FULL INTERFACE REBUILD */
+:root{--bg:#090d22;--panel:#171e3c;--line:#4b4d79;--pink:#ff6f9f;--lav:#a58bff;--text:#fff5fa;--muted:#c5c1dc;--gold:#ffd27a;--teal:#61e4d2}
+*{box-sizing:border-box}
+html{background:#090d22!important;scroll-behavior:smooth}
+body{margin:0!important;background:radial-gradient(ellipse at 12% 8%,#4a286a 0,transparent 35%),radial-gradient(ellipse at 90% 25%,#164d63 0,transparent 32%),linear-gradient(150deg,#080d20,#151432 55%,#101e38)!important;color:var(--text)!important;font-family:'Cairo',sans-serif!important;overflow-x:hidden}
+body:before{opacity:.65!important;background-image:radial-gradient(1.5px 1.5px at 12% 20%,#fff 99%,transparent),radial-gradient(1px 1px at 70% 12%,#ffe4f4 99%,transparent),radial-gradient(2px 2px at 42% 72%,#a9e9ff 99%,transparent),radial-gradient(1px 1px at 88% 80%,#fff 99%,transparent),radial-gradient(1px 1px at 25% 88%,#ffd8ec 99%,transparent)!important}
+#skyCanvas{opacity:.9!important;filter:saturate(1.5)!important}
+.screen{min-height:100vh!important;padding:24px 16px 100px!important;background:transparent!important;color:var(--text)!important}
+.wrap{width:min(1120px,100%)!important;margin:auto!important}
+h1,h2,h3,h4{color:#fff1f7!important}
 p,.muted,.notice{color:var(--muted)}
+.section-head{text-align:right!important;margin:18px 0 26px!important;padding:0 4px}
+.section-head h2{font-size:clamp(27px,5vw,42px)!important;letter-spacing:-.5px}
+.section-head p{max-width:680px}
 .eyebrow,.frontier-kicker,.exp-kicker{color:#ffd27a!important;letter-spacing:2px}
-.hero,.atlas-hero,.guide-hero,.frontier-hero,.exp-hero{
- position:relative;overflow:hidden;border:1px solid #ffffff24!important;
- border-radius:30px!important;background:linear-gradient(125deg,#39265f 0%,#71365f 52%,#17536a 100%)!important;
- color:#fff!important;box-shadow:0 22px 55px #05081788, inset 0 1px #ffffff25!important
-}
-.hero:after,.atlas-hero:after,.guide-hero:after,.frontier-hero:after,.exp-hero:after{
- content:"✦";position:absolute;right:7%;top:-48px;font-size:190px;color:#ffe2a0;opacity:.12;pointer-events:none
-}
-.hero h1,.hero p,.hero .eyebrow,.atlas-hero h1,.atlas-hero p,.guide-hero h1,.guide-hero p,
-.frontier-hero h2,.frontier-hero p,.exp-title,.exp-sub{color:#fff!important}
-.hero h1,.atlas-hero h1,.guide-hero h1{ text-shadow:0 4px 24px #0b081d66}
-.glass,.exp-panel,.frontier-stat,.frontier-panel,.stat,.nav-shell,.modal-box,.guide-paper{
- background:linear-gradient(145deg,#202747f5,#171d39f5)!important;color:#fff2f7!important;
- border:1px solid #9c91d64a!important;border-radius:23px!important;
- box-shadow:0 15px 36px #03061570,inset 0 1px #ffffff12!important;backdrop-filter:blur(16px)!important
-}
-.section-head h2{color:#fff1f7!important}
-.section-head{margin-bottom:18px}
-.tile,.feature-card,.game-card,.wish,.moment,.time-item,.dream-check,.frontier-quest{
- background:linear-gradient(145deg,#252c50,#1a2140)!important;color:#fff2f7!important;
- border:1px solid #8e8bc04d!important;border-radius:20px!important;
- box-shadow:0 12px 26px #05081755,inset 0 1px #ffffff12!important
-}
-.tile:active,.feature-card:active,.game-card:active{transform:scale(.985)}
+.glass,.exp-panel,.frontier-stat,.frontier-panel,.stat,.nav-shell,.modal-box,.guide-paper{background:linear-gradient(145deg,#202849f5,#171d39f5)!important;color:#fff2f7!important;border:1px solid #8f8acb55!important;border-radius:25px!important;box-shadow:0 18px 48px #03061577,inset 0 1px #ffffff17!important;backdrop-filter:blur(18px)!important}
+.hero,.atlas-hero,.guide-hero,.frontier-hero,.exp-hero{position:relative;overflow:hidden;border:1px solid #ffffff28!important;border-radius:30px!important;background:linear-gradient(125deg,#35245d,#79375f 52%,#14546b)!important;color:#fff!important;box-shadow:0 24px 60px #05081788,inset 0 1px #ffffff2b!important}
+.hero h1,.hero p,.hero .eyebrow,.atlas-hero h1,.atlas-hero p,.guide-hero h1,.guide-hero p,.frontier-hero h2,.frontier-hero p,.exp-title,.exp-sub{color:#fff!important}
+.tile,.feature-card,.game-card,.wish,.moment,.time-item,.dream-check,.frontier-quest{background:linear-gradient(145deg,#252d52,#171f40)!important;color:#fff2f7!important;border:1px solid #8d8bc35c!important;border-radius:21px!important;box-shadow:0 13px 32px #03061566,inset 0 1px #ffffff12!important}
 .tile h3,.feature-card h3,.game-card h3,.wish b,.moment h3,.time-item h3{color:#fff0f6!important}
 .tile p,.feature-card p,.game-card p,.wish p,.moment p,.time-item p{color:#c8c3dc!important}
-.stat{background:linear-gradient(145deg,#39265f,#25264c)!important}
-.stat strong,.frontier-stat strong{color:#ffe09b!important}
-.stat span,.frontier-stat span{color:#e3d9f1!important}
-.btn,button.btn,.atlas-primary,.gate-enter-btn,.frontier-actions button{
- border:1px solid #ffffff2e!important;border-radius:15px!important;
- background:linear-gradient(115deg,#ff6f9f,#a36bff 58%,#477ee8)!important;
- color:white!important;font-weight:800!important;
- box-shadow:0 9px 24px #b34b9d42,inset 0 1px #ffffff55!important;
- transition:transform .18s,filter .18s!important
-}
-.btn:hover,button.btn:hover,.gate-enter-btn:hover{filter:brightness(1.13)!important;transform:translateY(-2px)}
-button.secondary,.atlas-secondary{background:#252b4c!important;color:#f7e9f4!important;border:1px solid #8c83b766!important}
-input,textarea,select,#atlasSearch,#shoshoExplanation{
- background:#111831!important;color:#fff4f8!important;border:1px solid #69658f!important;border-radius:14px!important
-}
+.btn,button.btn,.atlas-primary,.gate-enter-btn,.frontier-actions button{border:1px solid #ffffff35!important;border-radius:15px!important;background:linear-gradient(110deg,#ff6f9f,#9b70ff 60%,#438bdc)!important;color:white!important;font-weight:800!important;box-shadow:0 10px 26px #b34b9d45,inset 0 1px #ffffff55!important}
+.btn.secondary,.atlas-secondary{background:#252d50!important;color:#f7e9f4!important;border:1px solid #8c83b766!important}
+input,textarea,select,#atlasSearch,#shoshoExplanation{background:#111831!important;color:#fff4f8!important;border:1px solid #69658f!important;border-radius:14px!important}
 input::placeholder,textarea::placeholder{color:#aaa5c4!important}
 .progress,.frontier-progress{background:#34395d!important;border-radius:99px!important;overflow:hidden}
 .progress span,.frontier-progress i{background:linear-gradient(90deg,#61e4d2,#8e83ff,#ff79a8)!important;border-radius:99px!important}
-#gate{background:radial-gradient(ellipse at 50% 22%,#59336f 0,#24234e 42%,#090f25 100%)!important;color:#fff!important}
-#gate .gate-cosmos{opacity:.9!important}
-#gate .gate-nebula{filter:saturate(1.55)!important;opacity:.8!important}
-#gate .gate-moon{filter:drop-shadow(0 0 35px #ffd27a99)!important}
-#gate .gate-portal{filter:drop-shadow(0 0 28px #b77bff99)!important}
-#gate .gate-copy{background:linear-gradient(145deg,#171d3bf2,#2a2050f2)!important;color:#fff!important;border:1px solid #ffb4d65c!important;border-radius:30px!important;padding:clamp(23px,5vw,44px)!important;box-shadow:0 30px 90px #050817aa,inset 0 1px #ffffff22!important;backdrop-filter:blur(18px)!important}
-#gate .gate-copy h1,#gate .gate-copy p,#gate .gate-kicker,#gate .gate-brand,#gate .gate-subtitle,#gate .gate-hint{color:#fff2f7!important;text-shadow:0 2px 15px #090c25aa!important}
+#gate{background:radial-gradient(ellipse at 50% 22%,#59336f 0,#24234e 42%,#090f25 100%)!important}
+#gate .gate-cosmos{opacity:.95!important;filter:saturate(1.4)!important}
+#gate .gate-copy{background:linear-gradient(145deg,#171d3bf2,#2a2050f2)!important;color:#fff!important;border:1px solid #ffb4d65c!important;border-radius:30px!important;box-shadow:0 30px 90px #050817aa,inset 0 1px #ffffff22!important;backdrop-filter:blur(18px)!important}
+#gate .gate-copy h1,#gate .gate-copy p,#gate .gate-kicker,#gate .gate-brand,#gate .gate-subtitle,#gate .gate-hint{color:#fff2f7!important}
 #gate .gate-copy h1 em{color:#ffd27a!important}
 #gate .gate-enter-btn{background:linear-gradient(110deg,#ff6f9f,#9b70ff 65%,#4b9de8)!important}
 #gate .gate-letter-card{background:#fff1d9!important;color:#362448!important;border:1px solid #ffe5a7!important}
 #gate .gate-letter-card .letter{color:#51314d!important}
-#nav{background:#090e24eF!important;backdrop-filter:blur(22px)!important}
-#nav .nav-shell{background:linear-gradient(145deg,#202747,#171b38)!important}
+#nav{position:fixed!important;inset:0!important;z-index:90!important;display:grid!important;place-items:center!important;padding:18px!important;background:#070b20ed!important;backdrop-filter:blur(25px)!important}
+#nav.hidden{display:none!important}
+#nav .nav-shell{width:min(900px,100%)!important;max-height:calc(100vh - 36px)!important;overflow:auto!important;padding:28px!important;border-radius:30px!important;background:linear-gradient(145deg,#202849,#151b36)!important}
 #nav .nav-heading h2,#nav .nav-group-title{color:#ffe0a0!important}
 #nav .nav-heading p{color:#c9c2dc!important}
 #nav button.nav-place{background:#292e51!important;color:#f8efff!important;border:1px solid #716b9c77!important;border-radius:15px!important}
 #nav button.nav-place.active,#nav button.nav-place:hover{background:linear-gradient(110deg,#a74f89,#6659b7)!important;color:white!important}
-#nav-orb{background:linear-gradient(135deg,#ff6f9f,#916cff 60%,#49a8d8)!important;color:#fff!important;border:2px solid #ffe1ac!important;box-shadow:0 8px 30px #9b61ff88!important}
+#nav-orb{position:fixed!important;z-index:80!important;right:18px!important;bottom:18px!important;background:linear-gradient(135deg,#ff6f9f,#916cff 60%,#49a8d8)!important;color:#fff!important;border:2px solid #ffe1ac!important;box-shadow:0 8px 30px #9b61ff88!important}
+#nav-orb .orb-label{font-weight:800}
 .frontier-map{background:radial-gradient(circle at center,#33406c,#171b3d 70%)!important;border:1px solid #7f78b866!important;border-radius:28px!important}
-.frontier-map:before{border-color:#61e4d277!important}
 .frontier-node{background:linear-gradient(145deg,#49356f,#28365e)!important;color:#fff!important;border:1px solid #d3a4ff99!important;box-shadow:0 8px 22px #05081799!important}
 .frontier-node.done{background:linear-gradient(145deg,#176c68,#234c70)!important}
-.frontier-node.locked{filter:saturate(.55)!important}
 .frontier-node b,.frontier-node small{color:#fff!important}
 .world-stage{background:radial-gradient(ellipse at 50% 80%,#365b78,#1a2148 65%,#15132f)!important;border:1px solid #8e83c966!important;border-radius:30px!important;box-shadow:0 20px 45px #05081777!important}
-.world-chip,.world-note,.world-gate{background:#202747eF!important;color:#fff!important;border:1px solid #8d82bd77!important}
-.rose-garden{background:linear-gradient(145deg,#173f4c,#26345c)!important;border:1px solid #63d8c777!important;border-radius:24px!important}
-.rose{filter:drop-shadow(0 5px 10px #ff6f9f66)}
-.photo-grid img{border:2px solid #ffe0a055!important;border-radius:18px!important;box-shadow:0 10px 25px #05081788!important}
-.player,.playlist,.quiz-option,.reason-box,.daily-message,.mood-result,.constellation,.dream-check{
- background:linear-gradient(145deg,#252c50,#191f3d)!important;color:#fff2f7!important;border:1px solid #8e83c055!important;border-radius:18px!important
-}
+.world-chip,.world-note,.world-gate{background:#202747ef!important;color:#fff!important;border:1px solid #8d82bd77!important}
+.rose-garden{background:linear-gradient(145deg,#173f4c,#26345c)!important;border:1px solid #63d8c777!important;border-radius:24px!important;padding:12px!important}
+.rose{background:linear-gradient(145deg,#3a285c,#202b4c)!important;color:white!important;border:1px solid #ff9bc855!important;border-radius:18px!important}
+.photo{border:1px solid #ffe0a055!important;box-shadow:0 10px 25px #05081788!important}
+.player,.playlist,.quiz-option,.reason-box,.daily-message,.mood-result,.constellation,.dream-check{background:linear-gradient(145deg,#252c50,#191f3d)!important;color:#fff2f7!important;border:1px solid #8e83c055!important;border-radius:18px!important}
 .track,.quiz-option{color:#fff!important}
 .reason-number{color:#ffd27a!important}
-.teddy{filter:drop-shadow(0 8px 18px #ff7caa55)}
-.atlas-wrap,.guide-wrap{padding:22px 0 70px}
 .atlas-hero,.guide-hero{padding:clamp(25px,5vw,42px)!important}
 .atlas-kicker{color:#ffe0a0!important}
 .atlas-counter{background:#ffffff1c!important;border:1px solid #ffffff45!important;color:white!important}
 .atlas-counter strong{color:#ffe0a0!important}
-.atlas-filters{display:flex;gap:8px;overflow:auto;padding:2px 0 8px}
-.atlas-filter{white-space:nowrap;border:1px solid #7774a7!important;background:#202747!important;color:#f8efff!important;border-radius:99px!important;padding:8px 15px!important}
-.atlas-filter.active{background:linear-gradient(110deg,#a74f89,#6659b7)!important;color:#fff!important;border-color:#e7a7d5!important}
-.atlas-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.atlas-card{position:relative;min-height:154px;text-align:right;padding:17px;border-radius:20px;background:linear-gradient(145deg,#252c50,#191f3d)!important;border:1px solid #8e83c055!important;color:#fff!important;box-shadow:0 10px 25px #05081766!important;display:flex;flex-direction:column;align-items:flex-start;transition:transform .2s,box-shadow .2s}
-.atlas-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px #05081799!important}
-.atlas-card .ac-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#633d75,#275c75)!important;font-size:22px;margin-bottom:10px}
-.atlas-card b{font-size:14px;color:#fff!important}.atlas-card small{font-size:11px;line-height:1.7;color:#c8c3dc!important;margin-top:4px}.atlas-card em{font-style:normal;font-size:9px;color:#ffd27a!important;margin-top:auto;padding-top:10px}
-.atlas-footnote{text-align:center;color:#c2bdd7!important;font-size:11px;margin:22px 0}
-.guide-paper{padding:clamp(20px,5vw,38px)!important}
-.guide-paper-top{color:#ffd27a!important;border-color:#ffffff25!important}
-.guide-paper label{color:#ffe0a0!important}
-#shoshoExplanation{min-height:190px;padding:17px!important;line-height:2}
-.guide-status{color:#c2bdd7!important}
-.guide-tips{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.guide-tips article{padding:18px;border-radius:18px;background:linear-gradient(145deg,#293052,#1a2947)!important;border:1px solid #8e83c055!important}
-.guide-tips b{font-size:13px;color:#ffe0a0!important}.guide-tips p{font-size:11px;line-height:1.8;color:#c8c3dc!important;margin-bottom:0}
-@media(max-width:720px){.atlas-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.atlas-card{padding:13px;min-height:164px}.atlas-card b{font-size:12px}.atlas-card small{font-size:10px}.guide-tips{grid-template-columns:1fr}.atlas-hero,.guide-hero{padding:26px 18px!important}.guide-actions button{flex:1}.wrap{width:calc(100% - 22px)!important}}
-@media(max-width:390px){.atlas-grid{grid-template-columns:1fr 1fr}.atlas-card{min-height:175px}}
-@media(prefers-reduced-motion:no-preference){.glass,.tile,.feature-card,.game-card,.atlas-card{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}.tile:hover,.feature-card:hover,.game-card:hover{transform:translateY(-3px);border-color:#b69aff!important}}
+.atlas-filter{background:#202747!important;color:#f8efff!important;border:1px solid #7774a7!important;border-radius:99px!important}
+.atlas-filter.active{background:linear-gradient(110deg,#a74f89,#6659b7)!important;color:#fff!important}
+.atlas-card{min-height:154px!important;border-radius:20px!important;background:linear-gradient(145deg,#252c50,#191f3d)!important;border:1px solid #8e83c055!important;color:#fff!important;box-shadow:0 10px 25px #05081766!important}
+.atlas-card b{color:#fff!important}.atlas-card small{color:#c8c3dc!important}.atlas-card em{color:#ffd27a!important}
+.guide-paper{padding:clamp(20px,5vw,38px)!important}.guide-paper-top{color:#ffd27a!important;border-color:#ffffff25!important}.guide-paper label{color:#ffe0a0!important}
+.guide-status,.atlas-footnote{color:#c2bdd7!important}
+.guide-tips article{background:linear-gradient(145deg,#293052,#1a2947)!important;border:1px solid #8e83c055!important}
+.guide-tips b{color:#ffe0a0!important}.guide-tips p{color:#c8c3dc!important}
+.home-redesign{padding-top:8px!important}
+.home-topline{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 4px 17px;color:#d9d1ed;font-size:11px;letter-spacing:1px}
+.home-date{color:#ffd27a}
+.home-hero{position:relative;min-height:440px;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:clamp(25px,6vw,65px);border-radius:34px;border:1px solid #ffffff30;background:radial-gradient(circle at 76% 45%,#a75d9c55,transparent 34%),linear-gradient(115deg,#211b48,#54305f 52%,#14546a);box-shadow:0 28px 70px #03061599,inset 0 1px #ffffff35}
+.home-hero-copy{position:relative;z-index:2}.home-overline,.home-mini-label{font-size:10px;letter-spacing:2.5px;color:#ffd27a;font-weight:800}
+.home-hero h1{font-size:clamp(43px,8vw,84px)!important;line-height:1.1;margin:16px 0!important;letter-spacing:-2px}
+.home-hero h1 em{font-style:normal;color:#ff9ec6;text-shadow:0 0 28px #ff80ba55}
+.home-hero p{max-width:470px;line-height:2.1;font-size:15px;color:#e5dced}
+.home-hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.home-main-cta,.home-ghost-cta{padding:13px 20px;border-radius:14px;border:1px solid #ffffff55;font:inherit;font-weight:800;color:white}
+.home-main-cta{background:linear-gradient(110deg,#ff6f9f,#9b70ff);box-shadow:0 10px 30px #a84f9a55}
+.home-ghost-cta{background:#ffffff12}
+.home-hero-foot{position:absolute;bottom:20px;right:clamp(25px,6vw,65px);display:flex;gap:14px;color:#d9c9e9;font-size:9px;letter-spacing:2px}
+.home-orbit-art{position:relative;width:min(340px,34vw);aspect-ratio:1;margin:auto;display:grid;place-items:center}
+.orbit-ring{position:absolute;border:1px solid #f4d7ff77;border-radius:50%;transform:rotate(-25deg)}
+.ring-a{inset:8%;border-style:dashed;animation:homeOrbit 32s linear infinite}.ring-b{inset:19%;border-color:#ffb3d899;transform:rotate(35deg) scaleX(.72)}
+.orbit-core{width:42%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;font-size:clamp(45px,7vw,75px);color:#fff4fc;background:radial-gradient(circle at 35% 28%,#ffe4f2,#c77ac2 38%,#634a9c 72%);box-shadow:0 0 35px #f9b4e6,0 0 90px #9f8aff99,inset 0 0 24px #fff8}
+.orbit-star,.orbit-moon{position:absolute;color:#ffe4a5;text-shadow:0 0 18px #fff}.star-a{top:9%;left:22%;font-size:30px}.star-b{right:8%;top:42%;font-size:27px}.star-c{bottom:12%;left:23%;font-size:23px}.orbit-moon{right:18%;top:12%;font-size:35px}
+@keyframes homeOrbit{to{transform:rotate(335deg)}}
+.home-anniversary{margin:22px 0;display:grid;grid-template-columns:.8fr 1.2fr;gap:18px;align-items:center;padding:25px 30px;border:1px solid #8f8acb55;border-radius:25px;background:linear-gradient(110deg,#1a2142,#262044 60%,#342447);box-shadow:0 15px 38px #03061566}
+.home-anniversary h2{font-size:26px;margin:8px 0 0}.home-anniversary h2 span{color:#ff82b0}.home-anniversary p{margin:4px 0}
+.home-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.home-stats div{padding:13px 8px;text-align:center;border-radius:17px;background:#ffffff0b;border:1px solid #ffffff17}
+.home-stats strong{display:block;font-size:27px;color:#ffd27a}.home-stats small{font-size:10px;color:#d0c7e2}
+.home-section-heading{display:flex;justify-content:space-between;align-items:end;margin:34px 3px 15px}.home-section-heading h2{font-size:clamp(25px,5vw,36px);margin:6px 0 0}.home-heading-mark{color:#c9b5e7;font-size:11px}
+.home-destinations{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.home-destination{position:relative;min-height:205px;text-align:right;padding:18px;border-radius:22px;border:1px solid #ffffff2a;color:#fff;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;box-shadow:0 15px 32px #03061566;transition:transform .2s}
+.home-destination:hover{transform:translateY(-5px)}
+.destination-world{background:linear-gradient(145deg,#254a70,#25214f 72%)}
+.destination-memories{background:linear-gradient(145deg,#714064,#39244f 72%)}
+.destination-garden{background:linear-gradient(145deg,#23675e,#243653 72%)}
+.destination-games{background:linear-gradient(145deg,#74446d,#3d2c69 72%)}
+.destination-number{position:absolute;top:15px;left:16px;font-size:10px;letter-spacing:2px;color:#ffffff99}
+.destination-icon{font-size:36px;margin-bottom:12px;filter:drop-shadow(0 5px 12px #0006)}
+.home-destination b{font-size:17px}.home-destination small{color:#e1d8ed;margin-top:4px;font-size:10px}.home-destination i{position:absolute;bottom:18px;left:18px;font-style:normal;color:#ffe0a0;font-size:22px}
+.home-note{display:flex;gap:15px;align-items:flex-start;margin:22px 0;padding:22px 25px;border-radius:22px;background:linear-gradient(110deg,#342448,#1d2b4a);border:1px solid #d49ad455}
+.home-note>span{font-size:28px;color:#ffd27a}.home-note b{color:#ffe0a0}.home-note p{margin:6px 0 0;line-height:2}
+.home-bottom-links{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}
+.home-bottom-links button{border:1px solid #817bb055;border-radius:99px;background:#ffffff0b;color:#eee8f6;padding:10px 15px;font:inherit;font-size:12px}
+.home-redesign footer{color:#bdb5d4}
+@media(max-width:760px){.home-hero{grid-template-columns:1fr;min-height:0;padding:30px 24px 64px}.home-orbit-art{width:min(245px,65vw);grid-row:1;margin:0 auto 18px}.home-hero-copy{text-align:center}.home-hero p{margin:0 auto}.home-hero-actions{justify-content:center}.home-hero-foot{right:24px}.home-anniversary{grid-template-columns:1fr}.home-destinations{grid-template-columns:repeat(2,minmax(0,1fr))}.home-destination{min-height:175px}}
+@media(max-width:430px){.home-topline{font-size:9px}.home-hero{border-radius:25px}.home-hero h1{font-size:47px!important}.home-destination{padding:14px;min-height:165px}.home-destination b{font-size:14px}.home-destination small{font-size:9px}.home-stats small{font-size:9px}.home-anniversary{padding:20px}.screen{padding-left:11px!important;padding-right:11px!important}}
+@media(prefers-reduced-motion:no-preference){.tile,.feature-card,.game-card,.atlas-card{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}.tile:hover,.feature-card:hover,.game-card:hover{transform:translateY(-3px);border-color:#b69aff!important}}
 
 </style>
 </head>
@@ -428,10 +420,26 @@ input::placeholder,textarea::placeholder{color:#aaa5c4!important}
  </div>
 </section>
 <main id="world" class="hidden">
-<section id="home" class="screen active"><div class="wrap">
- <div class="hero"><div class="eyebrow">29 JULY 2026 — FOREVER</div><h1>SHOSHO UNIVERSE</h1><p>مش مجرد موقع… هاي مساحة صغيرة جمعت فيها<br>أشياء بتذكرني فيكي وبكل لحظة حلوة بينا</p><div style="font-size:45px">🌙 ✨ 🌷</div></div>
- <div class="glass"><div class="section-head"><h2>أربع شهور من حكايتنا</h2><p>وكل يوم فيهم كان إله مكان خاص بقلبي</p></div><div class="stats"><div class="stat"><strong id="days">123</strong><span>يوم سوا</span></div><div class="stat"><strong>∞</strong><span>قديش بحبك</span></div><div class="stat"><strong>♡</strong><span>مكانك بقلبي</span></div></div></div>
- <div class="glass" style="text-align:center"><h2>يا شوشتي</h2><p class="letter">لو كان بإيدي أخليكي تشوفي حالك بعيوني للحظة، كان عرفتي قديش انتي جميلة وقديش وجودك صار جزء حلو من أيامي. هالعالم كله إلك، وكل زاوية فيه مخبية كلمة من قلبي.</p><button class="btn" onclick="showScreen('map')">ابدئي الرحلة ✨</button></div>
+<section id="home" class="screen active"><div class="wrap home-redesign">
+ <div class="home-topline"><span>✦ SHOSHO UNIVERSE</span><span class="home-date">29 · 07 · 2026 — إلى ما لا نهاية</span></div>
+ <div class="home-hero">
+  <div class="home-hero-copy"><span class="home-overline">A WORLD THAT HOLDS OUR STORY</span><h1>كل حكايتنا<br><em>بمكان واحد</em></h1><p>يا شوشو هذا عالمك الصغير — افتحي بوابة وخلي كل زاوية تحكيلك قديش انتي غالية</p>
+   <div class="home-hero-actions"><button class="home-main-cta" onclick="showScreen('world3d')">ادخلي عالمنا <b>↗</b></button><button class="home-ghost-cta" onclick="showScreen('letter')">رسالة من قلبي ♡</button></div>
+  </div>
+  <div class="home-orbit-art" aria-hidden="true"><div class="orbit-ring ring-a"></div><div class="orbit-ring ring-b"></div><div class="orbit-core">♡</div><span class="orbit-star star-a">✦</span><span class="orbit-star star-b">✧</span><span class="orbit-star star-c">✷</span><span class="orbit-moon">☾</span></div>
+  <div class="home-hero-foot"><span>MADE WITH LOVE</span><span>✧</span><span>FOR SHOSHOO</span></div>
+ </div>
+ <div class="home-anniversary"><div><span class="home-mini-label">OUR LITTLE MILESTONE</span><h2>أربع شهور منّا <span>♡</span></h2><p>والأجمل لسه قدامنا</p></div><div class="home-stats"><div><strong id="days">123</strong><small>يوم من الحكاية</small></div><div><strong>∞</strong><small>حب ما إله عدّ</small></div><div><strong>♡</strong><small>مكانك بقلبي</small></div></div></div>
+ <div class="home-section-heading"><div><span class="home-mini-label">PICK YOUR DESTINATION</span><h2>من وين نبدأ اليوم؟</h2></div><span class="home-heading-mark">✧ 01 / 04</span></div>
+ <div class="home-destinations">
+  <button class="home-destination destination-world" onclick="showScreen('frontier')"><span class="destination-number">01</span><span class="destination-icon">🌌</span><b>العالم المفتوح</b><small>عوالم وأسرار ومناطق نكتشفها</small><i>↗</i></button>
+  <button class="home-destination destination-memories" onclick="showScreen('memories')"><span class="destination-number">02</span><span class="destination-icon">📖</span><b>أرشيف حكايتنا</b><small>من أول رسالة لكل ذكرى</small><i>↗</i></button>
+  <button class="home-destination destination-garden" onclick="showScreen('garden')"><span class="destination-number">03</span><span class="destination-icon">🌷</span><b>حديقة شوشو</b><small>ورود تكبر مع كل لمسة</small><i>↗</i></button>
+  <button class="home-destination destination-games" onclick="showScreen('games')"><span class="destination-number">04</span><span class="destination-icon">🎮</span><b>مملكة الألعاب</b><small>تحديات خفيفة ومفاجآت</small><i>↗</i></button>
+ </div>
+ <div class="home-note"><span>✦</span><div><b>يا شوشتي</b><p>لو كان بإيدي أخليكي تشوفي حالك بعيوني للحظة كان عرفتي قديش انتي جميلة وقديش وجودك صار جزء حلو من أيامي</p></div></div>
+ <div class="home-bottom-links"><button onclick="showScreen('photos')">🖼️ صورنا</button><button onclick="showScreen('music')">🎧 أغانينا</button><button onclick="showScreen('mood')">💗 كيف قلبك اليوم؟</button><button onclick="showScreen('featureAtlas')">🧭 اكتشفي كل الأماكن</button></div>
+ <footer>صُنع بكل الحب لشوشو <span class="heart">♥</span></footer>
 </div></section>
 
 <section id="world3d" class="screen"><div class="wrap">
