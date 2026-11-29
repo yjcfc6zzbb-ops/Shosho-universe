@@ -80,6 +80,45 @@ nav button.active,nav button:hover{background:linear-gradient(120deg,#b96f9e55,#
 .gate-card .moon{font-size:40px}.gate-card h1{background:linear-gradient(90deg,#fff,#f3c4e2,#d7c1ff);-webkit-background-clip:text;color:transparent;font-size:clamp(32px,8vw,43px)}
 .gate-letter .letter-paper{border:1px solid #e8c6e8;box-shadow:0 12px 40px #b779b855}
 
+
+/* SHOSHO 3D DREAM WORLD */
+:root{--pink:#ff9ed1;--lav:#b99aff;--gold:#f4d59b}
+body{background:radial-gradient(ellipse at 50% -10%,#614080 0,transparent 42%),radial-gradient(ellipse at 12% 60%,#41275f 0,transparent 38%),radial-gradient(ellipse at 90% 80%,#38234f 0,transparent 40%),linear-gradient(160deg,#090817,#15102c 52%,#090817)}
+#world3d{position:relative;isolation:isolate;overflow:hidden;min-height:100vh;background:radial-gradient(ellipse at 50% 42%,#6b438a35,transparent 52%)}
+#world3d:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 65%,#f4a9df18,transparent 48%),linear-gradient(180deg,#09081722,#08061588)}
+.world-top{text-align:center;padding:26px 10px 4px}.world-top h1{font-size:clamp(34px,8vw,58px);margin:5px 0;background:linear-gradient(90deg,#fff,#f5bce0,#c9b3ff,#f4d59b);-webkit-background-clip:text;color:transparent;text-shadow:0 0 34px #d9a9ff35}.world-top p{color:#d9cbe9;line-height:1.9}
+.world-stage{position:relative;min-height:540px;margin:12px auto 25px;max-width:900px;perspective:900px;overflow:hidden;border-radius:32px;border:1px solid #e8caff24;background:radial-gradient(ellipse at 50% 56%,#8f65b52b,transparent 42%),linear-gradient(180deg,#13102d99,#090817bb);box-shadow:inset 0 0 80px #a879d51c,0 22px 70px #0007}
+.world-stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 13% 18%,#fff 98%,transparent),radial-gradient(1px 1px at 76% 12%,#ffe0f4 98%,transparent),radial-gradient(2px 2px at 86% 65%,#d9c3ff 98%,transparent),radial-gradient(1px 1px at 22% 78%,#fff 98%,transparent),radial-gradient(1px 1px at 52% 30%,#ffe6f3 98%,transparent);background-size:230px 190px;opacity:.8;animation:starDrift 24s linear infinite}
+@keyframes starDrift{to{background-position:230px 190px}}
+.world-moon{position:absolute;top:38px;left:12%;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff9e9,#f2c9ed 48%,#bd9be5 72%,#8062b5);box-shadow:0 0 24px #f5d7ff,0 0 75px #c99cff88,0 0 130px #a57be944;animation:moonFloat 7s ease-in-out infinite}
+@keyframes moonFloat{50%{transform:translateY(-12px);filter:brightness(1.15)}}
+.world-cloud{position:absolute;width:170px;height:42px;border-radius:50%;background:#bba2e51a;filter:blur(15px);animation:cloudMove 18s ease-in-out infinite alternate}.world-cloud.one{top:28%;left:5%}.world-cloud.two{top:47%;right:0;animation-delay:-7s}.world-cloud.three{top:72%;left:30%;animation-delay:-11s}
+@keyframes cloudMove{to{transform:translateX(55px) translateY(-18px)}}
+.world-island{position:absolute;z-index:2;width:150px;min-height:116px;border:1px solid #f0d4ff66;border-radius:48% 52% 38% 42%;color:#fff;background:linear-gradient(145deg,#74539b,#332451 65%,#17142c);box-shadow:0 14px 28px #0008,0 0 24px #c69aff55,inset 0 2px 12px #fff3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transform:rotateX(12deg);transition:transform .35s,filter .35s;animation:islandFloat 5s ease-in-out infinite}
+.world-island:after{content:"";position:absolute;inset:auto 12% -12px;height:22px;border-radius:50%;background:#0008;filter:blur(9px);z-index:-1}
+.world-island:hover{transform:translateY(-10px) rotateX(5deg) scale(1.06);filter:brightness(1.25)}
+.world-island .island-icon{font-size:34px;filter:drop-shadow(0 0 12px #f4c9ff)}.world-island b{font-size:14px}.world-island small{font-size:10px;color:#e4d4f4}
+@keyframes islandFloat{0%,100%{translate:0 0}50%{translate:0 -13px}}
+.island-home{top:34%;left:calc(50% - 75px);width:170px;height:145px;animation-delay:-1s;background:linear-gradient(145deg,#a36f9f,#4d376e 65%,#211a3b);box-shadow:0 0 30px #f4b4df88,0 0 75px #b28bff44}
+.island-garden{top:12%;left:7%;animation-delay:-2s}.island-moon{top:15%;right:7%;animation-delay:-3s}.island-memory{bottom:13%;left:8%;animation-delay:-1.5s}.island-games{bottom:12%;right:8%;animation-delay:-.5s}.island-sea{bottom:4%;left:calc(50% - 75px);animation-delay:-2.5s}
+.world-bridge{position:absolute;z-index:1;height:3px;border-radius:50%;background:linear-gradient(90deg,transparent,#eab8f6,#f8d6e8,transparent);box-shadow:0 0 12px #dfa9ff;transform-origin:left center;opacity:.7}
+.bridge-a{width:190px;top:41%;left:22%;transform:rotate(22deg)}.bridge-b{width:180px;top:41%;right:20%;transform:rotate(158deg)}.bridge-c{width:220px;bottom:28%;left:20%;transform:rotate(-18deg)}.bridge-d{width:220px;bottom:28%;right:18%;transform:rotate(198deg)}
+.world-avatar-row{display:flex;justify-content:center;gap:26px;margin:-8px auto 22px;position:relative;z-index:3}
+.world-avatar{width:105px;height:112px;border-radius:28px;background:linear-gradient(145deg,#ffffff20,#ffffff08);border:1px solid #f2d4ff55;box-shadow:0 0 28px #bd8ce955;display:grid;place-items:center;animation:avatarBob 3s ease-in-out infinite}
+.world-avatar:nth-child(2){animation-delay:-1.5s}.avatar-art{font-size:54px;filter:drop-shadow(0 0 13px #f2b7e9)}.world-avatar small{font-size:11px;color:#ffe0f0;margin-top:-12px}
+@keyframes avatarBob{50%{transform:translateY(-9px)}}
+.world-note{max-width:680px;margin:15px auto;text-align:center;color:#eadcf2;line-height:2}
+.world-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:18px auto}
+.world-chip{border:1px solid #eacaff55;border-radius:999px;padding:9px 14px;color:#fff;background:#ffffff0d}
+.world-chip:hover{background:#dba9f733;box-shadow:0 0 20px #c28cf755}
+.world-chapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.world-chapter{border:1px solid #e9caff35;border-radius:18px;padding:14px;background:linear-gradient(145deg,#ffffff12,#ffffff05);text-align:right;color:white}
+.world-chapter b{color:#ffe0f0}.world-chapter small{display:block;color:#d5c4e7;line-height:1.8;margin-top:4px}
+.secret-star{position:absolute;z-index:4;font-size:22px;filter:drop-shadow(0 0 12px #fff2a8);animation:secretTwinkle 1.7s ease-in-out infinite alternate}
+.secret-star.s1{top:23%;left:47%}.secret-star.s2{bottom:34%;right:45%;animation-delay:-.8s}
+@keyframes secretTwinkle{to{transform:scale(1.5) rotate(25deg);opacity:.55}}
+@media(max-width:520px){.world-stage{min-height:570px;border-radius:24px}.world-island{width:118px;min-height:105px}.world-island .island-icon{font-size:29px}.island-home{width:142px;height:132px;left:calc(50% - 71px);top:35%}.island-garden{left:3%;top:13%}.island-moon{right:3%;top:13%}.island-memory{left:2%;bottom:12%}.island-games{right:2%;bottom:12%}.island-sea{left:calc(50% - 59px);bottom:3%}.bridge-a,.bridge-b{width:110px}.bridge-c,.bridge-d{width:130px}.world-moon{width:58px;height:58px}.world-avatar{width:90px;height:98px}.world-chapters{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -116,6 +155,34 @@ nav button.active,nav button:hover{background:linear-gradient(120deg,#b96f9e55,#
  <div class="glass"><div class="section-head"><h2>أربع شهور من حكايتنا</h2><p>وكل يوم فيهم كان إله مكان خاص بقلبي</p></div><div class="stats"><div class="stat"><strong id="days">123</strong><span>يوم سوا</span></div><div class="stat"><strong>∞</strong><span>قديش بحبك</span></div><div class="stat"><strong>♡</strong><span>مكانك بقلبي</span></div></div></div>
  <div class="glass" style="text-align:center"><h2>يا شوشتي</h2><p class="letter">لو كان بإيدي أخليكي تشوفي حالك بعيوني للحظة، كان عرفتي قديش انتي جميلة وقديش وجودك صار جزء حلو من أيامي. هالعالم كله إلك، وكل زاوية فيه مخبية كلمة من قلبي.</p><button class="btn" onclick="showScreen('map')">ابدئي الرحلة ✨</button></div>
 </div></section>
+
+<section id="world3d" class="screen"><div class="wrap">
+ <div class="world-top"><div class="eyebrow">A WORLD MADE FROM OUR STORY · 29.07.2026</div><h1>عالمنا اللي بنيناه سوا</h1><p>كل جزيرة هون بتحمل ذكرى أو حلم أو كلمة من قلبي<br>اختاري بوابة وخلي المغامرة تبدأ يا شوشو</p></div>
+ <div class="world-stage" aria-label="خريطة ثلاثية الأبعاد لعالم شوشو">
+  <div class="world-stars"></div><div class="world-moon"></div><div class="world-cloud one"></div><div class="world-cloud two"></div><div class="world-cloud three"></div>
+  <div class="world-bridge bridge-a"></div><div class="world-bridge bridge-b"></div><div class="world-bridge bridge-c"></div><div class="world-bridge bridge-d"></div>
+  <button class="world-island island-home" onclick="reveal('هون بيت حكايتنا يا شوشو… مكان دافي بنبنيه بالحلم وبكل أمنية حلوة ❤️')"><span class="island-icon">🏰</span><b>بيت أحلامنا</b><small>مكاننا اللي جاي</small></button>
+  <button class="world-island island-garden" onclick="showScreen('garden')"><span class="island-icon">🌸</span><b>جزيرة الورد</b><small>حديقتك السحرية</small></button>
+  <button class="world-island island-moon" onclick="showScreen('moon')"><span class="island-icon">🌙</span><b>مرصد القمر</b><small>كلمات للّيل</small></button>
+  <button class="world-island island-memory" onclick="showScreen('memories')"><span class="island-icon">📖</span><b>جزيرة الذكريات</b><small>من أول يوم</small></button>
+  <button class="world-island island-games" onclick="showScreen('games')"><span class="island-icon">🎮</span><b>جزيرة اللعب</b><small>تحدياتنا</small></button>
+  <button class="world-island island-sea" onclick="showScreen('bottles')"><span class="island-icon">🌊</span><b>بحر الرسائل</b><small>رسائل من القلب</small></button>
+  <button class="secret-star s1" onclick="reveal('لقيتي نجمة سرية! بتعرفي شو بتمنى؟ يوم نطلع فيه سوا ونشوف السما من نفس المكان ✨')">✦</button>
+  <button class="secret-star s2" onclick="reveal('هاي نجمة باسم شوشو… لأنها بتنور عالمي حتى لو كانت بعيدة ❤️')">✧</button>
+ </div>
+ <div class="world-avatar-row"><button class="world-avatar" onclick="reveal('هاي شوشو بطلة عالمنا 🌷 كل مغامرة هون معمولة عشان ابتسامتك')"><span class="avatar-art">👸🏻</span><small>شوشو</small></button><button class="world-avatar" onclick="reveal('وهذا أنا… صاحب العالم اللي بناه عشانك، وأحلى مغامرة عندي هي انتي ❤️')"><span class="avatar-art">🤴🏻</span><small>أنا</small></button></div>
+ <p class="world-note">مش لازم تخلصي العالم بيوم واحد… خدي راحتك واكتشفي كل جزيرة على مهلك. في أشياء بتظهر لما تستكشفي وفي أشياء مخبيتها إلك للمستقبل 🥹</p>
+ <div class="world-actions"><button class="world-chip" onclick="showScreen('photos')">🖼️ ذكرياتنا</button><button class="world-chip" onclick="showScreen('music')">🎧 موسيقانا</button><button class="world-chip" onclick="showScreen('wishes')">🌠 أمنياتنا</button><button class="world-chip" onclick="showScreen('letter')">💌 رسالة مني</button></div>
+ <div class="section-head"><h2>فصول حكايتنا</h2><p>كل فصل إله مكانه في هالعالم</p></div>
+ <div class="world-chapters">
+  <button class="world-chapter" onclick="reveal('29 يوليو 2026… اليوم اللي بدأت فيه حكاية ما كنت بعرف قديش رح تصير غالية على قلبي ❤️')"> <b>01 · أول الحكاية</b><small>29/07/2026 — أول مرة صارت الأيام أحلى</small></button>
+  <button class="world-chapter" onclick="showScreen('photos')"><b>02 · تفاصيل صارت ذكريات</b><small>صور ورسائل ولحظات صغيرة بنحب نرجعلها</small></button>
+  <button class="world-chapter" onclick="showScreen('future')"><b>03 · أحلام لسه بالطريق</b><small>أول قهوة وأول مشوار وأول صورة سوا</small></button>
+  <button class="world-chapter" onclick="showScreen('promises')"><b>04 · وعدنا لبعض</b><small>نكون راحة وسند ونكبر مع بعض</small></button>
+ </div>
+ <div class="glass" style="text-align:center"><h3>🧭 مش عارفة من وين تبدأي؟</h3><p class="muted">كل الأبواب مفتوحة إلك، والعالم إلك بالكامل</p><button class="btn" onclick="showScreen('map')">شوفي كل الأماكن</button></div>
+</div></section>
+
 <section id="map" class="screen"><div class="wrap"><div class="section-head"><h2>خريطة عالمنا 🪐</h2><p>اختاري مكان وخلي الحكاية تاخدك لمفاجأة</p></div><div class="grid">
 <button class="tile" onclick="showScreen('garden')"><span class="emoji">🌹</span><b>حديقة شوشو</b><small>ورود ورسائل مخبأة</small></button>
 <button class="tile" onclick="showScreen('memories')"><span class="emoji">📖</span><b>حكايتنا</b><small>من أول يوم لليوم</small></button>
@@ -216,7 +283,7 @@ nav button.active,nav button:hover{background:linear-gradient(120deg,#b96f9e55,#
 — من قلبي إلك</div><div style="text-align:center;margin-top:25px"><button class="btn" onclick="reveal('هاي مش النهاية يا شوشو… هاي بس بداية عالم كامل إلنا سوا 🥹❤️')">اضغطي على قلبي ♡</button></div></div><footer>صُنع بكل الحب لشوشو <span class="heart">♥</span> 29.11.2026</footer></div></section>
 </main>
 <nav id="nav" class="hidden">
-<button data-screen="home" class="active">الرئيسية</button><button data-screen="map">الخريطة</button><button data-screen="garden">الحديقة</button><button data-screen="memories">حكايتنا</button><button data-screen="library">الأسرار</button><button data-screen="bottles">الرسائل</button><button data-screen="wishes">الأمنيات</button><button data-screen="photos">الصور</button><button data-screen="music">الأغاني</button><button data-screen="quiz">اختبار</button><button data-screen="games">الألعاب</button><button data-screen="letter">الرسالة</button><button data-screen="reasons">100 سبب</button><button data-screen="comfort">الدفا</button><button data-screen="future">المستقبل</button><button data-screen="stars">النجوم</button><button data-screen="moon">القمر</button><button data-screen="promises">وعودنا</button>
+<button data-screen="home">الرئيسية</button><button data-screen="world3d" class="active">عالمنا ✨</button><button data-screen="map">الخريطة</button><button data-screen="garden">الحديقة</button><button data-screen="memories">حكايتنا</button><button data-screen="library">الأسرار</button><button data-screen="bottles">الرسائل</button><button data-screen="wishes">الأمنيات</button><button data-screen="photos">الصور</button><button data-screen="music">الأغاني</button><button data-screen="quiz">اختبار</button><button data-screen="games">الألعاب</button><button data-screen="letter">الرسالة</button><button data-screen="reasons">100 سبب</button><button data-screen="comfort">الدفا</button><button data-screen="future">المستقبل</button><button data-screen="stars">النجوم</button><button data-screen="moon">القمر</button><button data-screen="promises">وعودنا</button>
 </nav>
 <div id="messageModal" class="modal" onclick="if(event.target===this)closeModal()"><button class="close" onclick="closeModal()">×</button><div class="glass modal-box"><div style="font-size:42px">💗</div><p id="modalText" class="letter"></p><button class="btn small" onclick="closeModal()">رجوع لعالمنا</button></div></div>
 <div id="imageModal" class="modal" onclick="if(event.target===this)closeImage()"><button class="close" onclick="closeImage()">×</button><div class="modal-box"><img id="largeImage" alt="ذكرى من صورنا"><p id="largeCaption"></p></div></div>
@@ -260,7 +327,7 @@ const songs = [
 ];
 let songIndex=0,watered=0;
 function openGateLetter(){$("gateEnvelope").classList.add("hidden");$("gateLetter").classList.remove("hidden");sparkleBurst(window.innerWidth/2,window.innerHeight/2,18)}
-function enterWorld(){document.body.classList.add("world-open");sparkleBurst(window.innerWidth/2,window.innerHeight/2,42);setTimeout(()=>{$("gate").classList.add("hidden");document.body.classList.remove("world-open");$("world").classList.remove("hidden");$("nav").classList.remove("hidden");buildGallery();buildPlaylist();updateDays();loadExtraProgress();},650)}
+function enterWorld(){document.body.classList.add("world-open");sparkleBurst(window.innerWidth/2,window.innerHeight/2,42);setTimeout(()=>{$("gate").classList.add("hidden");document.body.classList.remove("world-open");$("world").classList.remove("hidden");$("nav").classList.remove("hidden");showScreen("world3d");buildGallery();buildPlaylist();updateDays();loadExtraProgress();},650)}
 function sparkleBurst(x,y,count=12){const glyphs=["✨","💗","♡","🌸","⭐"];for(let i=0;i<count;i++){const el=document.createElement("span");el.className="sparkle";el.textContent=glyphs[Math.floor(Math.random()*glyphs.length)];el.style.left=x+"px";el.style.top=y+"px";el.style.setProperty("--dx",(Math.random()*180-90)+"px");el.style.setProperty("--dy",(Math.random()*-180-20)+"px");document.body.appendChild(el);setTimeout(()=>el.remove(),1200)}}
 document.addEventListener("click",e=>{if(e.target.closest("button,.photo,.rose,.tile"))sparkleBurst(e.clientX,e.clientY,5)},{passive:true});
 (function animateSky(){const canvas=$("skyCanvas");if(!canvas)return;const ctx=canvas.getContext("2d");let w=0,h=0,stars=[];function resize(){w=canvas.width=window.innerWidth* Math.min(window.devicePixelRatio||1,1.5);h=canvas.height=window.innerHeight*Math.min(window.devicePixelRatio||1,1.5);canvas.style.width=window.innerWidth+"px";canvas.style.height=window.innerHeight+"px";stars=Array.from({length:Math.min(85,Math.floor(window.innerWidth/5))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.35,a:Math.random()*.65+.2,s:Math.random()*.012+.003,p:Math.random()*6.28}))}function frame(){ctx.clearRect(0,0,w,h);for(const st of stars){st.p+=st.s;const glow=st.a*(.65+.35*Math.sin(st.p));ctx.beginPath();ctx.arc(st.x,st.y,st.r,0,Math.PI*2);ctx.fillStyle="rgba(255,225,246,"+glow+")";ctx.shadowBlur=st.r*7;ctx.shadowColor="#ffb5df";ctx.fill()}ctx.shadowBlur=0;requestAnimationFrame(frame)}resize();window.addEventListener("resize",resize);frame()})();
