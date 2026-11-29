@@ -262,6 +262,69 @@ body.menu-open{overflow:hidden}
 .frontier-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0}.frontier-actions button{border:1px solid #e8caff55;border-radius:999px;padding:9px 14px;background:#ffffff12;color:#fff;font-size:11px}
 @media(max-width:600px){.frontier-map{min-height:510px}.frontier-node{min-width:72px;padding:6px 3px}.frontier-node .fn-icon{font-size:21px}.frontier-node b{font-size:8px}.frontier-node small{font-size:7px}.frontier-panels{grid-template-columns:1fr}.frontier-map:after{width:100px;height:100px}}
 
+
+/* TOTAL VISUAL IDENTITY REDESIGN — SHOSHO ATLAS */
+:root{--bg:#f4efe7;--panel:#fffaf3;--line:#dfd2c2;--pink:#b85c76;--lav:#74658e;--text:#292432;--muted:#756c79;--gold:#b18a4a;--ink:#292432}
+body{background:#f4efe7!important;color:#292432!important;font-family:'Cairo',sans-serif!important}
+body:before{opacity:.24!important;background-image:radial-gradient(ellipse at 12% 10%,#e9c8b8 0,transparent 35%),radial-gradient(ellipse at 90% 18%,#c9c1d8 0,transparent 30%),linear-gradient(135deg,#f7f2e9,#eee7df)!important}
+#skyCanvas{opacity:.13!important;filter:sepia(.6)}
+.screen{background:transparent!important}
+.wrap{max-width:1160px!important}
+.glass,.exp-panel,.frontier-hero,.frontier-stat,.stat,.nav-shell,.modal-box{background:#fffaf3!important;color:#292432!important;border:1px solid #dfd2c2!important;border-radius:22px!important;box-shadow:0 12px 36px #4a35400d,0 2px 6px #4a354008!important;backdrop-filter:none!important}
+.hero{padding:48px 20px 34px!important;border-radius:0 0 42px 42px!important;background:linear-gradient(135deg,#3b3148,#6e5368 58%,#a97879)!important;color:#fffaf3!important;box-shadow:0 18px 40px #39283b26!important}
+.hero h1,.hero p,.hero .eyebrow{color:#fffaf3!important}
+.hero h1{letter-spacing:1px!important}
+.section-head h2,h2,h3{color:#3b3148}
+.btn,button.btn,.gate-enter-btn,.nav-place{border-radius:14px!important}
+.btn,.atlas-primary{background:#59475f!important;color:#fff!important;border:0!important;box-shadow:0 7px 16px #59475f25!important}
+#nav-orb{background:#59475f!important;color:#fff!important;border:3px solid #e8d9c7!important;box-shadow:0 8px 25px #59475f44!important}
+#nav{background:#e9e0d6ed!important;backdrop-filter:blur(18px)!important}
+.nav-shell{background:#fffaf3!important;border-radius:28px!important}
+.nav-heading h2,.nav-group-title{color:#59475f!important}
+.nav-place{background:#f5eee6!important;border:1px solid #e3d5c7!important;color:#3b3148!important}
+.nav-place.active,.nav-place:hover{background:#59475f!important;color:#fff!important}
+#gate{background:radial-gradient(ellipse at 70% 18%,#8d6c7d,#51465e 45%,#292432 100%)!important}
+#gate .gate-cosmos{opacity:.32!important;filter:grayscale(.5)!important}
+#gate .gate-content{max-width:720px!important}
+#gate .gate-copy{background:#fffaf3ed!important;color:#292432!important;border:1px solid #f1dfd0!important;border-radius:30px!important;padding:clamp(24px,5vw,48px)!important;box-shadow:0 30px 90px #130e1c55!important}
+#gate .gate-copy h1,#gate .gate-copy p,#gate .gate-kicker,#gate .gate-brand{color:#3b3148!important;text-shadow:none!important}
+#gate .gate-enter-btn{background:#59475f!important;color:#fff!important}
+.atlas-wrap,.guide-wrap{padding:22px 0 70px}
+.atlas-hero,.guide-hero{position:relative;overflow:hidden;padding:36px 24px;border-radius:30px;background:linear-gradient(125deg,#3b3148,#70596c 65%,#b07c79);color:#fffaf3;box-shadow:0 18px 40px #39283b20}
+.atlas-hero:after{content:"✦";position:absolute;font-size:190px;opacity:.09;left:4%;top:-55px;transform:rotate(-18deg)}
+.atlas-kicker{font-size:10px;letter-spacing:3px;color:#f0d9c6}
+.atlas-hero h1,.guide-hero h1{font-size:clamp(34px,7vw,58px);margin:8px 0;color:#fffaf3}
+.atlas-hero p,.guide-hero p{max-width:650px;line-height:2;color:#f6eae3;margin:0}
+.atlas-counter{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:9px 16px;border-radius:99px;background:#ffffff1c;border:1px solid #ffffff3b}
+.atlas-counter strong{font-size:26px}.atlas-counter span{font-size:12px}.atlas-counter i{color:#f3d9a7}
+.atlas-tools{margin:20px 0;display:grid;gap:12px}
+#atlasSearch{width:100%;padding:14px 17px;border-radius:15px;border:1px solid #dfd2c2;background:#fffaf3;color:#292432;font:inherit;outline:none}
+#atlasSearch:focus,#shoshoExplanation:focus{border-color:#9a7187;box-shadow:0 0 0 3px #9a71871a}
+.atlas-filters{display:flex;gap:8px;overflow:auto;padding:2px 0 8px}
+.atlas-filter{white-space:nowrap;border:1px solid #dfd2c2;background:#fffaf3;color:#59475f;border-radius:99px;padding:8px 15px;font:inherit;font-size:12px}
+.atlas-filter.active{background:#59475f;color:#fff;border-color:#59475f}
+.atlas-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.atlas-card{position:relative;min-height:154px;text-align:right;padding:17px;border-radius:20px;background:#fffaf3;border:1px solid #e3d8cb;box-shadow:0 8px 22px #4a35400a;display:flex;flex-direction:column;align-items:flex-start;transition:transform .2s,box-shadow .2s}
+.atlas-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px #4a354018}
+.atlas-card .ac-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#f1e6e4;font-size:22px;margin-bottom:10px}
+.atlas-card b{font-size:14px;color:#3b3148}.atlas-card small{font-size:11px;line-height:1.7;color:#7b7180;margin-top:4px}
+.atlas-card em{font-style:normal;font-size:9px;color:#a16d7f;margin-top:auto;padding-top:10px}
+.atlas-footnote{text-align:center;color:#817786;font-size:11px;margin:22px 0}
+.guide-hero{background:linear-gradient(125deg,#6d5c70,#a67b78)}
+.guide-paper{margin:20px 0;padding:clamp(20px,5vw,38px);border-radius:8px 24px 24px 24px;background:#fffaf3;border:1px solid #e3d4c5;box-shadow:0 15px 35px #4a354012}
+.guide-paper-top{display:flex;justify-content:space-between;color:#a27b78;font-size:10px;letter-spacing:1px;border-bottom:1px solid #eadfd3;padding-bottom:15px;margin-bottom:22px}
+.guide-paper label{display:block;font-weight:800;color:#59475f;margin-bottom:10px}
+#shoshoExplanation{width:100%;resize:vertical;min-height:190px;padding:17px;border:1px solid #e2d5c8;border-radius:15px;background:#fbf6ef;color:#3b3148;font:inherit;line-height:2;outline:none}
+.guide-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.atlas-primary,.atlas-secondary{padding:11px 18px;border-radius:12px;font:inherit;font-size:12px;cursor:pointer}
+.atlas-secondary{background:#f1e9e1;color:#59475f;border:1px solid #dfd2c2}
+.guide-status{font-size:11px;color:#8a7c86;margin:12px 0 0}
+.guide-tips{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.guide-tips article{padding:18px;border-radius:18px;background:#eee6df;border:1px solid #e0d4c8}
+.guide-tips b{font-size:13px;color:#59475f}.guide-tips p{font-size:11px;line-height:1.8;color:#756c79;margin-bottom:0}
+@media(max-width:720px){.atlas-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.atlas-card{padding:13px;min-height:164px}.atlas-card b{font-size:12px}.atlas-card small{font-size:10px}.guide-tips{grid-template-columns:1fr}.atlas-hero,.guide-hero{padding:28px 19px}.guide-actions button{flex:1}}
+@media(max-width:390px){.atlas-grid{grid-template-columns:1fr 1fr}.atlas-card{min-height:175px}}
+
 </style>
 </head>
 <body>
@@ -493,12 +556,24 @@ body.menu-open{overflow:hidden}
 <section id="daily" class="screen new-world-screen"><div class="wrap"><div class="exp-hero"><div class="exp-kicker">A NOTE FOR TODAY</div><h1 class="exp-title">رسالة صغيرة إلك</h1><p class="exp-sub">كل يوم إلِك كلمة مختلفة… افتحيها وخدي منها اللي يشبه قلبك</p></div><div class="exp-panel"><div style="font-size:42px;text-align:center">💌</div><div id="dailyMessage" class="daily-message">في كلام حلو ناطرِك…</div><div style="text-align:center"><button class="btn" onclick="nextDailyMessage()">رسالة ثانية ✨</button></div></div></div></section>
 <section id="constellation" class="screen new-world-screen"><div class="wrap"><div class="exp-hero"><div class="exp-kicker">HIDDEN CONSTELLATION</div><h1 class="exp-title">كوكبة شوشو</h1><p class="exp-sub">في خمس نجوم مخبّاية… اجمعيهم عشان تكتمل كوكبتك الخاصة</p></div><div class="exp-panel"><div class="constellation" id="constellationBoard"><button onclick="findConstellationStar(this)">✦</button><button onclick="findConstellationStar(this)">✧</button><button onclick="findConstellationStar(this)">✦</button><button onclick="findConstellationStar(this)">✧</button><button onclick="findConstellationStar(this)">✦</button><button onclick="findConstellationStar(this)">✧</button><button onclick="findConstellationStar(this)">✦</button><button onclick="findConstellationStar(this)">✧</button><button onclick="findConstellationStar(this)">✦</button><button onclick="findConstellationStar(this)">✧</button></div><div class="exp-progress"><span id="constellationProgress"></span></div><div id="constellationResult" class="constellation-result">0 من 5 نجوم لسه ناطرينك</div><button class="btn small" onclick="resetConstellation()">ابدئي من جديد</button></div></div></section>
 <section id="dreams" class="screen new-world-screen"><div class="wrap"><div class="exp-hero"><div class="exp-kicker">OUR LITTLE BUCKET LIST</div><h1 class="exp-title">أحلام بدنا نعيشها</h1><p class="exp-sub">مش وعود بعيدة… هاي أشياء حلوة بنحلم نعملها سوا لما تجمعنا الأيام</p></div><div class="exp-panel" id="dreamList"><label class="dream-check"><input type="checkbox" data-dream="coffee" onchange="saveDreams()"> ☕ أول قهوة سوا</label><label class="dream-check"><input type="checkbox" data-dream="walk" onchange="saveDreams()"> 🌆 أول مشوار طويل نحكي فيه بدون استعجال</label><label class="dream-check"><input type="checkbox" data-dream="sea" onchange="saveDreams()"> 🌊 نشوف البحر من نفس المكان</label><label class="dream-check"><input type="checkbox" data-dream="photos" onchange="saveDreams()"> 📸 نلتقط أول صورة إلنا بالحقيقة</label><label class="dream-check"><input type="checkbox" data-dream="home" onchange="saveDreams()"> 🏡 نبني تفاصيل بيت أحلامنا</label><label class="dream-check"><input type="checkbox" data-dream="stars" onchange="saveDreams()"> 🌌 نسهر ونعد النجوم سوا</label><div class="exp-progress"><span id="dreamProgress"></span></div><div id="dreamStatus" class="muted">كل حلم إله وقته الحلو ❤️</div></div></div></section>
+
+<section id="featureAtlas" class="screen"><div class="wrap atlas-wrap">
+ <div class="atlas-hero"><span class="atlas-kicker">THE SHOSHO ATLAS · EXPANSION</span><h1>أطلس عالمنا</h1><p>كل فكرة إلها مكان وكل زاوية فيها حكاية… اختاري بوابتك وابدئي الاستكشاف</p><div class="atlas-counter"><strong id="atlasCount">56</strong><span>إضافة وتجربة جديدة</span><i>✦</i></div></div>
+ <div class="atlas-tools"><input id="atlasSearch" type="search" placeholder="ابحثي عن مغامرة أو فكرة..." oninput="filterAtlas()"><div class="atlas-filters" id="atlasFilters"><button class="atlas-filter active" data-filter="الكل" onclick="setAtlasFilter('الكل',this)">الكل</button><button class="atlas-filter" data-filter="استكشاف" onclick="setAtlasFilter('استكشاف',this)">استكشاف</button><button class="atlas-filter" data-filter="ذكريات" onclick="setAtlasFilter('ذكريات',this)">ذكريات</button><button class="atlas-filter" data-filter="ألعاب" onclick="setAtlasFilter('ألعاب',this)">ألعاب</button><button class="atlas-filter" data-filter="لحظات" onclick="setAtlasFilter('لحظات',this)">لحظات</button></div></div>
+ <div id="atlasGrid" class="atlas-grid"></div><p class="atlas-footnote">العناصر الجديدة مرتبة حسب نوع التجربة — وكل بوابة توصلك للمكان المرتبط فيها داخل عالمنا</p>
+ </div></section>
+<section id="shoshoGuide" class="screen"><div class="wrap guide-wrap">
+ <div class="guide-hero"><span>♡ رسالة قبل الرحلة</span><h1>دليل شوشو</h1><p>مكان تشرحي فيه لشوشو شو هو هالعالم وكيف تستخدمه، بكلماتك انتي… أو بكلماتك إنت يا صاحب المفاجأة ❤️</p></div>
+ <div class="guide-paper"><div class="guide-paper-top"><span>TO: SHOSHOO</span><span>✦ 29 · 07 · 2026</span></div><label for="shoshoExplanation">اكتب شرح الموقع لشوشو</label><textarea id="shoshoExplanation" rows="9" placeholder="يا شوشو... عملتلك هالعالم عشان يكون مساحة إلنا فيها ذكرياتنا وأغانينا وأماكن نكتشفها سوا... اشرحيلها من وين تبدأ وكيف تتنقل بين الأقسام والألعاب والأسرار"></textarea><div class="guide-actions"><button class="atlas-primary" onclick="saveShoshoGuide()">حفظ الشرح</button><button class="atlas-secondary" onclick="copyShoshoGuide()">نسخ الكلام</button><button class="atlas-secondary" onclick="showScreen('featureAtlas')">استكشاف الإضافات</button></div><p id="guideStatus" class="guide-status">الشرح محفوظ على نفس الجهاز بعد الضغط على حفظ</p></div>
+ <div class="guide-tips"><article><b>01 · ابدئي من الخريطة</b><p>الخريطة بتعرفك على المناطق والبوابات الموجودة</p></article><article><b>02 · جرّبي الألعاب</b><p>في تحديات ونجوم وأسرار بتنكشف مع الاستكشاف</p></article><article><b>03 · اتركي أثرِك</b><p>اكتبي أمنياتك وعلّمي على الأحلام اللي بدك نحققها</p></article></div>
+ </div></section>
 </main>
 <button id="nav-orb" class="hidden" type="button" aria-label="افتحي خريطة التنقل" onclick="toggleWorldMenu()"><span>✧</span><span class="orb-label">بوابة الأماكن</span></button>
 <nav id="nav" class="hidden" aria-label="خريطة التنقل"><div class="nav-shell">
 <button class="nav-close" type="button" onclick="closeWorldMenu()" aria-label="إغلاق">×</button>
 <div class="nav-heading"><span class="sigil">✧</span><h2>بوابات عالم شوشو</h2><p>اختاري نجمتك… وكل طريق بوديكي لمكان من حكايتنا</p></div>
 <div class="nav-group"><h3 class="nav-group-title">✦ قلب العالم</h3><div class="nav-grid">
+<button class="nav-place" data-screen="featureAtlas"><span class="nav-emoji">🧭</span>دليل المغامرات</button><button class="nav-place" data-screen="shoshoGuide"><span class="nav-emoji">💌</span>دليل شوشو</button>
 <button class="nav-place" data-screen="home"><span class="nav-emoji">🏡</span>الرئيسية</button><button class="nav-place" data-screen="world3d"><span class="nav-emoji">🌌</span>عالمنا</button><button class="nav-place" data-screen="map"><span class="nav-emoji">🪐</span>الخريطة</button><button class="nav-place" data-screen="frontier"><span class="nav-emoji">🌌</span>العالم المفتوح</button>
 </div></div>
 <div class="nav-group"><h3 class="nav-group-title">✦ أماكننا السحرية</h3><div class="nav-grid">
@@ -689,6 +764,75 @@ function getFrontier(){try{return JSON.parse(localStorage.getItem("shoshoFrontie
 function saveFrontier(d){localStorage.setItem("shoshoFrontier",JSON.stringify(d));renderFrontier()}
 function visitRealm(key){const d=getFrontier(),info=realmInfo[key];if(!info)return;const fresh=!d.visited.includes(key);if(key==="secret"&&d.visited.length<6){reveal("البوابة لسه مقفلة… اكتشفي 6 أماكن أول وبترجع تفتحلك ✨");return}if(fresh){d.visited.push(key);d.xp+=100;d.fragments=Math.min(6,d.fragments+1);saveFrontier(d);sparkleBurst(window.innerWidth/2,window.innerHeight/2,18)}else{d.xp+=10;saveFrontier(d)}reveal((fresh?"اكتشاف جديد! +100 نقطة وشظية نور ✨\n\n":"رجعتي لمكان بتحبيه 💗\n\n")+info.msg)}
 function renderFrontier(){const d=getFrontier(),n=d.visited.length;const set=(id,v)=>{const el=$(id);if(el)el.textContent=v};set("frontierXP",d.xp);set("frontierVisited",n+"/12");set("frontierLevel",Math.floor(d.xp/300)+1);const bar=$("frontierProgress");if(bar)bar.style.width=(n/12*100)+"%";set("questThree",Math.min(n,3)+"/3");set("questStars",Math.min(d.fragments,6)+"/6");set("questHalf",Math.min(n,6)+"/6");set("questSecret",n>=6?"مفتوحة ✨":"مقفلة");document.querySelectorAll(".frontier-node").forEach(el=>{const k=el.dataset.realm;el.classList.toggle("done",d.visited.includes(k));el.classList.toggle("locked",k==="secret"&&n<6);let m=el.querySelector(".fn-mark");if(d.visited.includes(k)&&!m){m=document.createElement("span");m.className="fn-mark";m.textContent="✓";el.appendChild(m)}else if(!d.visited.includes(k)&&m)m.remove()});const t=$("frontierTokens");if(t)t.innerHTML=Array.from({length:6},(_,i)=>'<span class="frontier-token '+(i<d.fragments?'found':'')+'">'+(i<d.fragments?'✦':'✧')+'</span>').join("");set("frontierReward",n>=6?"اكتمل النور… البوابة المخفية صارت إلك 💜":n>=3?"انفتح السر الأول… كملي استكشافك":"السر الأول ينتظرك عند 3 زيارات")}
+
+
+/* SHOSHO ATLAS — 56 curated interactive additions */
+const atlasFeatures=[
+["🧭","خريطة الاكتشاف","بوابات واضحة لكل منطقة من مناطق العالم","استكشاف","map"],
+["🏰","قلعة الحكاية","ارجعي إلى قلب العالم ومناطق القصة","استكشاف","world3d"],
+["🌸","حديقة المواسم","تابعي نمو الزهور واعتني بحديقتنا","استكشاف","garden"],
+["🌙","مرصد القمر","رسائل هادئة تحت ضوء القمر","استكشاف","moon"],
+["☁️","مقهى السحاب","استراحة صغيرة من زحمة اليوم","لحظات","comfort"],
+["🌊","بحر الرسائل","رسائل عائمة وكلمات من القلب","ذكريات","bottles"],
+["📚","مكتبة الحكايات","اقرئي فصول وذكريات قصتنا","ذكريات","library"],
+["🎬","سينما الذكريات","شاهدي الصور واستعيدي اللحظات","ذكريات","photos"],
+["🌉","جسر المسافات","مكان يذكرك إن المسافة مش نهاية","لحظات","future"],
+["⭐","تحدي النجوم","اجمعي النجوم وافتحي المكافآت","ألعاب","stars"],
+["🧩","اختبار الحكاية","أسئلة عن تفاصيلنا الصغيرة","ألعاب","quiz"],
+["🎮","صالة الألعاب","مجموعة ألعاب خفيفة وممتعة","ألعاب","games"],
+["💌","رسالة اليوم","كلمة جديدة تفتح يومك بابتسامة","لحظات","daily"],
+["💗","مئة سبب","أسباب صغيرة وكبيرة للحب","ذكريات","reasons"],
+["🧸","ركن الطمأنينة","كلمات دافئة وقت التعب","لحظات","comfort"],
+["🌠","سماء الأمنيات","اكتبي أمنية واتركيها للنجوم","لحظات","wishes"],
+["📸","ألبومنا","مجموعة الصور واللقطات","ذكريات","photos"],
+["🎧","موسيقى عالمنا","الأغاني اللي إلها مكان خاص","ذكريات","music"],
+["📜","خط الزمن","محطات من أول يوم لليوم","ذكريات","timeline"],
+["🤍","وعودنا","مساحة للوعود اللي بنحافظ عليها","ذكريات","promises"],
+["🌷","رسالة طويلة","رسالة خاصة من القلب","ذكريات","letter"],
+["💞","مقياس المشاعر","اختاري شعورك وخذي رسالة مناسبة","لحظات","mood"],
+["✨","كوكبة شوشو","اجمعي النجوم واصنعي كوكبتك","ألعاب","constellation"],
+["🌅","قائمة الأحلام","علّمي على الأشياء اللي بدنا نعيشها","لحظات","dreams"],
+["🪐","حدود العالم","استكشاف أطراف العالم المفتوح","استكشاف","frontier"],
+["🗺️","دليل المناطق","تعرفي على الأماكن قبل زيارتها","استكشاف","frontier"],
+["🔐","الأبواب المخفية","ابحثي عن الأسرار والبوابات","ألعاب","frontier"],
+["🏅","سجل الإنجازات","تابعي تقدمك في الرحلة","ألعاب","frontier"],
+["💎","شظايا النور","اجمعي الشظايا خلال الاستكشاف","ألعاب","frontier"],
+["🧭","مهمة اليوم","اختاري مكاناً جديداً لاكتشافه","استكشاف","frontier"],
+["🎁","صندوق المفاجآت","ارجعي للأقسام واكتشفي هدية صغيرة","لحظات","wishes"],
+["🪄","عجلة الحظ","دعي الصدفة تختار لك لحظة","ألعاب","games"],
+["🃏","لعبة الذاكرة","طابقي البطاقات وتذكري التفاصيل","ألعاب","games"],
+["💘","صيد القلوب","تحدي سريع لجمع القلوب","ألعاب","games"],
+["🌌","رحلة بين النجوم","ابدئي من عالمنا إلى الجزر","استكشاف","world3d"],
+["🌺","اسقي الزهرة","اعتني بالزهرة حتى تتفتح","لحظات","garden"],
+["🕯️","لحظة هدوء","خذي استراحة في ركن الدفا","لحظات","comfort"],
+["📝","دفتر الأمنيات","اكتبي أحلامك الصغيرة","لحظات","dreams"],
+["🫶","رسائل التشجيع","كلمات ترفع المعنويات","لحظات","comfort"],
+["🌙","رسالة قبل النوم","اختمي يومك بكلمة حلوة","لحظات","daily"],
+["☀️","بداية يوم جديدة","افتحي رسالة اليوم","لحظات","daily"],
+["🎼","اختاري أغنيتك","انتقلي إلى قائمة الأغاني","ذكريات","music"],
+["🖼️","ذكرى عشوائية","افتحي ألبوم الصور","ذكريات","photos"],
+["💬","حكاية أول لقاء","ارجعي لبداية القصة","ذكريات","memories"],
+["🗓️","محطاتنا القادمة","تصفحي خط الزمن","ذكريات","timeline"],
+["🧡","أشياء أحبها فيك","اكتشفي أسباب المحبة","ذكريات","reasons"],
+["🪷","مكانك الآمن","رسالة لطيفة وقت الحاجة","لحظات","comfort"],
+["🌈","لون يومك","اختاري شعورك الحالي","لحظات","mood"],
+["🧿","نجمة الحماية","رسالة أمان وطمأنينة","لحظات","promises"],
+["🛤️","طريق المستقبل","تصفحي أحلامنا المشتركة","لحظات","future"],
+["🏡","بيت الأحلام","تخيلي تفاصيل الأيام القادمة","لحظات","dreams"],
+["📖","فصل جديد","تابعي فصول حكايتنا","ذكريات","memories"],
+["🔎","باحثة الأسرار","اكتشفي الأماكن المخفية","ألعاب","frontier"],
+["🎨","لوحة عالمنا","ارجعي للمشهد الرئيسي","استكشاف","world3d"],
+["💫","نجمة اليوم","اجمعي نجمة جديدة","ألعاب","constellation"],
+["💌","دليل شوشو","اقرئي شرح الموقع واكتبي ملاحظاتك","لحظات","shoshoGuide"]
+];
+let atlasFilter="الكل";
+function renderAtlas(){const grid=$("atlasGrid");if(!grid)return;const q=($("atlasSearch")?.value||"").trim().toLowerCase();const list=atlasFeatures.map((f,i)=>({...{f,i}})).filter(x=>(atlasFilter==="الكل"||x.f[3]===atlasFilter)&&(!q||(x.f[1]+" "+x.f[2]+" "+x.f[3]).toLowerCase().includes(q)));grid.innerHTML=list.map(x=>'<button class="atlas-card" type="button" onclick="launchAtlas('+x.i+')"><span class="ac-icon">'+x.f[0]+'</span><b>'+x.f[1]+'</b><small>'+x.f[2]+'</small><em>'+x.f[3]+' · افتحي البوابة ←</em></button>').join("");$("atlasCount").textContent=atlasFeatures.length}
+function filterAtlas(){renderAtlas()}
+function setAtlasFilter(v,el){atlasFilter=v;document.querySelectorAll(".atlas-filter").forEach(b=>b.classList.toggle("active",b===el));renderAtlas()}
+function launchAtlas(i){const f=atlasFeatures[i];if(!f)return;if(f[4]==="shoshoGuide"){showScreen("shoshoGuide");return}showScreen(f[4]);}
+function saveShoshoGuide(){const v=$("shoshoExplanation").value;try{localStorage.setItem("shoshoGuideText",v);$("guideStatus").textContent="انحفظ شرحك على هذا الجهاز ❤️"}catch(e){$("guideStatus").textContent="ما قدرنا نحفظه تلقائياً — انسخي الكلام واحتفظي فيه"}}
+function copyShoshoGuide(){const v=$("shoshoExplanation").value;if(!v.trim()){ $("guideStatus").textContent="اكتبي الشرح أولاً وبعدها انسخيه";return}if(navigator.clipboard?.writeText){navigator.clipboard.writeText(v).then(()=>$("guideStatus").textContent="تم نسخ الشرح").catch(()=>$("guideStatus").textContent="حددي النص وانسخيه يدوياً")}else{$("shoshoExplanation").select();$("guideStatus").textContent="حددي النص وانسخيه يدوياً"}}
+(function initAtlas(){renderAtlas();try{const v=localStorage.getItem("shoshoGuideText");if(v!==null)$("shoshoExplanation").value=v}catch(e){}})();
 
 </script>
 </body></html>
