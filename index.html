@@ -375,48 +375,52 @@ input::placeholder,textarea::placeholder{color:#aaa5c4!important}
 @media(max-width:430px){.home-topline{font-size:9px}.home-hero{border-radius:25px}.home-hero h1{font-size:47px!important}.home-destination{padding:14px;min-height:165px}.home-destination b{font-size:14px}.home-destination small{font-size:9px}.home-stats small{font-size:9px}.home-anniversary{padding:20px}.screen{padding-left:11px!important;padding-right:11px!important}}
 @media(prefers-reduced-motion:no-preference){.tile,.feature-card,.game-card,.atlas-card{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}.tile:hover,.feature-card:hover,.game-card:hover{transform:translateY(-3px);border-color:#b69aff!important}}
 
+
+#gate.gate-reimagined{height:auto;min-height:100svh;max-height:none;overflow:hidden;padding:0;background:radial-gradient(ellipse at 50% 45%,#34204f,#15112d 52%,#080817);isolation:isolate}
+#gate.gate-reimagined:before{background:linear-gradient(180deg,#08081722,#100d25aa 65%,#080817),radial-gradient(ellipse at 50% 100%,#b65eac44,transparent 55%)}
+.ng-layout{position:relative;z-index:3;min-height:100svh;width:min(900px,100%);margin:auto;padding:26px clamp(18px,5vw,48px) 20px;display:flex;flex-direction:column}
+.ng-top{display:flex;justify-content:space-between;align-items:center;color:#d9c9e9;font-size:10px;letter-spacing:1px}.ng-top b{display:block;color:white;letter-spacing:2px}.ng-top small{display:block;color:#bfb1d5;margin-top:4px;letter-spacing:0}
+.ng-main{flex:1;display:grid;grid-template-columns:1fr .9fr;align-items:center;gap:40px;padding:55px 0}
+.ng-intro{text-align:right}.ng-intro>small{color:#e7b1ec;letter-spacing:2px;font-size:9px;font-weight:bold}.ng-intro h1{font-size:clamp(43px,8vw,76px);line-height:1.2;margin:15px 0;background:linear-gradient(115deg,#fff,#f4b9dc 48%,#c4b4ff);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}.ng-intro h1 em{font-style:normal;font-size:.72em}.ng-intro p{max-width:390px;color:#d5c8e4;font-size:14px;line-height:2.1}
+.ng-card{position:relative;overflow:hidden;border:1px solid #f2d4ff55;border-radius:28px;padding:18px;background:linear-gradient(145deg,#352447ed,#17162ff2 68%);box-shadow:0 25px 75px #03020c99,0 0 45px #c58cff25,inset 0 1px #fff3;text-align:center;backdrop-filter:blur(18px)}
+.ng-card-meta{display:flex;justify-content:space-between;color:#cbb8dd;font-size:9px}.ng-art{height:170px;display:grid;place-items:center;position:relative}.ng-ring{position:absolute;width:145px;height:145px;border:1px solid #e9c7ff88;border-radius:50%;transform:rotate(-28deg) scaleY(.4);box-shadow:0 0 20px #dcaaff33}.ng-heart{width:96px;height:96px;display:grid;place-items:center;border-radius:32px 50% 38% 50%;transform:rotate(-8deg);font-size:58px;color:white;background:radial-gradient(circle at 35% 25%,#f4d7ff,#bb8bdc 38%,#64477f 78%);box-shadow:0 0 28px #e4aaffaa,0 0 75px #b37be855;animation:ngfloat 4s ease-in-out infinite}.ng-art>span{position:absolute;top:22px;right:22%;color:#ffe4b8}
+.ng-card h2{font-size:19px;color:#fff0fb;margin:0}.ng-card-desc{font-size:11px;color:#cdbddc;line-height:1.8;margin:4px 0 14px}.ng-button{width:100%;display:flex;justify-content:center;align-items:center;gap:20px;padding:15px;border-radius:16px;border:1px solid #ffe0ff88;color:white;background:linear-gradient(105deg,#d66da9,#9c6bd0 55%,#5d9ce2);box-shadow:0 9px 30px #c56db866,inset 0 1px #fff8;font-weight:800;font-size:15px}.ng-button b{font-size:20px}.ng-hint{display:block;color:#bcaaca;font-size:10px;margin-top:8px}.ng-letter{margin-top:12px}.ng-letter-paper{border-radius:17px;background:#fff0f8;color:#563b5d;text-align:right;padding:13px 15px;margin-bottom:12px}.ng-letter-paper b{font-size:11px;color:#986b91}.ng-letter-paper .letter{font-size:12px;line-height:1.8;color:#593d5e;margin:7px 0}
+.ng-footer{display:grid;grid-template-columns:auto auto auto;justify-content:center;align-items:center;gap:13px;color:#d6c7e7;font-size:11px}.ng-footer i{font-style:normal;color:#f5b8e6}.ng-footer small{grid-column:1/-1;text-align:center;color:#9f91b6;font-size:9px}
+.ng-sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}.ng-stars{position:absolute;inset:-20%;background-image:radial-gradient(2px 2px at 12% 22%,white 98%,transparent),radial-gradient(1px 1px at 65% 13%,#ffe5f7 98%,transparent),radial-gradient(2px 2px at 80% 70%,#e4c5ff 98%,transparent);background-size:210px 190px,270px 240px,320px 280px;animation:ngstars 45s linear infinite}
+.ng-planet{position:absolute;width:clamp(100px,19vw,180px);aspect-ratio:1;top:16%;left:8%;border-radius:50%;background:radial-gradient(circle at 33% 28%,#fff4ff,#d9b6fa 23%,#8d68b5 65%,#30244f);box-shadow:0 0 35px #cba4ff88,0 0 100px #9f7bdf33}.ng-orbit{position:absolute;width:240px;height:100px;top:20%;left:2%;border:1px solid #f3d7ff66;border-radius:50%;transform:rotate(-25deg)}
+.ng-horizon{position:absolute;width:120vw;height:16vh;bottom:-11vh;left:-10vw;border-radius:50%;background:linear-gradient(180deg,#a77bc7,#3b285c 35%,#0b0a1c 85%);border-top:2px solid #dfbaff99;box-shadow:0 -12px 45px #bc8cff33}
+.ng-couple{position:absolute;bottom:15%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:13px}.ng-couple span{width:18px;height:68px;border-radius:20px 20px 7px 7px;background:linear-gradient(#f6c5ed 0 25%,#c36ab4 26%,#55356f);box-shadow:0 0 20px #efa9ff}.ng-couple span:first-child{height:75px;background:linear-gradient(#e8c5ff 0 25%,#8f6ac6 26%,#44305e)}.ng-couple i{font-style:normal;color:#ffe9b2}
+@keyframes ngfloat{50%{transform:translateY(-8px) rotate(-2deg);filter:brightness(1.15)}}@keyframes ngstars{to{background-position:210px 190px,-270px 240px,320px -280px}}
+@media(max-width:680px){.ng-layout{padding:20px 18px 18px}.ng-main{grid-template-columns:1fr;gap:18px;padding:32px 0}.ng-intro{text-align:center}.ng-intro p{margin:0 auto;font-size:12px;max-width:330px}.ng-intro h1{font-size:clamp(39px,10vw,57px);margin:9px 0}.ng-card{width:min(390px,100%);margin:auto;padding:14px}.ng-art{height:125px}.ng-heart{width:78px;height:78px;font-size:48px}.ng-ring{width:115px;height:115px}.ng-planet{top:19%;left:-10%;width:115px}.ng-footer{padding-bottom:10px}}
+@media(max-height:760px) and (max-width:680px){.ng-main{padding:16px 0;gap:10px}.ng-intro h1{font-size:39px;margin:5px 0}.ng-intro p{font-size:11px;line-height:1.65}.ng-art{height:85px}.ng-heart{width:60px;height:60px;font-size:38px}.ng-ring{width:90px;height:90px}.ng-card-desc{margin:2px 0 8px}.ng-button{padding:11px}}
+
 </style>
 </head>
 <body>
 <canvas id="skyCanvas" aria-hidden="true"></canvas>
-<section id="gate" class="gate cinematic-gate">
- <div class="gate-cosmos" aria-hidden="true">
-  <div class="gate-nebula nebula-a"></div><div class="gate-nebula nebula-b"></div>
-  <div class="gate-moon"><span></span></div><div class="gate-planet"></div>
-  <div class="gate-portal"><i></i><b></b><span>♡</span></div>
-  <div class="gate-island island-far"></div><div class="gate-island island-near"><div class="island-grass"></div><div class="island-waterfall"></div></div>
-  <div class="gate-bridge"></div>
-  <div class="gate-couple"><div class="gate-person person-him"><i></i><b></b></div><div class="gate-person person-her"><i></i><b></b></div><span class="between-star">✦</span></div>
-  <div class="gate-fireflies"></div>
- </div>
- <div class="gate-content">
-  <div class="gate-brand"><span class="brand-star">✧</span><span>29 · 07 · 2026</span><span class="brand-line"></span><span>إلى ما لا نهاية</span></div>
-  <div class="gate-copy">
-   <div class="gate-kicker">A UNIVERSE MADE FOR YOU</div>
-   <h1>بين <em>نجمتين</em></h1>
-   <p class="gate-subtitle">في مكان بعيد عن كل شيء…<br>في عالم صغير، كل تفصيلة فيه بتشبه حكايتنا</p>
-   <div class="gate-actions">
-    <div id="gateEnvelope" class="gate-envelope">
-     <button class="gate-enter-btn" onclick="openGateLetter()"><span>ادخلي حكايتنا</span><b>✦</b></button>
-     <div class="gate-hint">رحلتك إلنا بتبدأ من هون</div>
-    </div>
-    <div id="gateLetter" class="gate-letter hidden">
-     <div class="gate-letter-card"><div class="letter-spark">✧</div><div class="letter-label">رسالة صغيرة قبل الرحلة</div>
-      <p class="letter">يا شوشو
+<section id="gate" class="gate cinematic-gate gate-reimagined">
+ <div class="ng-sky" aria-hidden="true"><div class="ng-stars"></div><div class="ng-planet"></div><div class="ng-orbit"></div><div class="ng-horizon"></div><div class="ng-couple"><span></span><i>✦</i><span></span></div></div>
+ <div class="ng-layout">
+  <header class="ng-top"><div><b>✧ SHOSHO UNIVERSE</b><small>حكاية بدأت من رسالة</small></div><span>29 / 07 / 2026　♡</span></header>
+  <div class="ng-main">
+   <div class="ng-intro"><small>A LITTLE UNIVERSE · JUST FOR YOU</small><h1>إلى شوشو<br><em>من قلبي مباشرة</em></h1><p>مش مجرد موقع… هاي مساحة صغيرة جمعت فيها أشياء بتذكرني فيكي وأحلام لسه بدنا نعيشها سوا</p></div>
+   <div class="ng-card">
+    <div class="ng-card-meta"><span>رسالة رقم 001</span><span>محفوظة إلك ✦</span></div>
+    <div class="ng-art"><div class="ng-ring"></div><div class="ng-heart">♡</div><span>✧</span></div>
+    <h2>في مكان إلك لحالك</h2><p class="ng-card-desc">كل ما تفتحي هالباب بتلاقي تفصيلة جديدة من حكايتنا</p>
+    <div id="gateEnvelope"><button class="ng-button" onclick="openGateLetter()">افتحي رسالتك <b>←</b></button><small class="ng-hint">الخطوة الأولى لعالمنا</small></div>
+    <div id="gateLetter" class="gate-letter hidden ng-letter"><div class="ng-letter-paper"><b>إلى أجمل صدفة بحياتي</b><p class="letter">يا شوشو
 
-قبل ما تدخلي هالعالم بدي أحكيلك إن كل تفصيلة فيه معمولة عشان تبتسمي
+عملتلك هالمكان عشان يكون إلك زاوية صغيرة ترجعي إلها وتلاقي فيها كلمة حلوة أو ذكرى أو حلم من أحلامنا
 
-يمكن المسافة بينا كبيرة بس مكانك بقلبي أقرب من أي شيء
+كل تفصيلة هون وراها سبب وسببها انتي
 
-خدي نفس وافتحي قلبك للمفاجأة الصغيرة اللي حضرتها إلك
+خدي وقتك واكتشفيه على مهلك يا روحي
 
-بحبك ❤️</p>
-     </div>
-     <button class="gate-enter-btn final-entry" onclick="enterWorld()"><span>افتحي عالمنا</span><b>♡</b></button>
-    </div>
+بحبك ❤️</p></div><button class="ng-button" onclick="enterWorld()">ابدئي رحلتنا <b>✧</b></button></div>
    </div>
   </div>
-  <div class="gate-footer"><span>صُنع بكل الحب</span><span>✦</span><span>إلك انتي يا شوشو</span></div>
+  <footer class="ng-footer"><span>فلسطين</span><i>♡</i><span>المغرب</span><small>المسافة بين بلدين… وقلبين اختاروا يلتقوا</small></footer>
  </div>
 </section>
 <main id="world" class="hidden">
